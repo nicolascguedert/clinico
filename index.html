@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0f4c81" />
+  <meta name="description" content="Guia Clínico APS, Bulário REMUME/RENAME/CEAF, Auditor de Interações e Prescritor Limpo e-SUS PEC (v2.3)." />
+  <title>Guia Clínico & Prescritor APS • UBS v2.3</title>
+
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar__brand">
+      <span class="topbar__tag">SUS • APS v2.3</span>
+      <h1>Guia Clínico & Prescritor UBS</h1>
+    </div>
+
+    <div class="topbar__status">
+      <span id="network-badge" class="status-pill status-pill--online" aria-live="polite">
+        Online
+      </span>
+      <button id="btn-install-pwa" class="btn btn--ghost hidden" type="button">
+        Instalar App
+      </button>
+    </div>
+  </header>
+
+  <div id="sw-update-banner" class="update-banner hidden" role="region" aria-label="Atualização disponível">
+    <span>Nova versão do guia clínico disponível offline.</span>
+    <button id="btn-reload-sw" class="btn btn--sm btn--primary" type="button">Atualizar agora</button>
+  </div>
+
+  <nav class="tabs" role="tablist" aria-label="Módulos do sistema">
+    <button class="tab-btn is-active" role="tab" aria-selected="true" data-tab="protocolos" type="button">
+      Protocolos APS (12)
+    </button>
+    <button class="tab-btn" role="tab" aria-selected="false" data-tab="bulario" type="button">
+      Bulário Clínico
+    </button>
+    <button class="tab-btn" role="tab" aria-selected="false" data-tab="listas" type="button">
+      Listas Oficiais SUS
+    </button>
+    <button class="tab-btn tab-btn--rx" role="tab" aria-selected="false" data-tab="prescricao" type="button">
+      Prescritor e-SUS
+      <span id="rx-count-badge" class="counter-pill">0</span>
+      <span id="rx-risk-dot" class="risk-dot hidden" title="Interação medicamentosa detectada">!</span>
+    </button>
+  </nav>
+
+  <main class="container">
+    <!-- ABA 1: 12 PROTOCOLOS CLÍNICOS -->
+    <section id="panel-protocolos" class="tab-panel is-active" role="tabpanel">
+      <div class="toolbar">
+        <input
+          id="search-protocolos"
+          class="input-search"
+          type="search"
+          placeholder="Buscar agravo, CIAP-2, CID-10 ou medicamento (ex.: HAS, K86, ITU, sífilis)..."
+          autocomplete="off"
+        />
+        <select id="filter-categoria-protocolo" class="select-filter" aria-label="Filtrar por área clínica">
+          <option value="">Todas as áreas clínicas</option>
+        </select>
+      </div>
+      <div id="protocolos-grid" class="cards-stack"></div>
+    </section>
+
+    <!-- ABA 2: BULÁRIO CLÍNICO -->
+    <section id="panel-bulario" class="tab-panel" role="tabpanel">
+      <div class="toolbar">
+        <input
+          id="search-bulario"
+          class="input-search"
+          type="search"
+          placeholder="Buscar fármaco, classe terapêutica ou indicação..."
+          autocomplete="off"
+        />
+        <select id="filter-lista-bulario" class="select-filter" aria-label="Filtrar por lista SUS">
+          <option value="">Todas as listas (REMUME / RENAME / CEAF)</option>
+          <option value="REMUME">REMUME</option>
+          <option value="RENAME">RENAME</option>
+          <option value="CEAF">CEAF</option>
+        </select>
+      </div>
+      <div id="bulario-grid" class="cards-grid"></div>
+    </section>
+
+    <!-- ABA 3: LISTAS OFICIAIS (BLOCO 1) -->
+    <section id="panel-listas" class="tab-panel" role="tabpanel">
+      <div id="listas-oficiais-root"></div>
+    </section>
+
+    <!-- ABA 4: PRESCRITOR LIMPO e-SUS PEC + INTERAÇÕES -->
+    <section id="panel-prescricao" class="tab-panel" role="tabpanel">
+      <div class="rx-layout">
+        <div class="rx-editor">
+          <div class="section-header">
+            <h2>Itens da Prescrição Ativa</h2>
+            <div class="section-actions">
+              <select id="quick-add-med" class="select-filter" aria-label="Adicionar medicamento rápido">
+                <option value="">+ Adicionar medicamento do bulário...</option>
+              </select>
+              <button id="btn-limpar-rx" class="btn btn--danger-outline" type="button">
+                Limpar Tudo
+              </button>
+            </div>
+          </div>
+
+          <div id="rx-interacoes-box" class="rx-alerts-box"></div>
+          <div id="rx-itens-list" class="rx-items-list"></div>
+
+          <div class="rx-extra-notes">
+            <label class="checkbox-row">
+              <input id="chk-orientacoes-gerais" type="checkbox" />
+              <span>Incluir bloco de orientações gerais ao final da receita</span>
+            </label>
+            <textarea
+              id="txt-orientacoes-gerais"
+              class="textarea-field"
+              rows="2"
+              placeholder="Ex.: Retornar à UBS se persistência de febre após 48h ou sinais de alarme. Manter hidratação oral."
+            ></textarea>
+          </div>
+        </div>
+
+        <aside class="rx-preview-card">
+          <div class="section-header">
+            <h2>Pré-visualização Limpa (e-SUS PEC)</h2>
+            <button id="btn-copy-esus" class="btn btn--primary" type="button">
+              Copiar para e-SUS PEC
+            </button>
+          </div>
+          <p class="helper-text">
+            Texto plano agrupado por via de administração, sem símbolos incompatíveis com o prontuário eletrônico.
+          </p>
+          <pre id="rx-clean-preview" class="rx-preview-box">Nenhum medicamento adicionado à prescrição.</pre>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
