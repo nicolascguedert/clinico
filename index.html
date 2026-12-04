@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0f4c81" />
+  <meta name="description" content="Guia Clínico APS, Bulário REMUME/RENAME/CEAF, Auditor de Interações, Calculadoras Clínicas, Documentos SISREG, Evolução SOAP e Prescritor Limpo e-SUS PEC (v2.8)." />
+  <title>Guia Clínico & Prescritor APS • UBS v2.8</title>
+
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar__brand">
+      <span class="topbar__tag">SUS • APS v2.8</span>
+      <h1>Guia Clínico & Prescritor UBS</h1>
+    </div>
+
+    <div class="topbar__status">
+      <span id="network-badge" class="status-pill status-pill--online" aria-live="polite">
+        Online
+      </span>
+      <button id="btn-install-pwa" class="btn btn--ghost hidden" type="button">
+        Instalar App
+      </button>
+    </div>
+  </header>
+
+  <div id="sw-update-banner" class="update-banner hidden" role="region" aria-label="Atualização disponível">
+    <span>Nova versão do guia clínico disponível offline.</span>
+    <button id="btn-reload-sw" class="btn btn--sm btn--primary" type="button">Atualizar agora</button>
+  </div>
+
+  <nav class="tabs" role="tablist" aria-label="Módulos do sistema">
+    <button class="tab-btn is-active" role="tab" aria-selected="true" data-tab="protocolos" type="button">
+      Protocolos APS
+    </button>
+    <button class="tab-btn" role="tab" aria-selected="false" data-tab="bulario" type="button">
+      Bulário Clínico
+    </button>
+    <button class="tab-btn" role="tab" aria-selected="false" data-tab="listas" type="button">
+      Listas Oficiais SUS
+    </button>
+    <button class="tab-btn tab-btn--rx" role="tab" aria-selected="false" data-tab="prescricao" type="button">
+      Prescritor e-SUS
+      <span id="rx-count-badge" class="counter-pill">0</span>
+      <span id="rx-risk-dot" class="risk-dot hidden" title="Interação medicamentosa detectada">!</span>
+    </button>
+    <button class="tab-btn" role="tab" aria-selected="false" data-tab="calculadoras" type="button">
+      Calculadoras
+    </button>
+    <button class="tab-btn" role="tab" aria-selected="false" data-tab="documentos" type="button">
+      Documentos & SISREG
+    </button>
+    <button class="tab-btn" role="tab" aria-selected="false" data-tab="soap" type="button">
+      Evolução SOAP
+    </button>
+  </nav>
+
+  <main class="container">
+    <!-- ABA 1: PROTOCOLOS CLÍNICOS -->
+    <section id="panel-protocolos" class="tab-panel is-active" role="tabpanel">
+      <div class="toolbar">
+        <input
+          id="doenca-search"
+          class="input-search"
+          type="search"
+          placeholder="Buscar agravo, CIAP-2, CID-10 ou medicamento (ex.: HAS, K86, ITU, sífilis)..."
+          autocomplete="off"
+        />
+        <select id="doenca-categoria" class="select-filter" aria-label="Filtrar por área clínica">
+          <option value="">Todas as áreas clínicas</option>
+        </select>
+        <span id="doencas-count" class="helper-text"></span>
+      </div>
+      <div id="doencas-list" class="cards-stack"></div>
+    </section>
+
+    <!-- ABA 2: BULÁRIO CLÍNICO -->
+    <section id="panel-bulario" class="tab-panel hidden" role="tabpanel">
+      <div class="toolbar">
+        <input
+          id="bulario-search"
+          class="input-search"
+          type="search"
+          placeholder="Buscar fármaco, classe terapêutica ou indicação..."
+          autocomplete="off"
+        />
+        <select id="bulario-categoria" class="select-filter" aria-label="Filtrar por classe terapêutica">
+          <option value="">Todas as classes</option>
+        </select>
+        <select id="bulario-filtro-especial" class="select-filter" aria-label="Filtrar por lista ou controle">
+          <option value="">Todas as listas / filtros</option>
+          <option value="remume">REMUME Tubarão</option>
+          <option value="fp">Farmácia Popular</option>
+          <option value="344">Portaria 344/98</option>
+          <option value="antibiotico">Antimicrobianos (AWaRe)</option>
+        </select>
+        <span id="bulario-count" class="helper-text"></span>
+      </div>
+      <div id="bulario-list" class="cards-grid"></div>
+    </section>
+
+    <!-- ABA 3: LISTAS OFICIAIS -->
+    <section id="panel-listas" class="tab-panel hidden" role="tabpanel">
+      <div id="listas-oficiais-root"></div>
+    </section>
+
+    <!-- ABA 4: PRESCRITOR LIMPO e-SUS PEC + INTERAÇÕES -->
+    <section id="panel-prescricao" class="tab-panel hidden" role="tabpanel">
+      <div id="rx-root"></div>
+    </section>
+
+    <!-- ABA 5: CALCULADORAS CLÍNICAS BEIRA-LEITO -->
+    <section id="panel-calculadoras" class="tab-panel hidden" role="tabpanel">
+      <div id="calculadoras-root"></div>
+    </section>
+
+    <!-- ABA 6: DOCUMENTOS CLÍNICOS, SISREG & EXAMES APS -->
+    <section id="panel-documentos" class="tab-panel hidden" role="tabpanel">
+      <div id="documentos-root"></div>
+    </section>
+
+    <!-- ABA 7: EVOLUÇÃO CLÍNICA SOAP & INTEGRADOR e-SUS PEC -->
+    <section id="panel-soap" class="tab-panel hidden" role="tabpanel">
+      <div id="soap-root"></div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
