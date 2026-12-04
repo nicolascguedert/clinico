@@ -1,18 +1,20 @@
 /**
  * js/app.js
- * Orquestrador principal do Guia Clínico & Prescritor UBS (v2.8.0 - Fase 8)
+ * Orquestrador principal do Guia Clínico & Prescritor UBS (v2.8.1)
  */
 
 import { BULARIO_UBS } from '../data/bulario-ubs.js';
 import { DOENCAS_UBS } from '../data/doencas-ubs.js';
 import { normalizarMedicamento, normalizarDoenca } from '../data/schema-ubs.js';
+import { REMUME_TUBARAO } from '../data/remume-tubarao.js';
+import { enriquecerBulario } from '../data/enriquecer-bulario.js';
 import * as ListasOficiais from './listas-oficiais.js';
 import * as PrescritorMod from './prescritor-esus.js';
 import { CalculadorasUbs } from './calculadoras-ubs.js';
 import { DocumentosUbs } from './documentos-ubs.js';
 import { EvolucaoSoap } from './evolucao-soap.js';
 
-const BULARIO = BULARIO_UBS.map(normalizarMedicamento);
+const BULARIO = enriquecerBulario(BULARIO_UBS.map(normalizarMedicamento), REMUME_TUBARAO);
 const DOENCAS = DOENCAS_UBS.map(normalizarDoenca);
 const BULARIO_MAP = new Map(BULARIO.map((m) => [m.id, m]));
 
@@ -228,7 +230,7 @@ function renderBulario() {
     if (appState.filtroEspecialBulario === 'remume' && !med.remumeN) return false;
     if (appState.filtroEspecialBulario === '344' && !med.portaria344) return false;
     if (appState.filtroEspecialBulario === 'fp' && !med.farmaciaPopular) return false;
-    if (appState.filtroEspecialBulario === 'antibiotico' && !med.aware) return false;
+    if (appState.filtroEspecialBulario === 'antibiotico' && !med.antimicrobiano) return false;
 
     if (!termo) return true;
     const alvo = normalizarTexto(
@@ -263,7 +265,7 @@ function renderBulario() {
             <div>
               <div class="med-card__badges">${renderBadgesMedicamento(med)}</div>
               <h3 class="med-card__title">${escapeHtml(med.nome)} ${escapeHtml(med.concentracao)}</h3>
-              <p class="med-card__sub">${escapeHtml(med.forma)} • Via ${escapeHtml(med.via)} • ${escapeHtml(med.lista)}</p>
+              <p class="med-card__sub">${escapeHtml(med.forma)} • Via ${escapeHtml(String(med.via || '').replace(/^uso\s+/i, '').trim())} • ${escapeHtml(med.lista)}</p>
             </div>
             <button class="btn btn--sm btn--primary" type="button" data-add-med="${escapeHtml(med.id)}">
               + Prescrever e-SUS

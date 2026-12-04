@@ -81,7 +81,8 @@ export function normalizarMedicamento(med = {}) {
     portaria344,
     aware: awareValido,
     farmaciaPopular: Boolean(med.farmaciaPopular),
-    status: med.status === 'rascunho' ? 'rascunho' : 'conferido',
+    // Seguro por padrão: só vira 'conferido' quando alguém marcar explicitamente no dado.
+    status: med.status === 'conferido' ? 'conferido' : 'rascunho',
     moduloClasse: med.moduloClasse || '',
     formulacoes: Array.isArray(med.formulacoes) ? med.formulacoes : [],
     posologiaPorIndicacao: normalizarPosologiaPorIndicacao(med.posologiaPorIndicacao),

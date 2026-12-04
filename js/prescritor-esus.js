@@ -18,6 +18,11 @@ function escapeHtml(texto = '') {
     .replaceAll("'", '&#039;');
 }
 
+// O bulário grava a via como "Uso Oral"; aqui tiramos o "Uso " para não duplicar ("Uso Uso Oral").
+function viaSemUso(via = '') {
+  return String(via).replace(/^uso\s+/i, '').trim();
+}
+
 function copiarTexto(texto) {
   if (navigator.clipboard?.writeText) {
     return navigator.clipboard.writeText(texto).catch(() => {});
@@ -207,7 +212,7 @@ export class PrescritorEsus {
     const linhas = this.itens.map((item, index) => {
       const num = index + 1;
       const cabecalho = `${num}. ${item.nome}${item.concentracao ? ` ${item.concentracao}` : ''} (${item.forma}) — ${item.quantidade}`;
-      const viaPoso = `   Uso ${item.via}: ${item.posologia}${item.duracao ? ` (${item.duracao})` : ''}`;
+      const viaPoso = `   Uso ${viaSemUso(item.via)}: ${item.posologia}${item.duracao ? ` (${item.duracao})` : ''}`;
       const orient =
         incluirOrientacoes && item.orientacoes
           ? `   Orientação: ${item.orientacoes}`
@@ -372,7 +377,7 @@ export class PrescritorEsus {
                   <div>
                     <span class="rx-item-num">#${idx + 1}</span>
                     <strong>${escapeHtml(item.nome)} ${escapeHtml(item.concentracao)}</strong>
-                    <span class="rx-item-meta">(${escapeHtml(item.forma)} • Via ${escapeHtml(item.via)})</span>
+                    <span class="rx-item-meta">(${escapeHtml(item.forma)} • Via ${escapeHtml(viaSemUso(item.via))})</span>
                     ${item.remumeN ? `<span class="ubs-badge ubs-badge--remume">REMUME #${item.remumeN}</span>` : ''}
                     ${item.portaria344 ? `<span class="ubs-badge ubs-badge--344">344/98 (2 vias)</span>` : ''}
                   </div>

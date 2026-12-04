@@ -125,7 +125,7 @@ export const PROTOCOLOS_PEDIATRICOS_UBS = [
     duracaoPadrao: '7 dias',
     quantidadePadrao: '01 a 02 frascos (150 mL)',
     orientacao: 'Agitar bem antes de usar. Conservar em geladeira após reconstituição e descartar sobras após 14 dias.',
-    remumeN: 8
+    remumeN: 15
   },
   {
     id: 'amoxicilina-dobrada',
@@ -142,7 +142,7 @@ export const PROTOCOLOS_PEDIATRICOS_UBS = [
     duracaoPadrao: '7 a 10 dias',
     quantidadePadrao: '02 frascos (150 mL)',
     orientacao: 'Esquema de alta dose para Otite Média Aguda ou Pneumonia Comunitária. Agitar antes de administrar.',
-    remumeN: 8
+    remumeN: 15
   },
   {
     id: 'amox-clav',
@@ -159,7 +159,7 @@ export const PROTOCOLOS_PEDIATRICOS_UBS = [
     duracaoPadrao: '7 a 10 dias',
     quantidadePadrao: '01 a 02 frascos',
     orientacao: 'Administrar no início das refeições para reduzir intolerância gastrointestinal e diarreia.',
-    remumeN: 9
+    remumeN: 14
   },
   {
     id: 'azitromicina-ped',
@@ -176,7 +176,7 @@ export const PROTOCOLOS_PEDIATRICOS_UBS = [
     duracaoPadrao: '3 a 5 dias',
     quantidadePadrao: '01 frasco',
     orientacao: 'Administrar 1 vez ao dia, sempre no mesmo horário, por 3 a 5 dias conforme foco infeccioso.',
-    remumeN: 16
+    remumeN: 21
   },
   {
     id: 'cefalexina-ped',
@@ -193,7 +193,7 @@ export const PROTOCOLOS_PEDIATRICOS_UBS = [
     duracaoPadrao: '7 dias',
     quantidadePadrao: '01 a 02 frascos',
     orientacao: 'Agitar antes de cada tomada e manter refrigerado após reconstituição.',
-    remumeN: 26
+    remumeN: 30
   },
   {
     id: 'smx-tmp-ped',
@@ -210,7 +210,7 @@ export const PROTOCOLOS_PEDIATRICOS_UBS = [
     duracaoPadrao: '5 a 7 dias',
     quantidadePadrao: '01 frasco (100 mL)',
     orientacao: 'Cálculo baseado em 40 mg/kg/dia de sulfametoxazol (8 mg/kg/dia de trimetoprima). Manter boa hidratação.',
-    remumeN: 116
+    remumeN: 123
   },
   {
     id: 'dipirona-gotas',
@@ -228,7 +228,7 @@ export const PROTOCOLOS_PEDIATRICOS_UBS = [
     duracaoPadrao: 'Se necessário (até 3 dias)',
     quantidadePadrao: '01 frasco (10 mL)',
     orientacao: 'Não exceder 4 tomadas em 24 horas. Procurar reavaliação se persistência de febre > 48–72h.',
-    remumeN: 42
+    remumeN: 44
   },
   {
     id: 'paracetamol-gotas',
@@ -246,7 +246,7 @@ export const PROTOCOLOS_PEDIATRICOS_UBS = [
     duracaoPadrao: 'Se necessário',
     quantidadePadrao: '01 frasco (15 mL)',
     orientacao: 'Atenção ao risco de hepatotoxicidade: respeitar intervalo mínimo de 4–6h e não associar outros produtos com paracetamol.',
-    remumeN: 98
+    remumeN: 108
   },
   {
     id: 'ibuprofeno-gotas',
@@ -264,7 +264,7 @@ export const PROTOCOLOS_PEDIATRICOS_UBS = [
     duracaoPadrao: 'Até 3 dias',
     quantidadePadrao: '01 frasco (30 mL)',
     orientacao: 'Evitar em lactentes < 6 meses, suspeita de dengue/arbovirose ou desidratação.',
-    remumeN: 68
+    remumeN: 59
   },
   {
     id: 'prednisolona-sol',
@@ -281,7 +281,7 @@ export const PROTOCOLOS_PEDIATRICOS_UBS = [
     duracaoPadrao: '3 a 5 dias',
     quantidadePadrao: '01 frasco (60 mL)',
     orientacao: 'Administrar preferencialmente pela manhã após alimentação. Cursos <= 5 dias não exigem desmame.',
-    remumeN: 102
+    remumeN: 113
   }
 ];
 
@@ -391,11 +391,30 @@ export function calcularCha2ds2Vasc(fatores = {}) {
 }
 
 export function calcularRiscoCardiovascularAps(dados = {}) {
-  const idade = Number(dados.idade) || 40;
-  const pas = Number(dados.pas) || 120;
-  const ct = Number(dados.colesterolTotal) || 190;
-  const hdl = Number(dados.hdl) || 45;
+  const idade = Number(dados.idade);
+  const pas = Number(dados.pas);
+  const ct = Number(dados.colesterolTotal);
+  const hdl = Number(dados.hdl);
   const isFem = dados.sexo === 'F';
+
+  // Prevenção secundária, DM e DRC classificam o risco sem precisar dos números;
+  // nos demais casos, sem dados completos NÃO se conclui "baixo risco".
+  const classificaSemNumeros =
+    dados.doencaAterosclerotica || dados.drcTfgMenor60 || dados.diabetes;
+  const dadosCompletos =
+    (dados.sexo === 'M' || dados.sexo === 'F') &&
+    idade > 0 && pas > 0 && ct > 0 && hdl > 0;
+
+  if (!classificaSemNumeros && !dadosCompletos) {
+    return {
+      categoria: 'DADOS INCOMPLETOS',
+      severidade: 'info',
+      metaLdl: '—',
+      metaPa: '—',
+      conduta:
+        'Informe sexo, idade, PAS, colesterol total e HDL-c do paciente (ou marque doença aterosclerótica, diabetes ou DRC) para estratificar o risco.'
+    };
+  }
 
   if (dados.doencaAterosclerotica) {
     return {
@@ -478,25 +497,27 @@ export class CalculadorasUbs {
 
     this.subAbaAtiva = 'renal';
 
+    // Estado inicial VAZIO de propósito: nenhuma calculadora deve exibir resultado
+    // de "paciente de exemplo". O profissional preenche os dados do paciente real.
     this.state = {
-      renal: { creatinina: '1.2', idade: '68', sexo: 'F', peso: '68' },
-      ped: { peso: '16', protocoloId: 'amoxicilina-padrao' },
+      renal: { creatinina: '', idade: '', sexo: '', peso: '' },
+      ped: { peso: '', protocoloId: 'amoxicilina-padrao' },
       cha2: {
         ic: false,
-        has: true,
+        has: false,
         idade75: false,
-        idade65a74: true,
+        idade65a74: false,
         dm: false,
         avcAit: false,
         vascular: false,
-        sexoFeminino: true
+        sexoFeminino: false
       },
       rcv: {
-        sexo: 'M',
-        idade: '58',
-        pas: '146',
-        colesterolTotal: '215',
-        hdl: '42',
+        sexo: '',
+        idade: '',
+        pas: '',
+        colesterolTotal: '',
+        hdl: '',
         tabagismo: false,
         diabetes: false,
         drcTfgMenor60: false,
@@ -543,8 +564,9 @@ export class CalculadorasUbs {
 
   #renderAbaRenal() {
     const { creatinina, idade, sexo, peso } = this.state.renal;
-    const res = calcularCkdEpi2021(creatinina, idade, sexo);
-    const clcr = calcularCockcroftGault(creatinina, idade, sexo, peso);
+    const sexoValido = sexo === 'F' || sexo === 'M';
+    const res = sexoValido ? calcularCkdEpi2021(creatinina, idade, sexo) : null;
+    const clcr = sexoValido ? calcularCockcroftGault(creatinina, idade, sexo, peso) : null;
 
     return `
       <div class="calc-grid">
@@ -564,6 +586,7 @@ export class CalculadorasUbs {
             <label class="rx-field">
               <span>Sexo Biológico</span>
               <select class="input" data-calc-model="renal.sexo">
+                <option value="" ${!sexo ? 'selected' : ''}>Selecione…</option>
                 <option value="F" ${sexo === 'F' ? 'selected' : ''}>Feminino</option>
                 <option value="M" ${sexo === 'M' ? 'selected' : ''}>Masculino</option>
               </select>
@@ -615,7 +638,7 @@ export class CalculadorasUbs {
                   </button>
                 </div>
               `
-              : '<p class="calc-card-sub">Informe creatinina (> 0) e idade (>= 18 anos) válidas.</p>'
+              : '<p class="calc-card-sub">Informe creatinina (> 0), idade (>= 18 anos) e sexo biológico.</p>'
           }
         </div>
       </div>
@@ -769,6 +792,7 @@ export class CalculadorasUbs {
             <label class="rx-field">
               <span>Sexo</span>
               <select class="input" data-calc-model="rcv.sexo">
+                <option value="" ${!d.sexo ? 'selected' : ''}>Selecione…</option>
                 <option value="M" ${d.sexo === 'M' ? 'selected' : ''}>Masculino</option>
                 <option value="F" ${d.sexo === 'F' ? 'selected' : ''}>Feminino</option>
               </select>
@@ -952,7 +976,7 @@ export class CalculadorasUbs {
           quantidade: '30 comprimidos',
           duracao: 'Uso contínuo',
           orientacoes: 'Dosar RNI em 3 a 5 dias após início. Manter ingestão estável de vegetais verde-escuros e evitar AINEs/automedicação.',
-          remumeN: 125,
+          remumeN: 129,
           fonte: 'REMUME Tubarão (CHA2DS2-VASc)'
         });
         return;
@@ -971,7 +995,7 @@ export class CalculadorasUbs {
           quantidade: '30 comprimidos',
           duracao: 'Uso contínuo',
           orientacoes: 'Tomar preferencialmente à noite. Comunicar dor muscular intensa ou fraqueza inexplicada.',
-          remumeN: 112,
+          remumeN: 120,
           fonte: 'REMUME Tubarão (Estratificação RCV)'
         });
       }

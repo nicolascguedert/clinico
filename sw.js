@@ -1,10 +1,10 @@
 /**
  * sw.js
- * Service Worker do Guia Clínico & Prescritor UBS (v2.8.0 - Fase 8)
+ * Service Worker do Guia Clínico & Prescritor UBS (v2.8.1)
  * Inclui motor Stabilis, calculadoras beira-leito, documentos SISREG e evolução SOAP offline.
  */
 
-const CACHE_NAME = 'guia-ubs-tubarao-v2.8.0-fase8';
+const CACHE_NAME = 'guia-ubs-tubarao-v2.8.1-correcao';
 
 const CORE_ASSETS = [
   './',
@@ -20,9 +20,12 @@ const CORE_ASSETS = [
   './data/schema-ubs.js',
   './data/catalogo-mestre.js',
   './data/bulario-ubs.js',
+  './data/enriquecer-bulario.js',
   './data/doencas-ubs.js',
   './data/remume-tubarao.js',
-  './data/rename-2024.js'
+  './data/rename-2024.js',
+  './data/reme-ceaf-sc.js',
+  './manifest.json'
 ];
 
 const OPTIONAL_ASSETS = [
@@ -43,7 +46,15 @@ const OPTIONAL_ASSETS = [
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME).then(async (cache) => {
-      await cache.addAll(CORE_ASSETS);
+      // Um arquivo com problema não deve impedir a instalação dos demais
+      await Promise.allSettled(
+        CORE_ASSETS.map((url) =>
+          fetch(url, { cache: 'reload' }).then((res) => {
+            if (res && res.ok) return cache.put(url, res);
+            throw new Error(`Falha ao cachear ${url}: ${res && res.status}`);
+          })
+        )
+      );
       await Promise.allSettled(
         OPTIONAL_ASSETS.map((url) =>
           fetch(url)
