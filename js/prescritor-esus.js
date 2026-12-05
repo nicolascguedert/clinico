@@ -3,7 +3,7 @@
  * Prescritor Clínico e-SUS PEC com Auditoria Farmacoterapêutica em Tempo Real (v2.6.0 - Fase 6)
  */
 
-import { BULARIO_UBS } from '../data/bulario-ubs.js';
+import { BULARIO_COMPLETO } from '../data/bulario-completo.js';
 import { analisarInteracoesPrescricao } from './interacoes-stabilis.js';
 
 const STORAGE_KEY_ITENS = 'guia_ubs_prescricao_itens_v25';
@@ -44,7 +44,7 @@ export class PrescritorEsus {
   constructor(container, options = {}) {
     this.container = container;
     this.onChange = typeof options.onChange === 'function' ? options.onChange : null;
-    const listaBulario = Array.isArray(options.bulario) ? options.bulario : BULARIO_UBS;
+    const listaBulario = Array.isArray(options.bulario) ? options.bulario : BULARIO_COMPLETO;
     this.bularioPorId = new Map(listaBulario.map((m) => [m.id, m]));
 
     this.itens = this.#carregarItensSalvos();

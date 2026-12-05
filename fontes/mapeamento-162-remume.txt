@@ -1,0 +1,530 @@
+# MAPEAMENTO EXAUSTIVO DOS 162 MEDICAMENTOS DA FARMÁCIA BÁSICA (TUBARÃO/SC)
+*Cruzamento Bidirecional Clínico: Fármaco ➔ Doenças Tratadas, Múltiplas Indicações e Encaminhamentos Especializados (CEAF/SC e RENAME)*
+
+---
+
+### APRESENTAÇÃO E ESTRUTURA DO INVENTÁRIO
+Este documento cobre individualmente cada um dos 162 itens padronizados na Relação Municipal da Farmácia Básica de Tubarão/SC [2], integrando a correlação com as linhas de cuidado do Componente Básico (CBAF) [2, 3], Estratégico (CESAF) [3] e Especializado (CEAF/SC) [1, 3].
+
+---
+
+### BLOCO 1: MEDICAMENTOS GERAIS DA FARMÁCIA BÁSICA (ITENS 1 A 130)
+
+1. **Acetato de Retinol 50.000 UI/mL + Colecalciferol 10.000 UI/mL Solução Oral [2]:**
+   * *Doenças/Indicações:* Prevenção e tratamento de hipovitaminose A e D, raquitismo nutricional, suporte ao desenvolvimento infantil e puerpério [2, 3].
+   * *Fluxo Inverso:* Criança ou lactente em uso de polivitamínico profilático ou com atraso pôndero-estatural.
+
+2. **Acetilcisteína 20 mg/mL – Xarope Pediátrico [2]:**
+   * *Doenças/Indicações:* Afecções respiratórias hipersecretivas agudas (bronquiolite pós-fase crítica, traqueobronquite, hipersecreção mucosa) [2, 3].
+   * *Fluxo Inverso:* Tosse produtiva infantil.
+
+3. **Acetilcisteína 40 mg/mL – Xarope Adulto [2]:**
+   * *Doenças/Indicações:* Bronquite aguda, exacerbação de bronquite crônica, hipersecreção pulmonar [2, 3].
+   * *Fluxo Inverso:* Tosse carregada em adultos.
+
+4. **Aciclovir 200 mg comprimido [2]:**
+   * *Doenças/Indicações:* Herpes simples mucocutâneo e genital (tratamento agudo e profilaxia secundária em imunocompetentes), Herpes Zoster (fase precoce < 72h) [2, 3].
+   * *Fluxo Inverso:* Lesões vesiculares agrupadas em base eritematosa genital, orolabial ou em trajeto de dermátomo.
+
+5. **Ácido Acetilsalicílico (AAS) 100 mg comprimido [2]:**
+   * *Doenças/Indicações:* Antiagregante plaquetário em prevenção secundária de Infarto Agudo do Miocárdio (IAM), Acidente Vascular Cerebral Isquêmico (AVCi), Doença Arterial Periférica e prevenção primária de pré-eclâmpsia de alto risco na gestação [2, 3].
+   * *Múltiplas Indicações:* Doença aterosclerótica cardiovascular + obstetrícia de alto risco.
+   * *CEAF/Emergência:* No CEAF/emergência hospitalar associa-se a Clopidogrel pós-angioplastia coronária [1, 3].
+
+6. **Ácido Fólico 5 mg comprimido [2]:**
+   * *Doenças/Indicações:* Prevenção de defeitos do tubo neural no pré-natal (idealmente pré-concepcional), anemia megaloblástica por deficiência de folato, reposição em anemia hemolítica crônica e suplementação de suporte ao uso de Metotrexato [1, 2, 3].
+   * *Fluxo Inverso:* Gestante, paciente com anemia macrocítica ou portador de Artrite Reumatoide/Psoríase em uso de MTX [1, 2, 3].
+
+7. **Água Destilada para Injeção 10 mL [2]:**
+   * *Uso:* Diluente estéril para reconstituição e aplicação parenteral de medicamentos da UBS (ex.: ceftriaxona injetável, penicilina benzatina) [2, 3].
+
+8. **Albendazol 400 mg comprimido mastigável [2]:**
+   * *Doenças/Indicações:* Ascaridíase, enterobíase (oxiuríase), ancilostomíase, tricuríase, estrongiloidíase e giardíase [2, 3].
+   * *Fluxo Inverso:* Sintomas gastrointestinais inespecíficos, prurido anal noturno, eosinofilia.
+
+9. **Albendazol 40 mg/mL Suspensão Oral [2]:**
+   * *Doenças/Indicações:* Formulação líquida do albendazol para parasitoses intestinais em pediatria [2, 3].
+
+10. **Alendronato de Sódio 70 mg comprimido [2]:**
+    * *Doenças/Indicações:* Osteoporose pós-menopausa ou induzida por corticoterapia para prevenção de fraturas de vértebra e quadril [2, 3].
+    * *Fluxo Inverso:* Mulher idosa com densitometria óssea com T-score ≤ -2,5 ou história prévia de fratura por fragilidade.
+    * *CEAF/Especialista:* Em caso de intolerância esofágica grave ou falha terapêutica, encaminhar para Risedronato 35 mg, Ácido Zoledrônico ou Romosozumabe [1, 3].
+
+11. **Algestona Acetofenida 150 mg/mL + Enantato de Estradiol 10 mg/mL Solução Injetável [2]:**
+    * *Doenças/Indicações:* Contracepção hormonal combinada injetável mensal em mulheres em idade fértil [2, 3].
+
+12. **Alopurinol 100 mg comprimido [2]:**
+    * *Doenças/Indicações:* Gota crônica (redução de uricemia e prevenção de crises tofáceas agudas), litíase renal por ácido úrico, hiperuricemia secundária [2, 3].
+    * *Atenção UBS:* Nunca iniciar durante a crise aguda de artrite gotosa (iniciar após controle inflamatório com AINE/colchicina).
+
+13. **Amiodarona, Cloridrato 200 mg comprimido [2]:**
+    * *Doenças/Indicações:* Fibrilação atrial e flutter atrial crônicos ou paroxísticos, controle do ritmo em insuficiência cardíaca, profilaxia de taquiarritmias ventriculares complexas [2, 3].
+    * *Monitoramento UBS:* TSH (risco de hipo/hipertireoidismo induzido por amiodarona), ECG (intervalo QTc), radiografia de tórax e enzimas hepáticas.
+
+14. **Amoxicilina + Clavulanato de Potássio (250 mg + 62,5 mg)/5 mL Suspensão Oral [2]:**
+    * *Doenças/Indicações:* Otite média aguda complicada/recorrente, rinossinusite bacteriana aguda com falha de amoxicilina pura, pneumonia adquirida na comunidade (PAC) pediátrica e mordeduras animais [2, 3].
+
+15. **Amoxicilina 250 mg/5 mL Pó para Suspensão Oral [2]:**
+    * *Doenças/Indicações:* Primeira linha pediátrica para faringoamigdalite bacteriana estreptocócica, otite média aguda típica e pneumonia comunitária não complicada [2, 3].
+
+16. **Amoxicilina 500 mg cápsula/comprimido [2]:**
+    * *Doenças/Indicações:* Infecções respiratórias em adultos (faringites, sinusites, PAC leve), infecções cutâneas e profilaxia de endocardite infecciosa pré-procedimento odontológico [2, 3].
+
+17. **Amoxicilina 500 mg + Clavulanato de Potássio 125 mg comprimido [2]:**
+    * *Doenças/Indicações:* Infecções de vias aéreas por germes produtores de beta-lactamase, exacerbação infecciosa de DPOC, infecções de partes moles após mordedura ou ferimentos profundos [2, 3].
+
+18. **Anlodipino, Besilato 10 mg comprimido [2]:**
+    * *Doenças/Indicações:* Hipertensão arterial sistêmica em monoterapia ou combinada; controle sintomático de angina do peito estável e variante de Prinzmetal [2, 3].
+
+19. **Anlodipino, Besilato 5 mg comprimido [2]:**
+    * *Doenças/Indicações:* Dose inicial para HAS em idosos, nefropatas ou associação precoce com IECA/BRA; fenômeno de Raynaud [2, 3].
+
+20. **Atenolol 50 mg comprimido [2]:**
+    * *Doenças/Indicações:* Hipertensão arterial com angina associada, controle de arritmias supraventriculares, taquicardia sinusal e pós-infarto estável [2, 3].
+
+21. **Azitromicina 40 mg/mL Pó para Suspensão Oral [2]:**
+    * *Doenças/Indicações:* Pneumonias atípicas pediátricas (*Mycoplasma pneumoniae*, *Chlamydia*), coqueluche e alternativa em alérgicos à penicilina [2, 3].
+
+22. **Azitromicina 500 mg comprimido [2]:**
+    * *Doenças/Indicações:* Uretrite e cervicite por *Chlamydia trachomatis*, pneumonia atípica em adultos, faringite bacteriana em anafiláticos a beta-lactâmicos e ISTs no protocolo do SUS [2, 3].
+
+23. **Beclometasona, Dipropionato 250 mcg/dose Aerossol Oral [2]:**
+    * *Doenças/Indicações:* Corticoide inalatório de base para controle profilático e manutenção de asma brônquica persistente leve, moderada a grave [2, 3].
+    * *Orientação clínica:* Higienização oral (bochecho e gargarejo) pós-inalação para evitar candidíase orofaríngea [2, 3].
+
+24. **Bromoprida 4 mg/mL gotas [2]:**
+    * *Doenças/Indicações:* Antiemético e pró-cinético para náuseas, vômitos, plenitude pós-prandial e gastroparesia [2, 3].
+
+25. **Budesonida 50 mcg Aerossol Nasal [2]:**
+    * *Doenças/Indicações:* Rinite alérgica moderada a grave (perene ou sazonal), polipose nasal e rinossinusite crônica [2, 3].
+
+26. **Captopril 25 mg comprimido [2]:**
+    * *Doenças/Indicações:* Hipertensão arterial sistêmica, insuficiência cardíaca com fração reduzida e nefropatia diabética com microalbuminúria [2, 3].
+
+27. **Carbonato de Cálcio + Colecalciferol 500 mg + 400 UI [2]:**
+    * *Doenças/Indicações:* Suplementação mineral para prevenção e tratamento adjuvante da osteopenia/osteoporose em idosos, aporte no climatério e insuficiência dietética [2, 3].
+
+28. **Carvedilol 12,5 mg comprimido [2]:**
+    * *Doenças/Indicações:* Betabloqueador alfa-1/beta-1/beta-2 com ação cardioprotetora na Insuficiência Cardíaca com Fração Reduzida (ICFEr), cardiopatia isquêmica e HAS [2, 3].
+
+29. **Carvedilol 3,125 mg comprimido [2]:**
+    * *Doenças/Indicações:* Dose de introdução mandatória na ICFEr (titulação progressiva a cada 2 semanas para evitar piora da congestão) [2, 3].
+
+30. **Cefalexina 250 mg/5 mL Suspensão Oral [2]:**
+    * *Doenças/Indicações:* Cefalosporina de 1ª geração pediátrica para piodermites (impetigo, foliculite), celulite/erisipela inicial e ITU de repetição [2, 3].
+
+31. **Cefalexina 500 mg comprimido/cápsula [2]:**
+    * *Doenças/Indicações:* Infecções cutâneas e de tecidos moles por estafilococos/estreptococos, mastite puerperal e infecção urinária baixa na gestação [2, 3].
+
+32. **Ceftriaxona 1 g Solução Injetável [2]:**
+    * *Doenças/Indicações:* Cefalosporina de 3ª geração parenteral para infecção gonocócica (dose única IM de 500 mg a 1g associada à Azitromicina), pneumonia comunitária com indicação de dose na sala de estabilização da UBS antes de transferência, ou celulite moderada [2, 3].
+
+33. **Cetoconazol 2% Shampoo [2]:**
+    * *Doenças/Indicações:* Dermatite seborreica de couro cabeludo e tronco, pitiríase versicolor ("pano branco") [2, 3].
+
+34. **Ciclobenzaprina 5 mg comprimido [2]:**
+    * *Doenças/Indicações:* Espasmos musculares dolorosos agudos de origem musculoesquelética (lombalgia mecânica, cervicalgia, contraturas miofasciais) e suporte sintomático noturno na fibromialgia [2].
+
+35. **Cilostazol 100 mg comprimido [2]:**
+    * *Doenças/Indicações:* Inibidor da fosfodiesterase tipo 3 indicado para claudicação intermitente associada à Doença Arterial Periférica aterosclerótica (aumenta distância de caminhada sem dor) [2].
+
+36. **Ciprofloxacino, Cloridrato 500 mg comprimido [2]:**
+    * *Doenças/Indicações:* Pielonefrite aguda não complicada, diarreia bacteriana invasiva/disenteria (Shigella, Salmonella), prostatite bacteriana aguda ou crônica e ITU bacteriana com resistência a outras classes [2, 3].
+
+37. **Cloreto de Sódio 0,9% Solução Nasal 30 mL [2]:**
+    * *Doenças/Indicações:* Fluidificação de secreções e higiene da mucosa nasal em resfriados, gripes, rinossinusites e rinite alérgica em todas as idades [2, 3].
+
+38. **Complexo B Solução Injetável [2]:**
+    * *Doenças/Indicações:* Hipovitaminoses do complexo B, neurites e polineuropatias alcoólicas ou carrenciais na sala de medicação da UBS [2].
+
+39. **Cumarina + Troxerrutina 15/90 mg comprimido [2]:**
+    * *Doenças/Indicações:* Sintomas de insuficiência venosa crônica periférica de membros inferiores (edema, dor em peso, cansaço nas pernas) [2].
+
+40. **Dexametasona 0,1% Creme Dermatológico [2]:**
+    * *Doenças/Indicações:* Corticoterapia tópica para dermatoses inflamatórias pruriginosas (eczema agudo, dermatite de contato, picadas de inseto com forte reação inflamatória) [2, 3].
+
+41. **Dexclorfeniramina, Maleato 2 mg comprimido [2]:**
+    * *Doenças/Indicações:* Anti-histamínico clássico de 1ª geração para prurido agudo, urticária, reações alérgicas medicamentosas ou alimentares leves e coriza alérgica [2, 3].
+
+42. **Digoxina 0,25 mg comprimido [2]:**
+    * *Doenças/Indicações:* Controle da frequência cardíaca na fibrilação atrial associada à disfunção ventricular ou alívio de sintomas de ICFEr classe NYHA III/IV refratária [2, 3].
+    * *Alerta:* Monitorar sinais de intoxicação digitálica (náuseas, vômitos, xantopsia/visão amarela, bradiarritmias).
+
+43. **Dipirona Sódica 500 mg comprimido [2]:**
+    * *Doenças/Indicações:* Analgésico e antipirético de 1ª linha na APS para cefaleias, dores musculoesqueléticas, cólicas e febre [2, 3].
+
+44. **Dipirona Sódica 500 mg/mL Solução Oral Gotas [2]:**
+    * *Doenças/Indicações:* Forma pediátrica em gotas para alívio térmico e álgico imediato (1 gota/kg até limite de dose adulta) [2, 3].
+
+45. **Doxazosina 2 mg comprimido [2]:**
+    * *Doenças/Indicações:* Hiperplasia Prostática Benigna (HPB - melhora do fluxo urinário obstrutivo) e hipertensão arterial sistêmica como medicação associada [2, 3].
+
+46. **Enalapril, Maleato 10 mg comprimido [2]:**
+    * *Doenças/Indicações:* Hipertensão arterial, ICFEr e proteção renal pós-infarto [2, 3].
+
+47. **Enalapril, Maleato 20 mg comprimido [2]:**
+    * *Doenças/Indicações:* Dose alvo para controle pressórico e bloqueio neuro-hormonal completo em pacientes com disfunção sistólica de VE [2, 3].
+
+48. **Enalapril, Maleato 5 mg comprimido [2]:**
+    * *Doenças/Indicações:* Dose inicial para início gradual em idosos com hipotensão postural ou DRC leve a moderada [2, 3].
+
+49. **Espironolactona 25 mg comprimido [2]:**
+    * *Doenças/Indicações:* Redução de mortalidade na ICFEr, 4º fármaco na hipertensão arterial resistente, ascite em cirróticos, SOP e acne hormonal feminina [2, 3].
+
+50. **Estriol 1 mg/g Creme Vaginal [2]:**
+    * *Doenças/Indicações:* Síndrome geniturinária da menopausa (atrofia vulvovaginal, ressecamento vaginal, dispareunia e cistites recorrentes pós-menopausa) [2, 3].
+
+51. **Finasterida 5 mg comprimido [2]:**
+    * *Doenças/Indicações:* Inibidor da 5-alfa redutase para Hiperplasia Prostática Benigna volumosa (reduz tamanho prostático e risco de retenção urinária aguda) [2, 3].
+
+52. **Fluconazol 150 mg cápsula [2]:**
+    * *Doenças/Indicações:* Candidíase vulvovaginal aguda (dose única) ou recorrente (esquema semanal supressivo), dermatomicoses extensas e onicomicoses [2, 3].
+
+53. **Furosemida 40 mg comprimido [2]:**
+    * *Doenças/Indicações:* Diurético de alça para alívio de congestão e sobrecarga hídrica na ICFEr, edema nefrótico, ascite cirrótica e hipertensão associada à insuficiência renal [2, 3].
+
+54. **Glibenclamida 5 mg comprimido [2]:**
+    * *Doenças/Indicações:* Sulfonilureia para controle do Diabetes Mellitus tipo 2 [2, 3].
+    * *Atenção UBS:* Evitar em idosos pelo risco acentuado de hipoglicemia grave prolongada.
+
+55. **Gliclazida 30 mg comprimido de liberação prolongada [2]:**
+    * *Doenças/Indicações:* Sulfonilureia de liberação modificada para DM2, com perfil cardiovascular e menor incidência de hipoglicemia comparada à glibenclamida [2, 3].
+
+56. **Hidroclorotiazida 25 mg comprimido [2]:**
+    * *Doenças/Indicações:* Diurético tiazídico de primeira linha na HAS essencial isolada ou em associação com IECA/BRA ou BCC [2, 3].
+
+57. **Hidrocortisona, Acetato 1% Creme Dermatológico [2]:**
+    * *Doenças/Indicações:* Corticosteroide de baixa potência seguro para áreas de pele fina, face, dobras e crianças com eczema, dermatite atópica leve ou dermatite de fraldas [2, 3].
+
+58. **Hidróxido de Alumínio 60 mg/mL Suspensão Oral [2]:**
+    * *Doenças/Indicações:* Antiácido para pirose, queimação epigástrica, dispepsia, esofagite e gastrite na fase de alívio rápido de sintomas [2, 3].
+
+59. **Ibuprofeno 50 mg/mL Solução Oral Gotas [2]:**
+    * *Doenças/Indicações:* Anti-inflamatório, analgésico e antipirético pediátrico para febre alta refratária e processos inflamatórios agudos (otites, faringites) [2, 3].
+
+60. **Ibuprofeno 600 mg comprimido [2]:**
+    * *Doenças/Indicações:* AINE oral para afecções osteomusculares agudas, artralgias inflamatórias, odontalgias, cólica menstrual (dismenorreia) e crise de migrânea [2, 3].
+
+61. **Insulina Glargina 100 UI/mL Tubete Solução Injetável [2]:**
+    * *Doenças/Indicações:* Análoga de ação ultralenta sem pico plasmático, indicada conforme protocolo municipal/estadual para DM1 ou DM2 com hipoglicemias noturnas severas [1, 2, 3].
+
+62. **Insulina Humana NPH 100 UI/mL Suspensão Injetável em Caneta [2]:**
+    * *Doenças/Indicações:* Cobertura basal diária de insulina para DM1, DM2 descompensado e diabetes gestacional [2, 3].
+
+63. **Insulina Humana NPH 100 UI/mL Suspensão Injetável em Frasco [2]:**
+    * *Doenças/Indicações:* Apresentação tradicional em frasco para aspiração com seringa/agulha para controle glicêmico basal [2, 3].
+
+64. **Insulina Humana Regular 100 UI/mL Solução Injetável em Caneta [2]:**
+    * *Doenças/Indicações:* Insulina prandial de ação rápida para administração 30 minutos antes das refeições no DM1 e DM2 [2, 3].
+
+65. **Insulina Humana Regular 100 UI/mL Solução Injetável em Frasco [2]:**
+    * *Doenças/Indicações:* Apresentação em frasco para controle glicêmico prandial e correção de hiperglicemias agudas na sala de observação da UBS [2, 3].
+
+66. **Ipratrópio, Brometo 0,25 mg/mL Solução para Inalação [2]:**
+    * *Doenças/Indicações:* Anticolinérgico inalatório para crise de asma associado a salbutamol e manutenção/crise de DPOC [2, 3].
+
+67. **Isossorbida, Dinitrato 5 mg Sublingual [2]:**
+    * *Doenças/Indicações:* Alívio agudo de episódio de angina do peito (dor isquêmica miocárdica) e manejo inicial da dor precordial coronariana enquanto se regula o SAMU [2, 3].
+
+68. **Isossorbida, Mononitrato 20 mg comprimido [2]:**
+    * *Doenças/Indicações:* Prevenção e tratamento crônico da angina do peito crônica estável e vasodilatação associada na insuficiência cardíaca [2, 3].
+
+69. **Ivermectina 6 mg comprimido [2]:**
+    * *Doenças/Indicações:* Escabiose (sarna humana), pediculose (piolho), estrongiloidíase intestinal e filariose [2, 3].
+
+70. **Lactulose 667 mg/mL Xarope [2]:**
+    * *Doenças/Indicações:* Constipação intestinal crônica funcional (em idosos, gestantes e crianças) e redução de hiperamonemia na profilaxia de encefalopatia hepática em cirróticos [2, 3].
+
+71. **Levodopa 100 mg + Benserazida 25 mg comprimido/cápsula [2]:**
+    * *Doenças/Indicações:* Terapia de reposição dopaminérgica na Doença de Parkinson e síndrome de pernas inquietas grave [2, 3].
+    * *Especialista (CEAF):* Casos avançados com flutuações motoras ("wearing-off") associam Pramipexol, Entacapona ou Amantadina [1, 3].
+
+72. **Levofloxacino 500 mg comprimido [2]:**
+    * *Doenças/Indicações:* Quinolona respiratória para Pneumonia Adquirida na Comunidade em idosos com comorbidades, rinossinusite bacteriana com falha de beta-lactâmicos e ITU alta complicada [2, 3].
+
+73. **Levonorgestrel 0,15 mg + Etinilestradiol 0,03 mg comprimido [2]:**
+    * *Doenças/Indicações:* Anticoncepcional oral combinado diário de baixa dosagem para planejamento reprodutivo e controle de ciclos irregulares [2, 3].
+
+74. **Levonorgestrel 0,75 mg comprimido [2]:**
+    * *Doenças/Indicações:* Contracepção de emergência pós-coito desprotegido (idealmente administrado nas primeiras 72 horas) [2, 3].
+
+75. **Levotiroxina Sódica 100 mcg comprimido [2]:**
+    * *Doenças/Indicações:* Reposição hormonal no hipotireoidismo primário severo ou supressão de TSH pós-câncer tireoidiano [2, 3].
+
+76. **Levotiroxina Sódica 25 mcg comprimido [2]:**
+    * *Doenças/Indicações:* Dose de início em idosos com comorbidades cardiovasculares ou hipotireoidismo subclínico com indicação de tratamento [2, 3].
+
+77. **Levotiroxina Sódica 50 mcg comprimido [2]:**
+    * *Doenças/Indicações:* Dose média de manutenção para adultos com hipotireoidismo primário [2, 3].
+
+78. **Loratadina 10 mg comprimido [2]:**
+    * *Doenças/Indicações:* Anti-histamínico de 2ª geração (não-sedativo) para rinite alérgica e urticária crônica espontânea [2, 3].
+
+79. **Loratadina 1 mg/mL Xarope [2]:**
+    * *Doenças/Indicações:* Formulação líquida da loratadina para rinite alérgica e alergias cutâneas pediátricas [2, 3].
+
+80. **Losartana Potássica 50 mg comprimido [2]:**
+    * *Doenças/Indicações:* Hipertensão arterial sistêmica, insuficiência cardíaca com fração reduzida e nefropatia diabética em substituição a IECA nos casos de tosse seca [2, 3].
+
+81. **Medroxiprogesterona 25 mg + Estradiol 5 mg/0,5 mL Suspensão Injetável [2]:**
+    * *Doenças/Indicações:* Contraceptivo hormonal combinado mensal injetável [2, 3].
+
+82. **Medroxiprogesterona, Acetato 150 mg/mL Suspensão Injetável [2]:**
+    * *Doenças/Indicações:* Contracepção progestagênica intramuscular trimestral, segura durante a amamentação e em mulheres com contraindicação a estrogênios [2, 3].
+
+83. **Metformina, Cloridrato 500 mg comprimido [2]:**
+    * *Doenças/Indicações:* Dose inicial para DM2, pré-diabetes de alto risco e síndrome dos ovários policísticos (SOP) [2, 3].
+
+84. **Metformina, Cloridrato 850 mg comprimido [2]:**
+    * *Doenças/Indicações:* Dose de titulação plena (até 2550 mg/dia) no DM2 com ação de proteção cardiovascular e peso neutro [2, 3].
+
+85. **Metildopa 250 mg comprimido [2]:**
+    * *Doenças/Indicações:* Anti-hipertensivo simpatolítico de escolha e alta segurança na hipertensão crônica na gestação e pré-eclâmpsia leve [2, 3].
+
+86. **Metoprolol, Succinato 100 mg comprimido de liberação prolongada [2]:**
+    * *Doenças/Indicações:* Dose plena para cardiopatia isquêmica, controle de FC em fibrilação atrial e melhora de sobrevida na ICFEr [2, 3].
+
+87. **Metoprolol, Succinato 50 mg comprimido de liberação prolongada [2]:**
+    * *Doenças/Indicações:* Dose intermediária na titulação de insuficiência cardíaca e hipertensão associada a taquiarritmias [2, 3].
+
+88. **Metronidazol (Benzoilmetronidazol) 40 mg/mL Suspensão Oral [2]:**
+    * *Doenças/Indicações:* Formulação pediátrica para amebíase intestinal, giardíase e infecções anaeróbicas infantis [2, 3].
+
+89. **Metronidazol 100 mg/g Gel Vaginal [2]:**
+    * *Doenças/Indicações:* Tratamento tópico da vaginose bacteriana (*Gardnerella vaginalis*) [2, 3].
+
+90. **Metronidazol 250 mg comprimido [2]:**
+    * *Doenças/Indicações:* Tratamento de giardíase, tricomoníase e infecções orais [2, 3].
+
+91. **Metronidazol 400 mg comprimido [2]:**
+    * *Doenças/Indicações:* Amebíase hepática e intestinal invasiva, tricomoníase urogenital e doença inflamatória pélvica (DIP) associado a ceftriaxona/doxiciclina [2, 3].
+
+92. **Miconazol, Nitrato 2% Creme Dermatológico [2]:**
+    * *Doenças/Indicações:* Micoses superficiais (tinea pedis, cruris, corporis) e candidíase cutânea [2, 3].
+
+93. **Miconazol, Nitrato 2% Creme Vaginal [2]:**
+    * *Doenças/Indicações:* Candidíase vulvovaginal não complicada [2, 3].
+
+94. **Mikania Glomerata (Xarope de Guaco) [2]:**
+    * *Doenças/Indicações:* Fitoterápico expectorante e broncodilatador leve para afecções das vias aéreas superiores com tosse seca ou pouco produtiva [2, 3].
+
+95. **Mupirocina 20 mg/g Pomada [2]:**
+    * *Doenças/Indicações:* Antibacteriano tópico contra estafilococos (*S. aureus*) e estreptococos em impetigo e lesões traumáticas infectadas [2].
+
+96. **Nimesulida 100 mg comprimido [2]:**
+    * *Doenças/Indicações:* AINE oral para alívio agudo (máximo 5 a 7 dias) de dor inflamatória, sinusites agudas, odontalgias e bursites [2].
+
+97. **Nistatina 100.000 UI/mL Suspensão Oral [2]:**
+    * *Doenças/Indicações:* Candidíase orofaríngea ("sapinho") em recém-nascidos, lactentes, idosos com próteses dentárias ou pós-corticoide inalatório [2, 3].
+
+98. **Nitrofurantoína 100 mg cápsula [2]:**
+    * *Doenças/Indicações:* Primeira escolha para infecção do trato urinário baixo (cistite não complicada) em mulheres e gestantes (exceto a termo) [2, 3].
+
+99. **Noretisterona 0,35 mg comprimido [2]:**
+    * *Doenças/Indicações:* Minipílula progestagênica indicada na contracepção durante a amamentação exclusiva ou intolerância absoluta a estrogênios [2, 3].
+
+100. **Noretisterona 50 mg + Estradiol 5 mg/mL Solução Injetável [2]:**
+     * *Doenças/Indicações:* Contracepção hormonal combinada injetável mensal [2, 3].
+
+101. **Óleo Mineral 100% [2]:**
+     * *Doenças/Indicações:* Laxativo emoliente para constipação crônica, fecaloma e alívio de dor evacuatória em fissuras anais [2, 3].
+
+102. **Omeprazol 20 mg cápsula [2]:**
+     * *Doenças/Indicações:* Doença do refluxo gastroesofágico (DRGE), úlcera péptica ativa, dispepsia funcional e gastroproteção em polifarmácia/AINEs [2, 3].
+
+103. **Ondansetrona 4 mg Comprimido Orodispersível [2]:**
+     * *Doenças/Indicações:* Antiemético antagonista 5-HT3 de rápida absorção sublingual/orodispersível para náuseas agudas, gastroenterites e vômitos incoercíveis [2, 3].
+
+104. **Ondansetrona 8 mg Comprimido Orodispersível [2]:**
+     * *Doenças/Indicações:* Dose plena para êmese severa ou adultos com vômitos frequentes [2, 3].
+
+105. **Oseltamivir, Fosfato 30 mg cápsula [2]:**
+     * *Doenças/Indicações:* Antiviral inibidor da neuraminidase para Síndrome Respiratória Aguda Grave (SRAG) ou Síndrome Gripal em grupos de risco (crianças < 15 kg) por Influenza A e B [2, 3].
+
+106. **Oseltamivir, Fosfato 45 mg cápsula [2]:**
+     * *Doenças/Indicações:* Faixa de peso intermediária pediátrica (15 a 23 kg) para tratamento de Influenza [2, 3].
+
+107. **Oseltamivir, Fosfato 75 mg cápsula [2]:**
+     * *Doenças/Indicações:* Dose padrão adulto para Síndrome Gripal em gestantes, idosos e cardiopatas, ou SRAG hospitalar [2, 3].
+
+108. **Paracetamol 200 mg/mL Solução Oral Gotas [2]:**
+     * *Doenças/Indicações:* Antipirético e analgésico de rotina em recém-nascidos, lactentes e crianças pequenas [2, 3].
+
+109. **Paracetamol 500 mg comprimido [2]:**
+     * *Doenças/Indicações:* Dor leve a moderada e febre em adultos, primeira linha analgésica em gestantes e hepatopatas leves com dose restrita [2, 3].
+
+110. **Penicilina G Benzatina 1.200.000 UI Injetável [2]:**
+     * *Doenças/Indicações:* Faringite estreptocócica aguda, profilaxia primária e secundária da Febre Reumática e tratamento de Sífilis (primária, secundária, latente e na gestação) [2, 3].
+
+111. **Permetrina 5% Loção [2]:**
+     * *Doenças/Indicações:* Primeira escolha para escabiose (sarna humana) em adultos, gestantes e lactentes acima de 2 meses [2, 3].
+
+112. **Polimixina B + Neomicina + Fluocinolona + Lidocaína Solução Otológica [2]:**
+     * *Doenças/Indicações:* Otite externa aguda infecciosa com membrana timpânica comprovadamente íntegra [2, 3].
+
+113. **Prednisolona, Fosfato Sódico 3 mg/mL Solução Oral [2]:**
+     * *Doenças/Indicações:* Corticoide oral de primeira escolha na pediatria para laringite estridulosa, exacerbação de asma/broncoespasmo e vasculites [2, 3].
+
+114. **Prednisona 20 mg comprimido [2]:**
+     * *Doenças/Indicações:* Exacerbação moderada a grave de asma brônquica ou DPOC, gota aguda, paralisia facial de Bell e doenças autoimunes em fase de remissão na UBS [2, 3].
+
+115. **Prednisona 5 mg comprimido [2]:**
+     * *Doenças/Indicações:* Dose de manutenção, titulação ou desmame progressivo da corticoterapia oral [2, 3].
+
+116. **Prometazina 25 mg comprimido [2]:**
+     * *Doenças/Indicações:* Fenotiazínico anti-histamínico e sedativo para náuseas/vômitos refratários, cinetose, reações alérgicas cutâneas agudas e adjuvante sedativo em agitação psicomotora leve [2, 3].
+
+117. **Propranolol, Cloridrato 40 mg comprimido [2]:**
+     * *Doenças/Indicações:* HAS [2, 3], profilaxia primária e secundária de hemorragia digestiva por varizes esofágicas na cirrose, profilaxia de enxaqueca crônica, tremor essencial e alívio adrenérgico em hipertireoidismo.
+
+118. **Sais para Reidratação Oral (SRO) [2]:**
+     * *Doenças/Indicações:* Prevenção e tratamento da desidratação secundária a diarreia aguda e gastroenterites virais/bacterianas [2, 3].
+
+119. **Salbutamol 100 mcg/dose Aerossol Oral [2]:**
+     * *Doenças/Indicações:* Beta-2 agonista de curta duração (SABA) para alívio imediato do broncoespasmo na asma, bronquiolite e DPOC [2, 3].
+
+120. **Sinvastatina 20 mg comprimido [2]:**
+     * *Doenças/Indicações:* Prevenção cardiovascular e redução de LDL-colesterol na dislipidemia e aterosclerose subclínica [2, 3].
+
+121. **Sinvastatina 40 mg comprimido [2]:**
+     * *Doenças/Indicações:* Dose plena para dislipidemia mista e alto risco cardiovascular no SUS [2, 3].
+
+122. **Sulfametoxazol + Trimetoprima 400 mg + 80 mg comprimido [2]:**
+     * *Doenças/Indicações:* Cistite, infecções de pele por estafilococo sensível, e profilaxia de pneumonia por *Pneumocystis jirovecii* ou neurotoxoplasmose em imunocomprometidos [2, 3].
+
+123. **Sulfametoxazol + Trimetoprima (40 mg + 8 mg)/mL Suspensão Oral [2]:**
+     * *Doenças/Indicações:* Forma pediátrica para infecções bacterianas das vias aéreas e trato urinário [2, 3].
+
+124. **Sulfato Ferroso 25 mg/mL (ferro elementar) Solução Oral Gotas [2]:**
+     * *Doenças/Indicações:* Profilaxia da anemia ferropriva em lactentes (Programa Nacional de Suplementação de Ferro) e tratamento de anemia microcítica infantil [2, 3].
+
+125. **Sulfato Ferroso 40 mg (ferro elementar) comprimido [2]:**
+     * *Doenças/Indicações:* Prevenção e tratamento de anemia ferropriva em gestantes, puérperas e adultos com perda sanguínea ou má absorção [2, 3].
+
+126. **Tiamina, Cloridrato 300 mg comprimido (Vitamina B1) [2]:**
+     * *Doenças/Indicações:* Prevenção e tratamento da Encefalopatia de Wernicke, neuropatia alcoólica e carências nutricionais em etilistas crônicos [2, 3].
+
+127. **Timolol, Maleato 0,5% Solução Oftálmica [2]:**
+     * *Doenças/Indicações:* Betabloqueador ocular para redução da pressão intraocular no glaucoma de ângulo aberto e hipertensão ocular [1, 2, 3].
+
+128. **Tobramicina 0,3% Solução Oftálmica [2]:**
+     * *Doenças/Indicações:* Colírio aminoglicosídeo para conjuntivites bacterianas purulentas, blefarites e ceratites superficiais [2].
+
+129. **Varfarina Sódica 5 mg comprimido [2]:**
+     * *Doenças/Indicações:* Anticoagulante oral antagonista da vitamina K para profilaxia de AVC na fibrilação atrial não valvar e valvar mecânica, tratamento de TVP e TEP [2, 3].
+     * *Monitoramento UBS:* RNI periódico (alvo 2,0 a 3,0 na maioria das indicações; 2,5 a 3,5 em próteses metálicas).
+
+130. **Verapamil, Cloridrato 80 mg comprimido [2]:**
+     * *Doenças/Indicações:* Bloqueador dos canais de cálcio não-diidropiridínico para controle de frequência na fibrilação atrial com função sistólica preservada, taquicardias supraventriculares e hipertensão com contraindicação a betabloqueador [2, 3].
+
+---
+
+### BLOCO 2: PSICOTRÓPICOS E CONTROLADOS DA PORTARIA 344/98 (ITENS 131 A 162)
+
+131. **Ácido Valproico 250 mg cápsula [2]:**
+     * *Doenças/Indicações:* Epilepsia focal ou primariamente generalizada, transtorno bipolar (fase de mania e manutenção) e profilaxia de migrânea refratária [2, 3].
+
+132. **Ácido Valproico 500 mg comprimido [2]:**
+     * *Doenças/Indicações:* Dose plena para estabilização de humor em transtorno bipolar e controle crônico de crises convulsivas [2, 3].
+
+133. **Amitriptilina, Cloridrato 25 mg comprimido [2]:**
+     * *Doenças/Indicações:* Antidepressivo tricíclico usado na depressão, profilaxia de enxaqueca crônica, dor neuropática, fibromialgia e insônia [2, 3].
+
+134. **Amitriptilina, Cloridrato 75 mg comprimido [2]:**
+     * *Doenças/Indicações:* Dose terapêutica antidepressiva para depressão maior moderada a grave [2, 3].
+
+135. **Biperideno, Cloridrato 2 mg comprimido [2]:**
+     * *Doenças/Indicações:* Anticolinérgico central para controle de sintomas extrapiramidais e parkinsonismo induzido por antipsicóticos (haloperidol, clorpromazina) [2, 3].
+
+136. **Carbamazepina 200 mg comprimido [2]:**
+     * *Doenças/Indicações:* Epilepsia focal e crises tônico-clônicas, primeira linha na Neuralgia do Trigêmeo e estabilizador de humor no Transtorno Bipolar [2, 3].
+
+137. **Carbamazepina 20 mg/mL Suspensão Oral [2]:**
+     * *Doenças/Indicações:* Formulação líquida da carbamazepina para epilepsias infantis [2, 3].
+
+138. **Carbonato de Lítio 300 mg comprimido [2]:**
+     * *Doenças/Indicações:* Padrão-ouro estabilizador do humor para Transtorno Afetivo Bipolar (mania, depressão bipolar e prevenção de recorrências/suicídio) [2, 3].
+     * *Monitoramento UBS:* Litemia semestral (alvo 0,6 a 0,8 mEq/L), função renal e tireoidiana periódicas.
+
+139. **Citalopram 20 mg comprimido [2]:**
+     * *Doenças/Indicações:* Inibidor seletivo da recaptação de serotonina (ISRS) para depressão unipolar e transtorno do pânico em adultos e idosos [2].
+
+140. **Clonazepam 2,5 mg/mL Solução Oral Gotas [2]:**
+     * *Doenças/Indicações:* Benzodiazepínico em gotas para crises de pânico agudas, transtornos de ansiedade refratários e adjuvante em insônia [2, 3].
+
+141. **Clonazepam 2 mg comprimido [2]:**
+     * *Doenças/Indicações:* Benzodiazepínico de meia-vida intermediária para ansiedade grave aguda, acatisia e fobia social [2, 3].
+
+142. **Clorpromazina, Cloridrato 100 mg comprimido [2]:**
+     * *Doenças/Indicações:* Antipsicótico de baixa potência e forte ação sedativa para esquizofrenia crônica, agitação psicomotora e soluço intratável [2, 3].
+
+143. **Clorpromazina, Cloridrato 25 mg comprimido [2]:**
+     * *Doenças/Indicações:* Início de tratamento para idosos, agitação leve e manejo de náuseas/soluços refratários [2, 3].
+
+144. **Clorpromazina, Cloridrato 40 mg/mL Solução Oral [2]:**
+     * *Doenças/Indicações:* Apresentação líquida para ajuste gradual de dose ou pacientes com disfagia grave [2, 3].
+
+145. **Codeína 30 mg comprimido (Fosfato de Codeína) [2]:**
+     * *Doenças/Indicações:* Opioide fraco para dor crônica de intensidade moderada (degrau 2 da escada analgésica da OMS) e tosse refratária [1, 2, 3].
+
+146. **Diazepam 10 mg comprimido [2]:**
+     * *Doenças/Indicações:* Benzodiazepínico de ação prolongada para transtorno de ansiedade grave, espasmos musculares severos, abstinência alcoólica e emergências [2, 3].
+
+147. **Escitalopram 10 mg comprimido [2]:**
+     * *Doenças/Indicações:* ISRS de alta seletividade para Transtorno Depressivo Maior, Transtorno de Ansiedade Generalizada (TAG), Fobia Social e TOC com excelente tolerabilidade no idoso [2].
+
+148. **Fenitoína Sódica 100 mg comprimido [2]:**
+     * *Doenças/Indicações:* Controle e profilaxia de crises convulsivas tônico-clônicas generalizadas e crises focais [2, 3].
+
+149. **Fenobarbital 100 mg comprimido [2]:**
+     * *Doenças/Indicações:* Anticonvulsivante barbitúrico para epilepsia em adultos [2, 3].
+
+150. **Fenobarbital 40 mg/mL Solução Oral Gotas [2]:**
+     * *Doenças/Indicações:* Formulação clássica em gotas para epilepsia e convulsões neonatais/pediátricas [2, 3].
+
+151. **Fluoxetina, Cloridrato 20 mg cápsula [2]:**
+     * *Doenças/Indicações:* Depressão maior, bulimia nervosa, transtorno obsessivo-compulsivo (TOC) e transtorno disfórico pré-menstrual (TDPM) [2, 3].
+
+152. **Haloperidol 2 mg/mL Solução Oral Gotas [2]:**
+     * *Doenças/Indicações:* Antipsicótico típico de alta potência em gotas para controle de quadros de delirium hiperativo no idoso e psicoses pediátricas [2, 3].
+
+153. **Haloperidol 5 mg comprimido [2]:**
+     * *Doenças/Indicações:* Manejo ambulatorial de esquizofrenia, transtorno delirante persistente e mania aguda com sintomas psicóticos [2, 3].
+
+154. **Imipramina, Cloridrato 25 mg comprimido [2]:**
+     * *Doenças/Indicações:* Antidepressivo tricíclico para episódios depressivos maiores, transtorno de pânico e enurese noturna em crianças a partir de 6 anos [2].
+
+155. **Levomepromazina, Maleato 100 mg comprimido [2]:**
+     * *Doenças/Indicações:* Antipsicótico sedativo potente para estados psicóticos graves, agitação psicomotora intensa e dor crônica em cuidados paliativos [2].
+
+156. **Levomepromazina, Maleato 25 mg comprimido [2]:**
+     * *Doenças/Indicações:* Dose inicial para ansiedade extrema, insônia refratária em pacientes psiquiátricos e sedação paliativa [2].
+
+157. **Lorazepam 2 mg comprimido [2]:**
+     * *Doenças/Indicações:* Benzodiazepínico sem metabólitos ativos (metabolização puramente por glicuronidação), seguro em hepatopatas e idosos para ansiedade aguda e insônia [2].
+
+158. **Pregabalina 75 mg comprimido [2]:**
+     * *Doenças/Indicações:* Dor neuropática periférica (neuropatia diabética, neuralgia pós-herpética), Transtorno de Ansiedade Generalizada (TAG) e fibromialgia [1, 2, 3].
+
+159. **Risperidona 1 mg comprimido [2]:**
+     * *Doenças/Indicações:* Antipsicótico atípico para controle de sintomas psicóticos na esquizofrenia, mania bipolar, alterações comportamentais com agressividade no Autismo (TEA) e agitação em demências [1, 2, 3].
+
+160. **Risperidona 3 mg comprimido [2]:**
+     * *Doenças/Indicações:* Dose plena para estabilização de esquizofrenia e mania bipolar em adultos [1, 2, 3].
+
+161. **Sertralina, Cloridrato 50 mg comprimido [2]:**
+     * *Doenças/Indicações:* Depressão maior, TAG, TOC, transtorno de pânico, estresse pós-traumático (TEPT); primeira escolha de antidepressivo em coronariopatas e idosos polimedicados [2].
+
+162. **Valproato de Sódio 50 mg/mL Solução Oral [2]:**
+     * *Doenças/Indicações:* Formulação pediátrica líquida do ácido valproico para crises epilépticas infantis [2, 3].
+
+---
+
+### CRITÉRIOS DE INTEGRAÇÃO COM CEAF/SC E ENCAMINHAMENTOS
+* **Falha Terapêutica na UBS:**
+  * *Osteoporose (Alendronato [2, 3]):* Fratura em vigência ou intolerância esofágica ➔ Encaminhar para **Risedronato**, **Ácido Zoledrônico** ou **Romosozumabe** [1, 3].
+  * *Diabetes Tipo 2 (Metformina/Gliclazida/Insulinas [2, 3]):* Comorbidade cardiovascular ou renal ativa ➔ Abrir processo de **Dapagliflozina 10 mg** [1, 3].
+  * *Asma Persistente Severa (Beclometasona/Salbutamol [2, 3]):* Crises frequentes e eosinofilia alta ➔ Encaminhar ao pneumologista para biológicos: **Omalizumabe**, **Mepolizumabe** ou **Benralizumabe** [1, 3].
+  * *Epilepsia Refratária (Fenobarbital/Carbamazepina/Valproato [2, 3]):* ➔ Encaminhar para **Levetiracetam**, **Lamotrigina**, **Topiramato**, **Vigabatrina** ou **Canabidiol** [1, 3].
+  * *Doença de Parkinson (Levodopa/Benserazida [2, 3]):* Flutuações motoras ➔ **Pramipexol**, **Rasagilina**, **Entacapona** ou **Amantadina** [1, 3].
+  * *Esquizofrenia / Bipolaridade Refratária (Haloperidol/Risperidona [1, 2, 3]):* Falha a 2 esquemas ou risco de suicídio ➔ Encaminhar ao CAPS/Psiquiatria para **Clozapina**, **Quetiapina** ou **Olanzapina** [1, 3].

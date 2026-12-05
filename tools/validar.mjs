@@ -16,13 +16,13 @@ async function main() {
   const erros = [];
   const avisos = [];
 
-  const bularioMod = await import(pathToFileURL(path.join(ROOT_DIR, 'data/bulario-ubs.js')).href);
+  const bularioMod = await import(pathToFileURL(path.join(ROOT_DIR, 'data/bulario-completo.js')).href);
   const doencasMod = await import(pathToFileURL(path.join(ROOT_DIR, 'data/doencas-ubs.js')).href);
   const remumeMod = await import(pathToFileURL(path.join(ROOT_DIR, 'data/remume-tubarao.js')).href);
 
   const schemaMod = await import(pathToFileURL(path.join(ROOT_DIR, 'data/schema-ubs.js')).href);
   const enrMod = await import(pathToFileURL(path.join(ROOT_DIR, 'data/enriquecer-bulario.js')).href);
-  const bularioBruto = bularioMod.BULARIO_UBS || [];
+  const bularioBruto = bularioMod.BULARIO_COMPLETO || [];
   const doencas = doencasMod.DOENCAS_UBS || [];
   const remume =
     remumeMod.REMUME_TUBARAO ||
@@ -175,6 +175,94 @@ async function main() {
         erros.push(`${path.relative(ROOT_DIR, arq)}: "${m[1]}" usa remumeN=${m[2]}, mas o item #${m[2]} da REMUME é "${desc}".`);
       }
     }
+  }
+
+  // ---------------------------------------------------------------
+  // Farmacoterapia bidirecional e guias (dados v2.9)
+  // ---------------------------------------------------------------
+  try {
+    const idxMod = await import(pathToFileURL(path.join(ROOT_DIR, 'js/farmaco-index.js')).href);
+    const g162 = await import(pathToFileURL(path.join(ROOT_DIR, 'data/guia-remume.js')).href);
+    const bi = await import(pathToFileURL(path.join(ROOT_DIR, 'data/farmacoterapia-bidirecional.js')).href);
+    const vocabMod = await import(pathToFileURL(path.join(ROOT_DIR, 'data/condicoes-vocab.js')).href);
+    const guias = await import(pathToFileURL(path.join(ROOT_DIR, 'data/guias-texto.js')).href);
+
+    // a) mapeamento dos 162 precisa coincidir com a REMUME (mesmo nº e mesmo princípio ativo)
+    const porN = new Map(remume.map((r) => [Number(r.n), r]));
+    if (g162.GUIA_REMUME.length !== remume.length) {
+      erros.push(`data/guia-remume.js tem ${g162.GUIA_REMUME.length} itens, mas a REMUME tem ${remume.length}.`);
+    }
+    for (const item of g162.GUIA_REMUME) {
+      const r = porN.get(item.n);
+      if (!r) erros.push(`guia-remume: item #${item.n} "${item.nome}" não existe na REMUME.`);
+      else if (idxMod.chaveDoNome(item.nome) !== idxMod.chaveDoNome(r.d)) {
+        erros.push(`guia-remume: item #${item.n} é "${item.nome}", mas na REMUME o #${item.n} é "${r.d}".`);
+      }
+    }
+
+    // b) vocabulário de condições
+    const idsVocab = new Set();
+    for (const c of vocabMod.CONDICOES_VOCAB) {
+      if (idsVocab.has(c.id)) erros.push(`condicoes-vocab: id repetido "${c.id}".`);
+      idsVocab.add(c.id);
+      for (const padrao of c.a) {
+        try { new RegExp(padrao); } catch { erros.push(`condicoes-vocab: expressão inválida em "${c.id}": ${padrao}`); }
+      }
+      if (!vocabMod.AREAS_ORDEM.includes(c.area)) avisos.push(`condicoes-vocab: área "${c.area}" de "${c.id}" não está em AREAS_ORDEM.`);
+    }
+
+    // c) cobertura do grafo
+    const I = idxMod.obterIndice();
+    for (const linha of bi.FLUXO2_MEDICAMENTO_DIAGNOSTICO) {
+      const achou = linha.medicamentos.some((n) => I.chavesNoTexto(n).length);
+      if (!achou) avisos.push(`Fluxo 2: a linha "${linha.medicamentosRotulo}" não casou com nenhum medicamento conhecido.`);
+    }
+    for (const c of I.cartoes) {
+      if (!c.medicamentos.length && c.grupo !== 'EMERGENCIA') avisos.push(`Guia: o cartão "${c.titulo}" não citou nenhum medicamento reconhecível.`);
+    }
+    for (const g of [guias.GUIA_RENAME, guias.GUIA_CEAF]) {
+      if (!g.secoes.length) erros.push(`guias-texto: o guia "${g.id}" ficou sem seções.`);
+    }
+    if (guias.FITOTERAPICOS_RENAME.length !== 12) avisos.push(`Esperados 12 fitoterápicos da RENAME; encontrados ${guias.FITOTERAPICOS_RENAME.length}.`);
+    console.log(`• Grafo bidirecional       : ${I.entidades.size} ativos | ${I.condicoes.length} condições | ${I.cartoes.length} cartões`);
+  } catch (e) {
+    erros.push(`Falha ao validar a Farmacoterapia bidirecional: ${e.message}`);
+  }
+
+  try {
+    const conf = await import(pathToFileURL(path.join(ROOT_DIR, 'data/conferidos.js')).href);
+    for (const id of Object.keys(conf.CONFERIDOS || {})) {
+      if (!idsVistos.has(id)) erros.push(`conferidos.js: o id "${id}" não existe no bulário.`);
+      else if (!conf.CONFERIDOS[id]?.por) avisos.push(`conferidos.js: "${id}" está sem o campo "por" (quem conferiu).`);
+    }
+  } catch (e) {
+    erros.push(`Falha ao ler data/conferidos.js: ${e.message}`);
+  }
+
+  // todo módulo alcançável a partir de js/app.js precisa estar em CORE_ASSETS (senão o offline quebra)
+  try {
+    const swTexto = fs.readFileSync(path.join(ROOT_DIR, 'sw.js'), 'utf8');
+    const core = new Set(
+      [...(swTexto.match(/CORE_ASSETS\s*=\s*\[([\s\S]*?)\]/)?.[1] || '').matchAll(/'([^']+)'/g)].map((m) =>
+        path.resolve(ROOT_DIR, m[1] === './' ? 'index.html' : m[1])
+      )
+    );
+    const visitados = new Set();
+    const pilha = [path.join(ROOT_DIR, 'js/app.js')];
+    while (pilha.length) {
+      const arq = pilha.pop();
+      if (visitados.has(arq) || !fs.existsSync(arq)) continue;
+      visitados.add(arq);
+      const codigo = fs.readFileSync(arq, 'utf8');
+      for (const m of codigo.matchAll(/(?:import|export)\s+(?:[^'"`;]*?\s+from\s+)?['"](\.{1,2}\/[^'"]+)['"]/g)) {
+        pilha.push(path.resolve(path.dirname(arq), m[1]));
+      }
+    }
+    for (const arq of visitados) {
+      if (!core.has(arq)) erros.push(`Offline: ${path.relative(ROOT_DIR, arq)} é importado pelo app, mas não está em CORE_ASSETS do sw.js.`);
+    }
+  } catch (e) {
+    avisos.push(`Não foi possível verificar o cache offline: ${e.message}`);
   }
 
   const orfaos = bulario.filter((m) => !idsReferenciadosEmDoencas.has(m.id));

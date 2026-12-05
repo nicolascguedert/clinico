@@ -1,25 +1,28 @@
 /**
  * js/app.js
- * Orquestrador principal do Guia Clínico & Prescritor UBS (v2.8.1)
+ * Orquestrador principal do Guia Clínico & Prescritor UBS (v2.9.0)
  */
 
-import { BULARIO_UBS } from '../data/bulario-ubs.js';
+import { BULARIO_COMPLETO } from '../data/bulario-completo.js';
 import { DOENCAS_UBS } from '../data/doencas-ubs.js';
 import { normalizarMedicamento, normalizarDoenca } from '../data/schema-ubs.js';
 import { REMUME_TUBARAO } from '../data/remume-tubarao.js';
 import { enriquecerBulario } from '../data/enriquecer-bulario.js';
+import { Farmacoterapia } from './farmacoterapia.js';
+import { GuiasSus } from './guias-sus.js';
+import { chaveDoNome } from './farmaco-index.js';
 import * as ListasOficiais from './listas-oficiais.js';
 import * as PrescritorMod from './prescritor-esus.js';
 import { CalculadorasUbs } from './calculadoras-ubs.js';
 import { DocumentosUbs } from './documentos-ubs.js';
 import { EvolucaoSoap } from './evolucao-soap.js';
 
-const BULARIO = enriquecerBulario(BULARIO_UBS.map(normalizarMedicamento), REMUME_TUBARAO);
+const BULARIO = enriquecerBulario(BULARIO_COMPLETO.map(normalizarMedicamento), REMUME_TUBARAO);
 const DOENCAS = DOENCAS_UBS.map(normalizarDoenca);
 const BULARIO_MAP = new Map(BULARIO.map((m) => [m.id, m]));
 
 const appState = {
-  abaAtiva: 'protocolos',
+  abaAtiva: 'farmaco',
   buscaBulario: '',
   categoriaBulario: '',
   filtroEspecialBulario: '',
@@ -267,9 +270,14 @@ function renderBulario() {
               <h3 class="med-card__title">${escapeHtml(med.nome)} ${escapeHtml(med.concentracao)}</h3>
               <p class="med-card__sub">${escapeHtml(med.forma)} • Via ${escapeHtml(String(med.via || '').replace(/^uso\s+/i, '').trim())} • ${escapeHtml(med.lista)}</p>
             </div>
-            <button class="btn btn--sm btn--primary" type="button" data-add-med="${escapeHtml(med.id)}">
-              + Prescrever e-SUS
-            </button>
+            <div class="med-card__acoes">
+              <button class="btn btn--sm btn--primary" type="button" data-add-med="${escapeHtml(med.id)}">
+                + Prescrever e-SUS
+              </button>
+              <button class="btn btn--sm" type="button" data-fx-abrir="${escapeHtml(chaveDoNome(med.nome) || '')}" title="Doenças, listas, interações e monitorização deste remédio">
+                🔁 Doenças e interações
+              </button>
+            </div>
           </div>
 
           ${formulacoesHtml}
@@ -581,6 +589,15 @@ function init() {
       prescritor: appState.prescritor,
       onToast: mostrarToast
     });
+  }
+
+  const farmacoRoot = document.getElementById('farmaco-root');
+  if (farmacoRoot) {
+    appState.farmaco = new Farmacoterapia(farmacoRoot, { onToast: mostrarToast });
+  }
+  const guiasRoot = document.getElementById('guias-root');
+  if (guiasRoot) {
+    appState.guias = new GuiasSus(guiasRoot);
   }
 
   popularFiltrosCategorias();

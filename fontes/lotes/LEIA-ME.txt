@@ -1,0 +1,3 @@
+Coloque aqui os lotes de bulas (um array JSON por arquivo): lote-01.json, lote-02.json...
+Depois rode:  node tools/importar-lote-bulas.mjs
+Roteiro completo e prompts: fontes/PROMPT-bulas.md

@@ -1,10 +1,10 @@
 /**
  * sw.js
- * Service Worker do Guia Clínico & Prescritor UBS (v2.8.1)
+ * Service Worker do Guia Clínico & Prescritor UBS (v2.9.0)
  * Inclui motor Stabilis, calculadoras beira-leito, documentos SISREG e evolução SOAP offline.
  */
 
-const CACHE_NAME = 'guia-ubs-tubarao-v2.8.1-correcao';
+const CACHE_NAME = 'guia-ubs-tubarao-v2.9.0-farmacoterapia';
 
 const CORE_ASSETS = [
   './',
@@ -17,14 +17,24 @@ const CORE_ASSETS = [
   './js/calculadoras-ubs.js',
   './js/documentos-ubs.js',
   './js/evolucao-soap.js',
+  './js/farmaco-index.js',
+  './js/farmacoterapia.js',
+  './js/guias-sus.js',
   './data/schema-ubs.js',
   './data/catalogo-mestre.js',
   './data/bulario-ubs.js',
+  './data/bulario-lotes.js',
+  './data/bulario-completo.js',
+  './data/conferidos.js',
   './data/enriquecer-bulario.js',
   './data/doencas-ubs.js',
   './data/remume-tubarao.js',
   './data/rename-2024.js',
   './data/reme-ceaf-sc.js',
+  './data/condicoes-vocab.js',
+  './data/guia-remume.js',
+  './data/farmacoterapia-bidirecional.js',
+  './data/guias-texto.js',
   './manifest.json'
 ];
 

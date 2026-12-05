@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#0f4c81" />
   <meta name="description" content="Guia Clínico APS, Bulário REMUME/RENAME/CEAF, Auditor de Interações, Calculadoras Clínicas, Documentos SISREG, Evolução SOAP e Prescritor Limpo e-SUS PEC (v2.8)." />
-  <title>Guia Clínico & Prescritor APS • UBS v2.8.1</title>
+  <title>Guia Clínico & Prescritor APS • UBS v2.9</title>
 
   <link rel="manifest" href="./manifest.json" />
   <link rel="stylesheet" href="./css/style.css" />
@@ -13,7 +13,7 @@
 <body>
   <header class="topbar">
     <div class="topbar__brand">
-      <span class="topbar__tag">SUS • APS v2.8.1</span>
+      <span class="topbar__tag">SUS • APS v2.9</span>
       <h1>Guia Clínico & Prescritor UBS</h1>
     </div>
 
@@ -33,34 +33,56 @@
   </div>
 
   <nav class="tabs" role="tablist" aria-label="Módulos do sistema">
-    <button class="tab-btn is-active" role="tab" aria-selected="true" data-tab="protocolos" type="button">
-      Protocolos APS
-    </button>
-    <button class="tab-btn" role="tab" aria-selected="false" data-tab="bulario" type="button">
-      Bulário Clínico
-    </button>
-    <button class="tab-btn" role="tab" aria-selected="false" data-tab="listas" type="button">
-      Listas Oficiais SUS
-    </button>
-    <button class="tab-btn tab-btn--rx" role="tab" aria-selected="false" data-tab="prescricao" type="button">
-      Prescritor e-SUS
-      <span id="rx-count-badge" class="counter-pill">0</span>
-      <span id="rx-risk-dot" class="risk-dot hidden" title="Interação medicamentosa detectada">!</span>
-    </button>
-    <button class="tab-btn" role="tab" aria-selected="false" data-tab="calculadoras" type="button">
-      Calculadoras
-    </button>
-    <button class="tab-btn" role="tab" aria-selected="false" data-tab="documentos" type="button">
-      Documentos & SISREG
-    </button>
-    <button class="tab-btn" role="tab" aria-selected="false" data-tab="soap" type="button">
-      Evolução SOAP
-    </button>
+    <div class="tabs__grupo" role="group" aria-label="Consulta">
+      <span class="tabs__rotulo">Consulta</span>
+      <button class="tab-btn is-active" role="tab" aria-selected="true" data-tab="farmaco" type="button">
+        <span class="tab-btn__ico" aria-hidden="true">🔁</span> Farmacoterapia
+      </button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="protocolos" type="button">
+        <span class="tab-btn__ico" aria-hidden="true">📋</span> Protocolos APS
+      </button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="bulario" type="button">
+        <span class="tab-btn__ico" aria-hidden="true">📖</span> Bulário Clínico
+      </button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="listas" type="button">
+        <span class="tab-btn__ico" aria-hidden="true">🏛️</span> Listas SUS
+      </button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="guias" type="button">
+        <span class="tab-btn__ico" aria-hidden="true">📚</span> Guias SUS
+      </button>
+    </div>
+    <div class="tabs__grupo" role="group" aria-label="Prática">
+      <span class="tabs__rotulo">Prática</span>
+      <button class="tab-btn tab-btn--rx" role="tab" aria-selected="false" data-tab="prescricao" type="button">
+        <span class="tab-btn__ico" aria-hidden="true">✍️</span> Prescritor e-SUS
+        <span id="rx-count-badge" class="counter-pill">0</span>
+        <span id="rx-risk-dot" class="risk-dot hidden" title="Interação medicamentosa detectada">!</span>
+      </button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="calculadoras" type="button">
+        <span class="tab-btn__ico" aria-hidden="true">🧮</span> Calculadoras
+      </button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="documentos" type="button">
+        <span class="tab-btn__ico" aria-hidden="true">📄</span> Documentos & SISREG
+      </button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="soap" type="button">
+        <span class="tab-btn__ico" aria-hidden="true">📝</span> Evolução SOAP
+      </button>
+    </div>
   </nav>
 
   <main class="container">
+    <!-- ABA: FARMACOTERAPIA BIDIRECIONAL (doença <-> remédio <-> sacola) -->
+    <section id="panel-farmaco" class="tab-panel is-active" role="tabpanel">
+      <div id="farmaco-root"></div>
+    </section>
+
+    <!-- ABA: GUIAS SUS (RENAME / CEAF) -->
+    <section id="panel-guias" class="tab-panel hidden" role="tabpanel">
+      <div id="guias-root"></div>
+    </section>
+
     <!-- ABA 1: PROTOCOLOS CLÍNICOS -->
-    <section id="panel-protocolos" class="tab-panel is-active" role="tabpanel">
+    <section id="panel-protocolos" class="tab-panel hidden" role="tabpanel">
       <div class="toolbar">
         <input
           id="doenca-search"

@@ -1,0 +1,6447 @@
+{
+ "geradoEm": "2026-12-05T23:24:01.517Z",
+ "totalPendentes": 327,
+ "fichasProntas": 44,
+ "porPrioridade": {
+  "1": 75,
+  "2": 57,
+  "3": 195
+ },
+ "lotes": [
+  {
+   "lote": 1,
+   "prioridade": 1,
+   "categoria": "Analgesia e Anti-inflamatórios",
+   "itens": [
+    {
+     "chave": "alopurinol",
+     "nome": "Alopurinol",
+     "prioridade": 1,
+     "categoria": "Analgesia e Anti-inflamatórios",
+     "classe": "M: Sistema musculoesquelético",
+     "apresentacoesRemume": [
+      "#12 Alopurinol 100mg"
+     ],
+     "apresentacoesRename": [
+      "alopurinol — 100 mg comprimido",
+      "alopurinol — 300 mg comprimido"
+     ],
+     "indicacoesDoGuia": [
+      "Gota crônica (redução de uricemia e prevenção de crises tofáceas agudas), litíase renal por ácido úrico, hiperuricemia secundária."
+     ],
+     "fluxoInverso": [],
+     "doencasLigadas": [
+      "Gota e hiperuricemia"
+     ],
+     "monitoramento": []
+    },
+    {
+     "chave": "codeina",
+     "nome": "Codeína",
+     "prioridade": 1,
+     "categoria": "Analgesia e Anti-inflamatórios",
+     "classe": "R: Aparelho respiratório",
+     "apresentacoesRemume": [
+      "#145 Codeína 30mg"
+     ],
+     "apresentacoesRename": [
+      "fosfato de codeína — 3 mg/mL solução oral",
+      "fosfato de codeína — 30 mg comprimido",
+      "fosfato de codeína — 60 mg comprimido",
+      "fosfato de codeína — 30 mg/mL solução injetável"
+     ],
+     "indicacoesDoGuia": [
+      "Opioide fraco para dor crônica de intensidade moderada (degrau 2 da escada analgésica da OMS) e tosse refratária."
+     ],
+     "fluxoInverso": [],
+     "doencasLigadas": [
+      "Dor e febre",
+      "Osteoartrite e lombalgia",
+      "Tosse produtiva / hipersecreção respiratória"
+     ],
+     "monitoramento": []
+    },
+    {
+     "chave": "nimesulida",
+     "nome": "Nimesulida",
+     "prioridade": 1,
+     "categoria": "Analgesia e Anti-inflamatórios",
+     "classe": "",
+     "apresentacoesRemume": [
+      "#96 Nimesulida 100mg"
+     ],
+     "apresentacoesRename": [],
+     "indicacoesDoGuia": [
+      "AINE oral para alívio agudo (máximo 5 a 7 dias) de dor inflamatória, sinusites agudas, odontalgias e bursites."
+     ],
+     "fluxoInverso": [],
+     "doencasLigadas": [
+      "Dor e febre",
+      "Osteoartrite e lombalgia",
+      "Rinite e rinossinusite"
+     ],
+     "monitoramento": []
+    }
+   ]
+  },
+  {
+   "lote": 2,
+   "prioridade": 1,
+   "categoria": "Antimicrobianos e Antiparasitários",
+   "itens": [
+    {
+     "chave": "estriol",
+     "nome": "Estriol",
+     "prioridade": 1,
+     "categoria": "Antimicrobianos e Antiparasitários",
+     "classe": "",
+     "apresentacoesRemume": [
+      "#50 Estriol 1mg/g creme vaginal"
+     ],
+     "apresentacoesRename": [],
+     "indicacoesDoGuia": [
+      "Síndrome geniturinária da menopausa (atrofia vulvovaginal, ressecamento vaginal, dispareunia e cistites recorrentes pós-menopausa)."
+     ],
+     "fluxoInverso": [],
+     "doencasLigadas": [
+      "Infecção urinária",
+      "Climatério e menopausa"
+     ],
+     "monitoramento": []
+    },
+    {
+     "chave": "fluconazol",
+     "nome": "Fluconazol",
+     "prioridade": 1,
+     "categoria": "Antimicrobianos e Antiparasitários",
+     "classe": "",
+     "apresentacoesRemume": [
+      "#52 Fluconazol 150mg"
+     ],
+     "apresentacoesRename": [],
+     "indicacoesDoGuia": [
+      "Candidíase vulvovaginal aguda (dose única) ou recorrente (esquema semanal supressivo), dermatomicoses extensas e onicomicoses."
+     ],
+     "fluxoInverso": [],
+     "doencasLigadas": [
+      "Micoses e candidíase"
+     ],
+     "monitoramento": []
+    },
+    {
+     "chave": "miconazol",
+     "nome": "Miconazol",
+     "prioridade": 1,
+     "categoria": "Antimicrobianos e Antiparasitários",
+     "classe": "A: Aparelho digestivo e metabolismo",
+     "apresentacoesRemume": [
+      "#92 Miconazol, nitrato 2% Creme Dermatológico",
+      "#93 Miconazol, nitrato 2% Creme Vaginal"
+     ],
+     "apresentacoesRename": [
+      "nitrato de miconazol — 2% (20 mg/g) gel oral",
+      "nitrato de miconazol — óleo mineral - óleo para uso oral",
+      "nitrato de miconazol — 2% (20 mg/g) loção",
+      "nitrato de miconazol — 2% (20 mg/g) pó"
+     ],
+     "indicacoesDoGuia": [
+      "Micoses superficiais (tinea pedis, cruris, corporis) e candidíase cutânea.",
+      "Candidíase vulvovaginal não complicada."
+     ],
+     "fluxoInverso": [],
+     "doencasLigadas": [
+      "Micoses e candidíase"
+     ],
+     "monitoramento": []
+    },
+    {
+     "chave": "mupirocina",
+     "nome": "Mupirocina",
+     "prioridade": 1,
+     "categoria": "Antimicrobianos e Antiparasitários",
+     "classe": "",
+     "apresentacoesRemume": [
+      "#95 Mupirocina 20 mg/g – pomada"
+     ],
+     "apresentacoesRename": [],
+     "indicacoesDoGuia": [
+      "Antibacteriano tópico contra estafilococos (*S. aureus*) e estreptococos em impetigo e lesões traumáticas infectadas."
+     ],
+     "fluxoInverso": [],
+     "doencasLigadas": [
+      "Infecções de pele e partes moles"
+     ],
+     "monitoramento": []
+    },
+    {
+     "chave": "nistatina",
+     "nome": "Nistatina",
+     "prioridade": 1,
+     "categoria": "Antimicrobianos e Antiparasitários",
+     "classe": "A: Aparelho digestivo e metabolismo",
+     "apresentacoesRemume": [
+      "#97 Nistatina 100.000UI/mL Suspensão Oral"
+     ],
+     "apresentacoesRename": [
+      "nistatina — 100.000 UI/mL suspensão oral"
+     ],
+     "indicacoesDoGuia": [
+      "Candidíase orofaríngea (\"sapinho\") em recém-nascidos, lactentes, idosos com próteses dentárias ou pós-corticoide inalatório."
+     ],
+     "fluxoInverso": [],
+     "doencasLigadas": [
+      "Micoses e candidíase"
+     ],
+     "monitoramento": []
+    },
+    {
+     "chave": "permetrina",
+     "nome": "Permetrina",
+     "prioridade": 1,
+     "categoria": "Antimicrobianos e Antiparasitários",
+     "classe": "P: Produtos antiparasitários, inseticidas e repelentes",
+     "apresentacoesRemume": [
+      "#111 Permetrina 5% Loção"
+     ],
+     "apresentacoesRename": [
+      "permetrina — 10 mg/g (1%) 10 mg/mL (1%) loção",
+      "permetrina — 50 mg/g (5%) 50 mg/mL (5%) loção"
+     ],
+     "indicacoesDoGuia": [
+      "Primeira escolha para escabiose (sarna humana) em adultos, gestantes e lactentes acima de 2 meses."
+     ],
+     "fluxoInverso": [],
+     "doencasLigadas": [
+      "Micoses e candidíase",
+      "Escabiose e pediculose",
+      "Gestação e pré-natal"
+     ],
+     "monitoramento": []
+    },
+    {
+     "chave": "polimixina",
+     "nome": "Polimixina B + Neomicina + Fluocinolona + Lidocaína",
+     "prioridade": 1,
+     "categoria": "Antimicrobianos e Antiparasitários",
+     "classe": "S: Órgãos sensitivos",
+     "apresentacoesRemume": [
+      "#112 Polimixina B + Neomicina + Fluocinolona + Lidocaína – solução otológica"
+     ],
+     "apresentacoesRename": [
+      "sulfato de polimixina B + sulfato de neomicina + fluocinolona acetonida + cloridrato de lidocaína — 10.000 UI/mL + 3,500 mg/mL + 0,250 mg/mL + 20 mg/mL solução otológica"
+     ],
+     "indicacoesDoGuia": [
+      "Otite externa aguda infecciosa com membrana timpânica comprovadamente íntegra."
+     ],
+     "fluxoInverso": [],
+     "doencasLigadas": [
+      "Infecções de vias aéreas superiores"
+     ],
+     "monitoramento": []
+    },
+    {
+     "chave": "sulfametoxazol-trimetoprima",
+     "nome": "Sulfametoxazol + Trimetoprima",
+     "prioridade": 1,
+     "categoria": "Antimicrobianos e Antiparasitários",
+     "classe": "Co-trimoxazol",
+     "apresentacoesRemume": [
+      "#122 Sulfametoxazol + Trimetoprima 400mg + 80mg",
+      "#123 Sulfametoxazol + Trimetoprima 40mg + 8mg/mL Suspensão Oral"
+     ],
+     "apresentacoesRename": [],
+     "indicacoesDoGuia": [
+      "Cistite, infecções de pele por estafilococo sensível, e profilaxia de pneumonia por *Pneumocystis jirovecii* ou neurotoxoplasmose em imunocomprometidos.",
+      "Forma pediátrica para infecções bacterianas das vias aéreas e trato urinário."
+     ],
+     "fluxoInverso": [],
+     "doencasLigadas": [
+      "Infecção urinária",
+      "Infecções de pele e partes moles",
+      "HIV/Aids, PrEP e PEP",
+      "Toxoplasmose",
+      "Pneumonia"
+     ],
+     "monitoramento": []
+    }
+   ]
+  },
+  {
+   "lote": 3,
+   "prioridade": 1,
+   "categoria": "Cardiovascular",
+   "itens": [
+    {
+     "chave": "captopril",
+     "nome": "Captopril",
+     "prioridade": 1,
+     "categoria": "Cardiovascular",
+     "classe": "IECA / BRA",
+     "apresentacoesRemume": [
+      "#26 Captopril 25mg"
+     ],
+     "apresentacoesRename": [
+      "captopril — 25 mg comprimido"
+     ],
+     "indicacoesDoGuia": [
+      "Hipertensão arterial sistêmica, insuficiência cardíaca com fração reduzida e nefropatia diabética com microalbuminúria."
+     ],
+     "fluxoInverso": [],
+     "doencasLigadas": [
+      "Hipertensão arterial sistêmica",
+      "Insuficiência cardíaca",
+      "Doença renal crônica"
+     ],
+     "monitoramento": [
+      "IECA / BRA / Espironolactona: Creatinina sérica e Potássio após 1 a 2 semanas do início ou ajuste de dose. Risco de hipercalemia e piora transitória da TFG."
+     ]
+    },
+    {
+     "chave": "cilostazol",
+     "nome": "Cilostazol",
+     "prioridade": 1,
+     "categoria": "Cardiovascular",
+     "classe": "",
+     "apresentacoesRemume": [
+      "#35 Cilostazol 100mg"
+     ],
+     "apresentacoesRename": [],
+     "indicacoesDoGuia": [
+      "Inibidor da fosfodiesterase tipo 3 indicado para claudicação intermitente associada à Doença Arterial Periférica aterosclerótica (aumenta distância de caminhada sem dor)."
+     ],
+     "fluxoInverso": [],
+     "doencasLigadas": [
+      "Doença arterial periférica"
+     ],
+     "monitoramento": []
+    },
+    {
+     "chave": "cumarina",
+     "nome": "Cumarina + Troxerrutina",
+     "prioridade": 1,
+     "categoria": "Cardiovascular",
+     "classe": "",
+     "apresentacoesRemume": [
+      "#39 Cumarina + Troxerrutina 15/90mg"
+     ],
+     "apresentacoesRename": [],
+     "indicacoesDoGuia": [
+      "Sintomas de insuficiência venosa crônica periférica de membros inferiores (edema, dor em peso, cansaço nas pernas)."
+     ],
+     "fluxoInverso": [],
+     "doencasLigadas": [
+      "Insuficiência venosa crônica"
+     ],
+     "monitoramento": []
+    },
+    {
+     "chave": "digoxina",
+     "nome": "Digoxina",
+     "prioridade": 1,
+     "categoria": "Cardiovascular",
+     "classe": "C: Aparelho cardiovascular",
+     "apresentacoesRemume": [
+      "#42 Digoxina 0,25mg"
+     ],
+     "apresentacoesRename": [
+      "digoxina — 0,25 mg comprimido",
+      "digoxina — 0,05 mg/mL elixir"
+     ],
+     "indicacoesDoGuia": [
+      "Controle da frequência cardíaca na fibrilação atrial associada à disfunção ventricular ou alívio de sintomas de ICFEr classe NYHA III/IV refratária."
+     ],
+     "fluxoInverso": [],
+     "doencasLigadas": [
+      "Insuficiência cardíaca",
+      "Fibrilação atrial e arritmias"
+     ],
+     "monitoramento": []
+    },
+    {
+     "chave": "doxazosina",
+     "nome": "Doxazosina",
+     "prioridade": 1,
+     "categoria": "Cardiovascular",
+     "classe": "C: Aparelho cardiovascular",
+     "apresentacoesRemume": [
+      "#45 Doxazosina 2 mg – comprimido"
+     ],
+     "apresentacoesRename": [
+      "mesilato de doxazosina — 2 mg comprimido",
+      "mesilato de doxazosina — 4 mg comprimido"
+     ],
+     "indicacoesDoGuia": [
+      "Hiperplasia Prostática Benigna (HPB - melhora do fluxo urinário obstrutivo) e hipertensão arterial sistêmica como medicação associada."
+     ],
+     "fluxoInverso": [],
+     "doencasLigadas": [
+      "Hipertensão arterial sistêmica",
+      "Hiperplasia prostática benigna"
+     ],
+     "monitoramento": []
+    },
+    {
+     "chave": "furosemida",
+     "nome": "Furosemida",
+     "prioridade": 1,
+     "categoria": "Cardiovascular",
+     "classe": "Diurético de alça",
+     "apresentacoesRemume": [
+      "#53 Furosemida 40mg"
+     ],
+     "apresentacoesRename": [
+      "furosemida — 40 mg comprimido",
+      "furosemida — 10 mg/mL solução injetável"
+     ],
+     "indicacoesDoGuia": [
+      "Diurético de alça para alívio de congestão e sobrecarga hídrica na ICFEr, edema nefrótico, ascite cirrótica e hipertensão associada à insuficiência renal."
+     ],
+     "fluxoInverso": [],
+     "doencasLigadas": [
+      "Insuficiência cardíaca",
+      "Edema e sobrecarga hídrica",
+      "Doença renal crônica",
+      "Cirrose, ascite e encefalopatia hepática"
+     ],
+     "monitoramento": []
+    },
+    {
+     "chave": "isossorbida",
+     "nome": "Isossorbida (dinitrato / mononitrato)",
+     "prioridade": 1,
+     "categoria": "Cardiovascular",
+     "classe": "C: Aparelho cardiovascular",
+     "apresentacoesRemume": [
+      "#67 Isossorbida, dinitrato 5mg sublingual",
+      "#68 Isossorbida, mononitrato 20mg"
+     ],
+     "apresentacoesRename": [
+      "dinitrato de isossorbida — 5 mg comprimido sublingual",
+      "mononitrato de isossorbida — 20 mg comprimido",
+      "mononitrato de isossorbida — 40 mg comprimido"
+     ],
+     "indicacoesDoGuia": [
+      "Alívio agudo de episódio de angina do peito (dor isquêmica miocárdica) e manejo inicial da dor precordial coronariana enquanto se regula o SAMU.",
+      "Prevenção e tratamento crônico da angina do peito crônica estável e vasodilatação associada na insuficiência cardíaca."
+     ],
+     "fluxoInverso": [],
+     "doencasLigadas": [
+      "Cardiopatia isquêmica / síndrome coronariana",
+      "Insuficiência cardíaca"
+     ],
+     "monitoramento": []
+    },
+    {
+     "chave": "metildopa",
+     "nome": "Metildopa",
+     "prioridade": 1,
+     "categoria": "Cardiovascular",
+     "classe": "C: Aparelho cardiovascular",
+     "apresentacoesRemume": [
+      "#85 Metildopa 250mg"
+     ],
+     "apresentacoesRename": [
+      "metildopa — 250 mg comprimido"
+     ],
+     "indicacoesDoGuia": [
+      "Anti-hipertensivo simpatolítico de escolha e alta segurança na hipertensão crônica na gestação e pré-eclâmpsia leve."
+     ],
+     "fluxoInverso": [],
+     "doencasLigadas": [
+      "Hipertensão arterial sistêmica",
+      "Gestação e pré-natal"
+     ],
+     "monitoramento": []
+    }
+   ]
+  },
+  {
+   "lote": 4,
+   "prioridade": 1,
+   "categoria": "Cardiovascular",
+   "itens": [
+    {
+     "chave": "metoprolol",
+     "nome": "Metoprolol",
+     "prioridade": 1,
+     "categoria": "Cardiovascular",
+     "classe": "Betabloqueadores cardiovasculares",
+     "apresentacoesRemume": [
+      "#86 Metoprolol, succinato 100mg",
+      "#87 Metoprolol, succinato 50mg"
+     ],
+     "apresentacoesRename": [
+      "succinato de metoprolol — 25 mg comprimido de liberação prolongada",
+      "succinato de metoprolol — 50 mg comprimido de liberação prolongada",
+      "succinato de metoprolol — 100 mg comprimido de liberação prolongada",
+      "tartarato de metoprolol — 100 mg comprimido"
+     ],
+     "indicacoesDoGuia": [
+      "Dose plena para cardiopatia isquêmica, controle de FC em fibrilação atrial e melhora de sobrevida na ICFEr.",
+      "Dose intermediária na titulação de insuficiência cardíaca e hipertensão associada a taquiarritmias."
+     ],
+     "fluxoInverso": [],
+     "doencasLigadas": [
+      "Hipertensão arterial sistêmica",
+      "Insuficiência cardíaca",
+      "Cardiopatia isquêmica / síndrome coronariana",
+      "Fibrilação atrial e arritmias"
+     ],
+     "monitoramento": []
+    },
+    {
+     "chave": "propranolol",
+     "nome": "Propranolol",
+     "prioridade": 1,
+     "categoria": "Cardiovascular",
+     "classe": "Betabloqueador não-seletivo",
+     "apresentacoesRemume": [
+      "#117 Propranolol, cloridrato 40mg"
+     ],
+     "apresentacoesRename": [
+      "cloridrato de propranolol — 10 mg comprimido",
+      "cloridrato de propranolol — 40 mg comprimido"
+     ],
+     "indicacoesDoGuia": [
+      "HAS, profilaxia primária e secundária de hemorragia digestiva por varizes esofágicas na cirrose, profilaxia de enxaqueca crônica, tremor essencial e alívio adrenérgico em hipertireoidismo."
+     ],
+     "fluxoInverso": [],
+     "doencasLigadas": [
+      "Hipertensão arterial sistêmica",
+      "Enxaqueca e cefaleias",
+      "Tremor essencial e tiques",
+      "Hipertireoidismo / Graves",
+      "Ansiedade, pânico, TOC e fobias",
+      "Cirrose, ascite e encefalopatia hepática",
+      "Fibrilação atrial e arritmias"
+     ],
+     "monitoramento": []
+    },
+    {
+     "chave": "verapamil",
+     "nome": "Verapamil",
+     "prioridade": 1,
+     "categoria": "Cardiovascular",
+     "classe": "C: Aparelho cardiovascular",
+     "apresentacoesRemume": [
+      "#130 Verapamil, cloridrato 80mg"
+     ],
+     "apresentacoesRename": [
+      "cloridrato de verapamil — 80 mg comprimido",
+      "cloridrato de verapamil — 2,5 mg/mL solução injetável",
+      "cloridrato de verapamil — 120 mg comprimido"
+     ],
+     "indicacoesDoGuia": [
+      "Bloqueador dos canais de cálcio não-diidropiridínico para controle de frequência na fibrilação atrial com função sistólica preservada, taquicardias supraventriculares e hipertensão com contraindicação a betabloqueador."
+     ],
+     "fluxoInverso": [],
+     "doencasLigadas": [
+      "Fibrilação atrial e arritmias"
+     ],
+     "monitoramento": []
+    }
+   ]
+  },
+  {
+   "lote": 5,
+   "prioridade": 1,
+   "categoria": "Dermatológicos",
+   "itens": [
+    {
+     "chave": "aciclovir",
+     "nome": "Aciclovir",
+     "prioridade": 1,
+     "categoria": "Dermatológicos",
+     "classe": "D: Medicamentos dermatológicos",
+     "apresentacoesRemume": [
+      "#4 Aciclovir 200mg"
+     ],
+     "apresentacoesRename": [
+      "aciclovir — 50 mg/g (5%) creme"
+     ],
+     "indicacoesDoGuia": [
+      "Herpes simples mucocutâneo e genital (tratamento agudo e profilaxia secundária em imunocompetentes), Herpes Zoster (fase precoce < 72h)."
+     ],
+     "fluxoInverso": [
+      "Lesões vesiculares agrupadas em base eritematosa genital, orolabial ou em trajeto de dermátomo."
+     ],
+     "doencasLigadas": [
+      "Herpes simples e zoster"
+     ],
+     "monitoramento": []
+    },
+    {
+     "chave": "cetoconazol",
+     "nome": "Cetoconazol",
+     "prioridade": 1,
+     "categoria": "Dermatológicos",
+     "classe": "D: Medicamentos dermatológicos",
+     "apresentacoesRemume": [
+      "#33 Cetoconazol 2% Shampoo"
+     ],
+     "apresentacoesRename": [
+      "cetoconazol — 20 mg/mL (2%) xampu"
+     ],
+     "indicacoesDoGuia": [
+      "Dermatite seborreica de couro cabeludo e tronco, pitiríase versicolor (\"pano branco\")."
+     ],
+     "fluxoInverso": [],
+     "doencasLigadas": [
+      "Micoses e candidíase",
+      "Dermatites e eczemas"
+     ],
+     "monitoramento": []
+    },
+    {
+     "chave": "dexametasona",
+     "nome": "Dexametasona",
+     "prioridade": 1,
+     "categoria": "Dermatológicos",
+     "classe": "D: Medicamentos dermatológicos",
+     "apresentacoesRemume": [
+      "#40 Dexametasona 0,1% creme"
+     ],
+     "apresentacoesRename": [
+      "dexametasona — 1 mg/g (0,1%) creme dermatológico",
+      "dexametasona — 4 mg comprimido",
+      "dexametasona — 0,1 mg/mL elixir",
+      "dexametasona — 4 mg/mL solução injetável"
+     ],
+     "indicacoesDoGuia": [
+      "Corticoterapia tópica para dermatoses inflamatórias pruriginosas (eczema agudo, dermatite de contato, picadas de inseto com forte reação inflamatória)."
+     ],
+     "fluxoInverso": [],
+     "doencasLigadas": [
+      "Dermatites e eczemas"
+     ],
+     "monitoramento": []
+    },
+    {
+     "chave": "hidrocortisona",
+     "nome": "Hidrocortisona",
+     "prioridade": 1,
+     "categoria": "Dermatológicos",
+     "classe": "D: Medicamentos dermatológicos",
+     "apresentacoesRemume": [
+      "#57 Hidrocortisona, acetato 1% creme"
+     ],
+     "apresentacoesRename": [
+      "acetato de hidrocortisona — 10 mg/g (1%) creme",
+      "succinato sódico de hidrocortisona — 100 mg pó para solução injetável",
+      "succinato sódico de hidrocortisona — 500 mg pó para solução injetável"
+     ],
+     "indicacoesDoGuia": [
+      "Corticosteroide de baixa potência seguro para áreas de pele fina, face, dobras e crianças com eczema, dermatite atópica leve ou dermatite de fraldas."
+     ],
+     "fluxoInverso": [],
+     "doencasLigadas": [
+      "Dermatites e eczemas"
+     ],
+     "monitoramento": []
+    },
+    {
+     "chave": "timolol",
+     "nome": "Timolol",
+     "prioridade": 1,
+     "categoria": "Dermatológicos",
+     "classe": "Agentes hipotensores oculares tópicos",
+     "apresentacoesRemume": [
+      "#127 Timolol, maleato 0,5% Colírio"
+     ],
+     "apresentacoesRename": [
+      "maleato de timolol — 2,5 mg/mL (0,25%) solução oftálmica",
+      "maleato de timolol — 5 mg/mL (0,5%) solução oftálmica Básico E",
+      "maleato de timolol — 5 mg/mL (0,5%) solução oftálmica"
+     ],
+     "indicacoesDoGuia": [
+      "Betabloqueador ocular para redução da pressão intraocular no glaucoma de ângulo aberto e hipertensão ocular."
+     ],
+     "fluxoInverso": [],
+     "doencasLigadas": [
+      "Glaucoma e hipertensão ocular"
+     ],
+     "monitoramento": []
+    },
+    {
+     "chave": "tobramicina",
+     "nome": "Tobramicina",
+     "prioridade": 1,
+     "categoria": "Dermatológicos",
+     "classe": "",
+     "apresentacoesRemume": [
+      "#128 Tobramicina 0,3% Solução Oftálmica"
+     ],
+     "apresentacoesRename": [],
+     "indicacoesDoGuia": [
+      "Colírio aminoglicosídeo para conjuntivites bacterianas purulentas, blefarites e ceratites superficiais."
+     ],
+     "fluxoInverso": [],
+     "doencasLigadas": [
+      "Conjuntivite e olho seco"
+     ],
+     "monitoramento": []
+    }
+   ]
+  },
+  {
+   "lote": 6,
+   "prioridade": 1,
+   "categoria": "Endócrino e Metabólico",
+   "itens": [
+    {
+     "chave": "acido-folico",
+     "nome": "Ácido Fólico",
+     "prioridade": 1,
+     "categoria": "Endócrino e Metabólico",
+     "classe": "B: Sangue e órgãos hematopoéticos",
+     "apresentacoesRemume": [
+      "#6 Ácido Fólico 5mg"
+     ],
+     "apresentacoesRename": [
+      "ácido fólico — 5 mg comprimido",
+      "ácido fólico — 0,2 mg/mL solução oral"
+     ],
+     "indicacoesDoGuia": [
+      "Prevenção de defeitos do tubo neural no pré-natal (idealmente pré-concepcional), anemia megaloblástica por deficiência de folato, reposição em anemia hemolítica crônica e suplementação de suporte ao uso de Metotrexato."
+     ],
+     "fluxoInverso": [
+      "Gestante, paciente com anemia macrocítica ou portador de Artrite Reumatoide/Psoríase em uso de MTX."
+     ],
+     "doencasLigadas": [
+      "Deficiências vitamínicas e minerais",
+      "Anemia",
+      "Gestação e pré-natal"
+     ],
+     "monitoramento": []
+    },
+    {
+     "chave": "alendronato",
+     "nome": "Alendronato",
+     "prioridade": 1,
+     "categoria": "Endócrino e Metabólico",
+     "classe": "M: Sistema musculoesquelético",
+     "apresentacoesRemume": [
+      "#10 Alendronato de Sódio 70mg"
+     ],
+     "apresentacoesRename": [
+      "alendronato de sódio — 10 mg comprimido",
+      "alendronato de sódio — 70 mg comprimido"
+     ],
+     "indicacoesDoGuia": [
+      "Osteoporose pós-menopausa ou induzida por corticoterapia para prevenção de fraturas de vértebra e quadril."
+     ],
+     "fluxoInverso": [
+      "Mulher idosa com densitometria óssea com T-score ≤ -2,5 ou história prévia de fratura por fragilidade."
+     ],
+     "doencasLigadas": [
+      "Osteoporose",
+      "Climatério e menopausa"
+     ],
+     "monitoramento": []
+    },
+    {
+     "chave": "complexo-b",
+     "nome": "Complexo B",
+     "prioridade": 1,
+     "categoria": "Endócrino e Metabólico",
+     "classe": "",
+     "apresentacoesRemume": [
+      "#38 Complexo B · solução injetável"
+     ],
+     "apresentacoesRename": [],
+     "indicacoesDoGuia": [
+      "Hipovitaminoses do complexo B, neurites e polineuropatias alcoólicas ou carrenciais na sala de medicação da UBS."
+     ],
+     "fluxoInverso": [],
+     "doencasLigadas": [
+      "Deficiências vitamínicas e minerais",
+      "Dor neuropática e neuralgias"
+     ],
+     "monitoramento": []
+    },
+    {
+     "chave": "glibenclamida",
+     "nome": "Glibenclamida",
+     "prioridade": 1,
+     "categoria": "Endócrino e Metabólico",
+     "classe": "Sulfonilureias",
+     "apresentacoesRemume": [
+      "#54 Glibenclamida 5mg"
+     ],
+     "apresentacoesRename": [
+      "glibenclamida — 5 mg comprimido"
+     ],
+     "indicacoesDoGuia": [
+      "Sulfonilureia para controle do Diabetes Mellitus tipo 2."
+     ],
+     "fluxoInverso": [],
+     "doencasLigadas": [
+      "Diabetes mellitus"
+     ],
+     "monitoramento": []
+    },
+    {
+     "chave": "insulina-glargina",
+     "nome": "Insulina Glargina",
+     "prioridade": 1,
+     "categoria": "Endócrino e Metabólico",
+     "classe": "",
+     "apresentacoesRemume": [
+      "#61 Insulina Glargina 100UI/mL 3 mL solução Injetável (Tubete)"
+     ],
+     "apresentacoesRename": [],
+     "indicacoesDoGuia": [
+      "Análoga de ação ultralenta sem pico plasmático, indicada conforme protocolo municipal/estadual para DM1 ou DM2 com hipoglicemias noturnas severas."
+     ],
+     "fluxoInverso": [],
+     "doencasLigadas": [
+      "Diabetes mellitus"
+     ],
+     "monitoramento": []
+    },
+    {
+     "chave": "tiamina",
+     "nome": "Tiamina",
+     "prioridade": 1,
+     "categoria": "Endócrino e Metabólico",
+     "classe": "A: Aparelho digestivo e metabolismo",
+     "apresentacoesRemume": [
+      "#126 Tiamina, cloridrato 300mg"
+     ],
+     "apresentacoesRename": [
+      "cloridrato de tiamina — 300 mg comprimido"
+     ],
+     "indicacoesDoGuia": [
+      "Prevenção e tratamento da Encefalopatia de Wernicke, neuropatia alcoólica e carências nutricionais em etilistas crônicos."
+     ],
+     "fluxoInverso": [],
+     "doencasLigadas": [
+      "Deficiências vitamínicas e minerais",
+      "Dor neuropática e neuralgias"
+     ],
+     "monitoramento": []
+    },
+    {
+     "chave": "retinol-colecalciferol",
+     "nome": "Vitamina A + Vitamina D",
+     "prioridade": 1,
+     "categoria": "Endócrino e Metabólico",
+     "classe": "A: Aparelho digestivo e metabolismo",
+     "apresentacoesRemume": [
+      "#1 Acetato de Retinol (Vitamina A) 50.000UI/mL + Colecalciferol (Vitamina D) 10.000UI/mL Solução Oral"
+     ],
+     "apresentacoesRename": [
+      "palmitato de retinol — 150.000 UI/mL solução oral"
+     ],
+     "indicacoesDoGuia": [
+      "Prevenção e tratamento de hipovitaminose A e D, raquitismo nutricional, suporte ao desenvolvimento infantil e puerpério."
+     ],
+     "fluxoInverso": [
+      "Criança ou lactente em uso de polivitamínico profilático ou com atraso pôndero-estatural."
+     ],
+     "doencasLigadas": [
+      "Deficiências vitamínicas e minerais",
+      "Gestação e pré-natal"
+     ],
+     "monitoramento": []
+    }
+   ]
+  },
+  {
+   "lote": 7,
+   "prioridade": 1,
+   "categoria": "Gastrointestinal",
+   "itens": [
+    {
+     "chave": "bromoprida",
+     "nome": "Bromoprida",
+     "prioridade": 1,
+     "categoria": "Gastrointestinal",
+     "classe": "",
+     "apresentacoesRemume": [
+      "#24 Bromoprida 4 mg/mL – gotas"
+     ],
+     "apresentacoesRename": [],
+     "indicacoesDoGuia": [
+      "Antiemético e pró-cinético para náuseas, vômitos, plenitude pós-prandial e gastroparesia."
+     ],
+     "fluxoInverso": [],
+     "doencasLigadas": [
+      "Náuseas e vômitos"
+     ],
+     "monitoramento": []
+    },
+    {
+     "chave": "lactulose",
+     "nome": "Lactulose",
+     "prioridade": 1,
+     "categoria": "Gastrointestinal",
+     "classe": "Osmótico / dissacarídeo não absorvível",
+     "apresentacoesRemume": [
+      "#70 Lactulose 667 mg/mL – xarope"
+     ],
+     "apresentacoesRename": [
+      "lactulose — 667 mg/mL xarope"
+     ],
+     "indicacoesDoGuia": [
+      "Constipação intestinal crônica funcional (em idosos, gestantes e crianças) e redução de hiperamonemia na profilaxia de encefalopatia hepática em cirróticos."
+     ],
+     "fluxoInverso": [],
+     "doencasLigadas": [
+      "Constipação intestinal",
+      "Cirrose, ascite e encefalopatia hepática",
+      "Gestação e pré-natal"
+     ],
+     "monitoramento": []
+    },
+    {
+     "chave": "oleo-mineral",
+     "nome": "Óleo Mineral",
+     "prioridade": 1,
+     "categoria": "Gastrointestinal",
+     "classe": "",
+     "apresentacoesRemume": [
+      "#101 Óleo Mineral 100%"
+     ],
+     "apresentacoesRename": [],
+     "indicacoesDoGuia": [
+      "Laxativo emoliente para constipação crônica, fecaloma e alívio de dor evacuatória em fissuras anais."
+     ],
+     "fluxoInverso": [],
+     "doencasLigadas": [
+      "Constipação intestinal"
+     ],
+     "monitoramento": []
+    },
+    {
+     "chave": "ondansetrona",
+     "nome": "Ondansetrona",
+     "prioridade": 1,
+     "categoria": "Gastrointestinal",
+     "classe": "A: Aparelho digestivo e metabolismo",
+     "apresentacoesRemume": [
+      "#103 Ondansetrona 4 mg – comprimido orodispersível",
+      "#104 Ondansetrona 8 mg – comprimido orodispersível"
+     ],
+     "apresentacoesRename": [
+      "cloridrato de ondansetrona — 4 mg comprimido",
+      "cloridrato de ondansetrona — 4 mg comprimido orodispersível",
+      "cloridrato de ondansetrona — 8 mg comprimido",
+      "cloridrato de ondansetrona — 8 mg comprimido orodispersível"
+     ],
+     "indicacoesDoGuia": [
+      "Antiemético antagonista 5-HT3 de rápida absorção sublingual/orodispersível para náuseas agudas, gastroenterites e vômitos incoercíveis.",
+      "Dose plena para êmese severa ou adultos com vômitos frequentes."
+     ],
+     "fluxoInverso": [],
+     "doencasLigadas": [
+      "Diarreia e desidratação",
+      "Náuseas e vômitos"
+     ],
+     "monitoramento": []
+    },
+    {
+     "chave": "sais-de-reidratacao-oral",
+     "nome": "Sais para Reidratação Oral",
+     "prioridade": 1,
+     "categoria": "Gastrointestinal",
+     "classe": "",
+     "apresentacoesRemume": [
+      "#118 Sais para reidratação Oral"
+     ],
+     "apresentacoesRename": [],
+     "indicacoesDoGuia": [
+      "Prevenção e tratamento da desidratação secundária a diarreia aguda e gastroenterites virais/bacterianas."
+     ],
+     "fluxoInverso": [],
+     "doencasLigadas": [
+      "Diarreia e desidratação"
+     ],
+     "monitoramento": []
+    }
+   ]
+  },
+  {
+   "lote": 8,
+   "prioridade": 1,
+   "categoria": "Outros / a classificar",
+   "itens": [
+    {
+     "chave": "agua-para-injetaveis",
+     "nome": "Água para Injetáveis",
+     "prioridade": 1,
+     "categoria": "Outros / a classificar",
+     "classe": "V: Vários",
+     "apresentacoesRemume": [
+      "#7 Água destilada para injeção 10mL"
+     ],
+     "apresentacoesRename": [
+      "água para injetáveis - solução injetável — 5 mL"
+     ],
+     "indicacoesDoGuia": [],
+     "fluxoInverso": [],
+     "doencasLigadas": [],
+     "monitoramento": []
+    }
+   ]
+  },
+  {
+   "lote": 9,
+   "prioridade": 1,
+   "categoria": "Respiratório",
+   "itens": [
+    {
+     "chave": "acetilcisteina",
+     "nome": "Acetilcisteína",
+     "prioridade": 1,
+     "categoria": "Respiratório",
+     "classe": "",
+     "apresentacoesRemume": [
+      "#2 Acetilcisteína 20 mg/mL – xarope",
+      "#3 Acetilcisteína 40 mg/mL – xarope"
+     ],
+     "apresentacoesRename": [],
+     "indicacoesDoGuia": [
+      "Afecções respiratórias hipersecretivas agudas (bronquiolite pós-fase crítica, traqueobronquite, hipersecreção mucosa).",
+      "Bronquite aguda, exacerbação de bronquite crônica, hipersecreção pulmonar."
+     ],
+     "fluxoInverso": [
+      "Tosse produtiva infantil.",
+      "Tosse carregada em adultos."
+     ],
+     "doencasLigadas": [
+      "Tosse produtiva / hipersecreção respiratória",
+      "DPOC"
+     ],
+     "monitoramento": []
+    },
+    {
+     "chave": "amoxicilina",
+     "nome": "Amoxicilina + Clavulanato de Potássio /",
+     "prioridade": 1,
+     "categoria": "Respiratório",
+     "classe": "",
+     "apresentacoesRemume": [
+      "#14 Amoxicilina + Clavulanato de Potássio (250mg + 62,5mg)/5mL Suspensão Oral",
+      "#15 Amoxicilina 250mg/5mL Pó para Suspensão Oral",
+      "#16 Amoxicilina 500mg",
+      "#17 Amoxicilina 500mg + Clavulanato de Potássio 125mg"
+     ],
+     "apresentacoesRename": [],
+     "indicacoesDoGuia": [
+      "Otite média aguda complicada/recorrente, rinossinusite bacteriana aguda com falha de amoxicilina pura, pneumonia adquirida na comunidade (PAC) pediátrica e mordeduras animais.",
+      "Primeira linha pediátrica para faringoamigdalite bacteriana estreptocócica, otite média aguda típica e pneumonia comunitária não complicada.",
+      "Infecções respiratórias em adultos (faringites, sinusites, PAC leve), infecções cutâneas e profilaxia de endocardite infecciosa pré-procedimento odontológico.",
+      "Infecções de vias aéreas por germes produtores de beta-lactamase, exacerbação infecciosa de DPOC, infecções de partes moles após mordedura ou ferimentos profundos."
+     ],
+     "fluxoInverso": [],
+     "doencasLigadas": [
+      "Rinite e rinossinusite",
+      "Infecções de vias aéreas superiores",
+      "Pneumonia",
+      "DPOC",
+      "Infecções de pele e partes moles"
+     ],
+     "monitoramento": []
+    },
+    {
+     "chave": "budesonida",
+     "nome": "Budesonida",
+     "prioridade": 1,
+     "categoria": "Respiratório",
+     "classe": "R: Aparelho respiratório",
+     "apresentacoesRemume": [
+      "#25 Budesonida 50mcg Aerossol Nasal"
+     ],
+     "apresentacoesRename": [
+      "budesonida — 32 mcg suspensão para inalação nasal",
+      "budesonida — 50 mcg suspensão para inalação nasal",
+      "budesonida — 64 mcg suspensão para inalação nasal",
+      "budesonida — 200 mcg aerossol oral"
+     ],
+     "indicacoesDoGuia": [
+      "Rinite alérgica moderada a grave (perene ou sazonal), polipose nasal e rinossinusite crônica."
+     ],
+     "fluxoInverso": [],
+     "doencasLigadas": [
+      "Asma",
+      "DPOC",
+      "Rinite e rinossinusite",
+      "Alergia, urticária e prurido"
+     ],
+     "monitoramento": []
+    },
+    {
+     "chave": "cloreto-de-sodio",
+     "nome": "Cloreto de Sódio",
+     "prioridade": 1,
+     "categoria": "Respiratório",
+     "classe": "B: Sangue e órgãos hematopoéticos",
+     "apresentacoesRemume": [
+      "#37 Cloreto de Sódio 0,9% Solução Nasal 30mL"
+     ],
+     "apresentacoesRename": [
+      "cloreto de sódio — 200 mg/mL (20%) equivalente a 3,4 mEq/mL solução injetável",
+      "cloreto de sódio — 9 mg/mL (0,9%) equivalente a 0,154 mEq/mL solução injetável",
+      "cloreto de sódio — 9 mg/mL (0,9%) solução nasal"
+     ],
+     "indicacoesDoGuia": [
+      "Fluidificação de secreções e higiene da mucosa nasal em resfriados, gripes, rinossinusites e rinite alérgica em todas as idades."
+     ],
+     "fluxoInverso": [],
+     "doencasLigadas": [
+      "Rinite e rinossinusite",
+      "Alergia, urticária e prurido"
+     ],
+     "monitoramento": []
+    },
+    {
+     "chave": "dexclorfeniramina",
+     "nome": "Dexclorfeniramina",
+     "prioridade": 1,
+     "categoria": "Respiratório",
+     "classe": "R: Aparelho respiratório",
+     "apresentacoesRemume": [
+      "#41 Dexclorfeniramina, maleato 2mg"
+     ],
+     "apresentacoesRename": [
+      "maleato de dexclorfeni- ramina — 2 mg comprimido",
+      "maleato de dexclorfeni- ramina — 0,4 mg/mL solução oral",
+      "maleato de dexclorfeni- ramina — 0,4 mg/mL xarope"
+     ],
+     "indicacoesDoGuia": [
+      "Anti-histamínico clássico de 1ª geração para prurido agudo, urticária, reações alérgicas medicamentosas ou alimentares leves e coriza alérgica."
+     ],
+     "fluxoInverso": [],
+     "doencasLigadas": [
+      "Rinite e rinossinusite",
+      "Alergia, urticária e prurido"
+     ],
+     "monitoramento": []
+    },
+    {
+     "chave": "ipratropio",
+     "nome": "Ipratrópio",
+     "prioridade": 1,
+     "categoria": "Respiratório",
+     "classe": "R: Aparelho respiratório",
+     "apresentacoesRemume": [
+      "#66 Ipratrópio, brometo 0,25mg/mL Solução para Inalação"
+     ],
+     "apresentacoesRename": [
+      "brometo de ipratrópio — 0,25 mg/mL solução para inalação",
+      "brometo de ipratrópio — 20 mcg/dose solução com (aerossol)"
+     ],
+     "indicacoesDoGuia": [
+      "Anticolinérgico inalatório para crise de asma associado a salbutamol e manutenção/crise de DPOC."
+     ],
+     "fluxoInverso": [],
+     "doencasLigadas": [
+      "Asma",
+      "DPOC"
+     ],
+     "monitoramento": []
+    },
+    {
+     "chave": "levofloxacino",
+     "nome": "Levofloxacino",
+     "prioridade": 1,
+     "categoria": "Respiratório",
+     "classe": "",
+     "apresentacoesRemume": [
+      "#72 Levofloxacino 500mg"
+     ],
+     "apresentacoesRename": [],
+     "indicacoesDoGuia": [
+      "Quinolona respiratória para Pneumonia Adquirida na Comunidade em idosos com comorbidades, rinossinusite bacteriana com falha de beta-lactâmicos e ITU alta complicada."
+     ],
+     "fluxoInverso": [],
+     "doencasLigadas": [
+      "Rinite e rinossinusite",
+      "Pneumonia",
+      "Infecção urinária"
+     ],
+     "monitoramento": []
+    },
+    {
+     "chave": "loratadina",
+     "nome": "Loratadina",
+     "prioridade": 1,
+     "categoria": "Respiratório",
+     "classe": "R: Aparelho respiratório",
+     "apresentacoesRemume": [
+      "#78 Loratadina 10mg",
+      "#79 Loratadina 1mg/mL Xarope"
+     ],
+     "apresentacoesRename": [
+      "loratadina — 1 mg/mL xarope",
+      "loratadina — 10 mg comprimido"
+     ],
+     "indicacoesDoGuia": [
+      "Anti-histamínico de 2ª geração (não-sedativo) para rinite alérgica e urticária crônica espontânea.",
+      "Formulação líquida da loratadina para rinite alérgica e alergias cutâneas pediátricas."
+     ],
+     "fluxoInverso": [],
+     "doencasLigadas": [
+      "Rinite e rinossinusite",
+      "Alergia, urticária e prurido"
+     ],
+     "monitoramento": []
+    }
+   ]
+  },
+  {
+   "lote": 10,
+   "prioridade": 1,
+   "categoria": "Saúde da Mulher e Hormônios",
+   "itens": [
+    {
+     "chave": "algestona",
+     "nome": "Algestona Acetofenida",
+     "prioridade": 1,
+     "categoria": "Saúde da Mulher e Hormônios",
+     "classe": "G: Aparelho geniturinário e hormônios sexuais",
+     "apresentacoesRemume": [
+      "#11 Algestona Acetofenida 150mg/mL + Enantato de Estradiol 10mg/mL Solução Injetável"
+     ],
+     "apresentacoesRename": [
+      "algestona acetofenida + enantato de estradiol — 150 mg/mL + 10 mg/ mL solução injetável"
+     ],
+     "indicacoesDoGuia": [
+      "Contracepção hormonal combinada injetável mensal em mulheres em idade fértil."
+     ],
+     "fluxoInverso": [],
+     "doencasLigadas": [
+      "Contracepção e planejamento familiar"
+     ],
+     "monitoramento": []
+    },
+    {
+     "chave": "finasterida",
+     "nome": "Finasterida",
+     "prioridade": 1,
+     "categoria": "Saúde da Mulher e Hormônios",
+     "classe": "G: Aparelho geniturinário e hormônios sexuais",
+     "apresentacoesRemume": [
+      "#51 Finasterida 5mg"
+     ],
+     "apresentacoesRename": [
+      "finasterida — 5 mg comprimido"
+     ],
+     "indicacoesDoGuia": [
+      "Inibidor da 5-alfa redutase para Hiperplasia Prostática Benigna volumosa (reduz tamanho prostático e risco de retenção urinária aguda)."
+     ],
+     "fluxoInverso": [],
+     "doencasLigadas": [
+      "Hiperplasia prostática benigna"
+     ],
+     "monitoramento": []
+    },
+    {
+     "chave": "levonorgestrel",
+     "nome": "Levonorgestrel + Etinilestradiol",
+     "prioridade": 1,
+     "categoria": "Saúde da Mulher e Hormônios",
+     "classe": "G: Aparelho geniturinário e hormônios sexuais",
+     "apresentacoesRemume": [
+      "#73 Levonorgestrel + Etinilestradiol 0,15mg + 0,03mg",
+      "#74 Levonorgestrel 0,75mg"
+     ],
+     "apresentacoesRename": [
+      "levonorgestrel — 0,75 mg comprimido",
+      "levonorgestrel — 1,5 mg comprimido"
+     ],
+     "indicacoesDoGuia": [
+      "Anticoncepcional oral combinado diário de baixa dosagem para planejamento reprodutivo e controle de ciclos irregulares.",
+      "Contracepção de emergência pós-coito desprotegido (idealmente administrado nas primeiras 72 horas)."
+     ],
+     "fluxoInverso": [],
+     "doencasLigadas": [
+      "Contracepção e planejamento familiar"
+     ],
+     "monitoramento": []
+    },
+    {
+     "chave": "medroxiprogesterona",
+     "nome": "Medroxiprogesterona",
+     "prioridade": 1,
+     "categoria": "Saúde da Mulher e Hormônios",
+     "classe": "G: Aparelho geniturinário e hormônios sexuais",
+     "apresentacoesRemume": [
+      "#81 Medroxiprogesterona, acetato + Estradiol, cipionato 25mg + 5mg/0,5mL Suspensão Injetável",
+      "#82 Medroxiprogesterona, acetato 150mg/mL Suspensão Injetável"
+     ],
+     "apresentacoesRename": [
+      "acetato de medroxiprogesterona — 50 mg/mL suspensão injetável",
+      "acetato de medroxiprogesterona — 150 mg/mL suspensão injetável",
+      "acetato de medroxiprogesterona — 10 mg comprimido",
+      "acetato de medroxiprogesterona + cipionato de estradiol — 25 mg/0,5 mL + 5 mg/ 0,5 mL suspensão injetável"
+     ],
+     "indicacoesDoGuia": [
+      "Contraceptivo hormonal combinado mensal injetável.",
+      "Contracepção progestagênica intramuscular trimestral, segura durante a amamentação e em mulheres com contraindicação a estrogênios."
+     ],
+     "fluxoInverso": [],
+     "doencasLigadas": [
+      "Contracepção e planejamento familiar"
+     ],
+     "monitoramento": []
+    },
+    {
+     "chave": "noretisterona",
+     "nome": "Noretisterona",
+     "prioridade": 1,
+     "categoria": "Saúde da Mulher e Hormônios",
+     "classe": "G: Aparelho geniturinário e hormônios sexuais",
+     "apresentacoesRemume": [
+      "#99 Noretisterona 0,35mg",
+      "#100 Noretisterona, enantato + Estradiol, valerato 50mg + 5mg/mL Solução Injetável"
+     ],
+     "apresentacoesRename": [
+      "noretisterona — 0,35 mg comprimido"
+     ],
+     "indicacoesDoGuia": [
+      "Minipílula progestagênica indicada na contracepção durante a amamentação exclusiva ou intolerância absoluta a estrogênios.",
+      "Contracepção hormonal combinada injetável mensal."
+     ],
+     "fluxoInverso": [],
+     "doencasLigadas": [
+      "Contracepção e planejamento familiar"
+     ],
+     "monitoramento": []
+    },
+    {
+     "chave": "oseltamivir",
+     "nome": "Oseltamivir",
+     "prioridade": 1,
+     "categoria": "Saúde da Mulher e Hormônios",
+     "classe": "",
+     "apresentacoesRemume": [
+      "#105 Oseltamivir, fosfato 30mg",
+      "#106 Oseltamivir, fosfato 45mg",
+      "#107 Oseltamivir, fosfato 75mg"
+     ],
+     "apresentacoesRename": [],
+     "indicacoesDoGuia": [
+      "Antiviral inibidor da neuraminidase para Síndrome Respiratória Aguda Grave (SRAG) ou Síndrome Gripal em grupos de risco (crianças < 15 kg) por Influenza A e B.",
+      "Faixa de peso intermediária pediátrica (15 a 23 kg) para tratamento de Influenza.",
+      "Dose padrão adulto para Síndrome Gripal em gestantes, idosos e cardiopatas, ou SRAG hospitalar."
+     ],
+     "fluxoInverso": [],
+     "doencasLigadas": [
+      "Gestação e pré-natal"
+     ],
+     "monitoramento": []
+    },
+    {
+     "chave": "prednisolona",
+     "nome": "Prednisolona",
+     "prioridade": 1,
+     "categoria": "Saúde da Mulher e Hormônios",
+     "classe": "H: Preparações hormonais sistêmicas, excluindo hormônios",
+     "apresentacoesRemume": [
+      "#113 Prednisolona, fosfato sódico 3mg/mL Solução Oral"
+     ],
+     "apresentacoesRename": [
+      "fosfato sódico de prednisolona — 1 mg/mL solução oral",
+      "fosfato sódico de prednisolona — 3 mg/mL solução oral"
+     ],
+     "indicacoesDoGuia": [
+      "Corticoide oral de primeira escolha na pediatria para laringite estridulosa, exacerbação de asma/broncoespasmo e vasculites."
+     ],
+     "fluxoInverso": [],
+     "doencasLigadas": [
+      "Asma",
+      "DPOC",
+      "Outras doenças autoimunes (miopatias, esclerose sistêmica...)"
+     ],
+     "monitoramento": []
+    }
+   ]
+  },
+  {
+   "lote": 11,
+   "prioridade": 1,
+   "categoria": "Saúde Mental e Neurologia",
+   "itens": [
+    {
+     "chave": "acido-valproico",
+     "nome": "Ácido Valproico / Valproato",
+     "prioridade": 1,
+     "categoria": "Saúde Mental e Neurologia",
+     "classe": "Anticonvulsivante de amplo espectro",
+     "apresentacoesRemume": [
+      "#131 Ácido Valpróico 250mg",
+      "#132 Ácido Valpróico 500mg",
+      "#162 Valproato de Sódio 50mg/mL Solução Oral"
+     ],
+     "apresentacoesRename": [
+      "ácido valproico — 250 mg cápsula",
+      "ácido valproico — 250 mg comprimido",
+      "ácido valproico — 300 mg comprimido",
+      "ácido valproico — 500 mg comprimido"
+     ],
+     "indicacoesDoGuia": [
+      "Epilepsia focal ou primariamente generalizada, transtorno bipolar (fase de mania e manutenção) e profilaxia de migrânea refratária.",
+      "Dose plena para estabilização de humor em transtorno bipolar e controle crônico de crises convulsivas.",
+      "Formulação pediátrica líquida do ácido valproico para crises epilépticas infantis."
+     ],
+     "fluxoInverso": [],
+     "doencasLigadas": [
+      "Epilepsia e crises convulsivas",
+      "Transtorno bipolar",
+      "Enxaqueca e cefaleias"
+     ],
+     "monitoramento": []
+    },
+    {
+     "chave": "biperideno",
+     "nome": "Biperideno",
+     "prioridade": 1,
+     "categoria": "Saúde Mental e Neurologia",
+     "classe": "N: Sistema nervoso",
+     "apresentacoesRemume": [
+      "#135 Biperideno, cloridrato 2mg"
+     ],
+     "apresentacoesRename": [
+      "cloridrato de biperideno — 4 mg comprimido de liberação prolongada",
+      "cloridrato de biperideno — 2 mg comprimido"
+     ],
+     "indicacoesDoGuia": [
+      "Anticolinérgico central para controle de sintomas extrapiramidais e parkinsonismo induzido por antipsicóticos (haloperidol, clorpromazina)."
+     ],
+     "fluxoInverso": [],
+     "doencasLigadas": [
+      "Doença de Parkinson e parkinsonismo",
+      "Esquizofrenia e psicoses"
+     ],
+     "monitoramento": []
+    },
+    {
+     "chave": "carbamazepina",
+     "nome": "Carbamazepina",
+     "prioridade": 1,
+     "categoria": "Saúde Mental e Neurologia",
+     "classe": "Anticonvulsivante / Bloqueador de canais de sódio",
+     "apresentacoesRemume": [
+      "#136 Carbamazepina 200mg",
+      "#137 Carbamazepina 20mg/mL Suspensão Oral"
+     ],
+     "apresentacoesRename": [
+      "carbamazepina — 200 mg comprimido",
+      "carbamazepina — 400 mg comprimido",
+      "carbamazepina — 20 mg/mL suspensão oral"
+     ],
+     "indicacoesDoGuia": [
+      "Epilepsia focal e crises tônico-clônicas, primeira linha na Neuralgia do Trigêmeo e estabilizador de humor no Transtorno Bipolar.",
+      "Formulação líquida da carbamazepina para epilepsias infantis."
+     ],
+     "fluxoInverso": [],
+     "doencasLigadas": [
+      "Epilepsia e crises convulsivas",
+      "Dor neuropática e neuralgias",
+      "Transtorno bipolar"
+     ],
+     "monitoramento": []
+    },
+    {
+     "chave": "carbonato-de-litio",
+     "nome": "Carbonato de Lítio",
+     "prioridade": 1,
+     "categoria": "Saúde Mental e Neurologia",
+     "classe": "N: Sistema nervoso",
+     "apresentacoesRemume": [
+      "#138 Carbonato de Lítio 300mg"
+     ],
+     "apresentacoesRename": [
+      "carbonato de lítio — 300 mg comprimido"
+     ],
+     "indicacoesDoGuia": [
+      "Padrão-ouro estabilizador do humor para Transtorno Afetivo Bipolar (mania, depressão bipolar e prevenção de recorrências/suicídio)."
+     ],
+     "fluxoInverso": [],
+     "doencasLigadas": [
+      "Depressão",
+      "Transtorno bipolar"
+     ],
+     "monitoramento": []
+    },
+    {
+     "chave": "citalopram",
+     "nome": "Citalopram",
+     "prioridade": 1,
+     "categoria": "Saúde Mental e Neurologia",
+     "classe": "",
+     "apresentacoesRemume": [
+      "#139 Citalopram 20mg"
+     ],
+     "apresentacoesRename": [],
+     "indicacoesDoGuia": [
+      "Inibidor seletivo da recaptação de serotonina (ISRS) para depressão unipolar e transtorno do pânico em adultos e idosos."
+     ],
+     "fluxoInverso": [],
+     "doencasLigadas": [
+      "Depressão",
+      "Dor e febre",
+      "Ansiedade, pânico, TOC e fobias"
+     ],
+     "monitoramento": []
+    },
+    {
+     "chave": "clonazepam",
+     "nome": "Clonazepam",
+     "prioridade": 1,
+     "categoria": "Saúde Mental e Neurologia",
+     "classe": "N: Sistema nervoso",
+     "apresentacoesRemume": [
+      "#140 Clonazepam 2,5 mg/mL – solução oral",
+      "#141 Clonazepam 2mg"
+     ],
+     "apresentacoesRename": [
+      "clonazepam — 2,5 mg/mL solução oral"
+     ],
+     "indicacoesDoGuia": [
+      "Benzodiazepínico em gotas para crises de pânico agudas, transtornos de ansiedade refratários e adjuvante em insônia.",
+      "Benzodiazepínico de meia-vida intermediária para ansiedade grave aguda, acatisia e fobia social."
+     ],
+     "fluxoInverso": [],
+     "doencasLigadas": [
+      "Insônia",
+      "Ansiedade, pânico, TOC e fobias"
+     ],
+     "monitoramento": []
+    },
+    {
+     "chave": "clorpromazina",
+     "nome": "Clorpromazina",
+     "prioridade": 1,
+     "categoria": "Saúde Mental e Neurologia",
+     "classe": "N: Sistema nervoso",
+     "apresentacoesRemume": [
+      "#142 Clorpromazina, cloridrato 100mg",
+      "#143 Clorpromazina, cloridrato 25mg",
+      "#144 Clorpromazina, cloridrato 40mg/mL Solução Oral"
+     ],
+     "apresentacoesRename": [
+      "cloridrato de clorpromazina — 5 mg/mL solução injetável",
+      "cloridrato de clorpromazina — 40 mg/mL solução oral",
+      "cloridrato de clorpromazina — 25 mg comprimido",
+      "cloridrato de clorpromazina — 100 mg comprimido"
+     ],
+     "indicacoesDoGuia": [
+      "Antipsicótico de baixa potência e forte ação sedativa para esquizofrenia crônica, agitação psicomotora e soluço intratável.",
+      "Início de tratamento para idosos, agitação leve e manejo de náuseas/soluços refratários.",
+      "Apresentação líquida para ajuste gradual de dose ou pacientes com disfagia grave."
+     ],
+     "fluxoInverso": [],
+     "doencasLigadas": [
+      "Esquizofrenia e psicoses",
+      "Agitação psicomotora / delirium",
+      "Náuseas e vômitos"
+     ],
+     "monitoramento": []
+    },
+    {
+     "chave": "diazepam",
+     "nome": "Diazepam",
+     "prioridade": 1,
+     "categoria": "Saúde Mental e Neurologia",
+     "classe": "N: Sistema nervoso",
+     "apresentacoesRemume": [
+      "#146 Diazepam 10mg"
+     ],
+     "apresentacoesRename": [
+      "diazepam — 5 mg/mL solução injetável",
+      "diazepam — 5 mg comprimido",
+      "diazepam — 10 mg comprimido"
+     ],
+     "indicacoesDoGuia": [
+      "Benzodiazepínico de ação prolongada para transtorno de ansiedade grave, espasmos musculares severos, abstinência alcoólica e emergências."
+     ],
+     "fluxoInverso": [],
+     "doencasLigadas": [
+      "Insônia",
+      "Epilepsia e crises convulsivas",
+      "Ansiedade, pânico, TOC e fobias",
+      "Dependência de álcool e opioides"
+     ],
+     "monitoramento": []
+    }
+   ]
+  },
+  {
+   "lote": 12,
+   "prioridade": 1,
+   "categoria": "Saúde Mental e Neurologia",
+   "itens": [
+    {
+     "chave": "escitalopram",
+     "nome": "Escitalopram",
+     "prioridade": 1,
+     "categoria": "Saúde Mental e Neurologia",
+     "classe": "ISRS",
+     "apresentacoesRemume": [
+      "#147 Escitalopram 10 mg – comprimido"
+     ],
+     "apresentacoesRename": [],
+     "indicacoesDoGuia": [
+      "ISRS de alta seletividade para Transtorno Depressivo Maior, Transtorno de Ansiedade Generalizada (TAG), Fobia Social e TOC com excelente tolerabilidade no idoso."
+     ],
+     "fluxoInverso": [],
+     "doencasLigadas": [
+      "Depressão",
+      "Dor e febre",
+      "Ansiedade, pânico, TOC e fobias"
+     ],
+     "monitoramento": []
+    },
+    {
+     "chave": "fenitoina",
+     "nome": "Fenitoína",
+     "prioridade": 1,
+     "categoria": "Saúde Mental e Neurologia",
+     "classe": "N: Sistema nervoso",
+     "apresentacoesRemume": [
+      "#148 Fenitoína Sódica 100mg"
+     ],
+     "apresentacoesRename": [
+      "fenitoína — 100 mg comprimido",
+      "fenitoína — 20 mg/mL suspensão oral",
+      "fenitoína — 50 mg/mL solução injetável"
+     ],
+     "indicacoesDoGuia": [
+      "Controle e profilaxia de crises convulsivas tônico-clônicas generalizadas e crises focais."
+     ],
+     "fluxoInverso": [],
+     "doencasLigadas": [
+      "Epilepsia e crises convulsivas"
+     ],
+     "monitoramento": []
+    },
+    {
+     "chave": "fenobarbital",
+     "nome": "Fenobarbital",
+     "prioridade": 1,
+     "categoria": "Saúde Mental e Neurologia",
+     "classe": "N: Sistema nervoso",
+     "apresentacoesRemume": [
+      "#149 Fenobarbital 100mg",
+      "#150 Fenobarbital 40mg/mL Solução Oral"
+     ],
+     "apresentacoesRename": [
+      "fenobarbital — 100 mg/mL solução injetável",
+      "fenobarbital — 100 mg comprimido",
+      "fenobarbital — 40 mg/mL solução oral"
+     ],
+     "indicacoesDoGuia": [
+      "Anticonvulsivante barbitúrico para epilepsia em adultos.",
+      "Formulação clássica em gotas para epilepsia e convulsões neonatais/pediátricas."
+     ],
+     "fluxoInverso": [],
+     "doencasLigadas": [
+      "Epilepsia e crises convulsivas"
+     ],
+     "monitoramento": []
+    },
+    {
+     "chave": "haloperidol",
+     "nome": "Haloperidol",
+     "prioridade": 1,
+     "categoria": "Saúde Mental e Neurologia",
+     "classe": "Antipsicótico típico de alta potência",
+     "apresentacoesRemume": [
+      "#152 Haloperidol 2mg/mL Solução Oral",
+      "#153 Haloperidol 5mg"
+     ],
+     "apresentacoesRename": [
+      "haloperidol — 1 mg comprimido",
+      "haloperidol — 5 mg comprimido",
+      "haloperidol — 50 mg/mL solução injetável",
+      "haloperidol — 2 mg/mL solução oral"
+     ],
+     "indicacoesDoGuia": [
+      "Antipsicótico típico de alta potência em gotas para controle de quadros de delirium hiperativo no idoso e psicoses pediátricas.",
+      "Manejo ambulatorial de esquizofrenia, transtorno delirante persistente e mania aguda com sintomas psicóticos."
+     ],
+     "fluxoInverso": [],
+     "doencasLigadas": [
+      "Agitação psicomotora / delirium",
+      "Esquizofrenia e psicoses",
+      "Tremor essencial e tiques",
+      "Transtorno bipolar"
+     ],
+     "monitoramento": []
+    },
+    {
+     "chave": "imipramina",
+     "nome": "Imipramina",
+     "prioridade": 1,
+     "categoria": "Saúde Mental e Neurologia",
+     "classe": "",
+     "apresentacoesRemume": [
+      "#154 Imipramina, cloridrato 25mg"
+     ],
+     "apresentacoesRename": [],
+     "indicacoesDoGuia": [
+      "Antidepressivo tricíclico para episódios depressivos maiores, transtorno de pânico e enurese noturna em crianças a partir de 6 anos."
+     ],
+     "fluxoInverso": [],
+     "doencasLigadas": [
+      "Depressão",
+      "Ansiedade, pânico, TOC e fobias",
+      "Bexiga hiperativa e incontinência"
+     ],
+     "monitoramento": []
+    },
+    {
+     "chave": "levodopa-benserazida",
+     "nome": "Levodopa + Benserazida",
+     "prioridade": 1,
+     "categoria": "Saúde Mental e Neurologia",
+     "classe": "Precursor dopaminérgico",
+     "apresentacoesRemume": [
+      "#71 Levodopa 100mg + Benserazida 25mg"
+     ],
+     "apresentacoesRename": [
+      "levodopa + benserazida — 100 mg + 25 mg cápsula",
+      "levodopa + benserazida — 100 mg + 25 mg comprimido",
+      "levodopa + benserazida — 200 mg + 50 mg comprimido",
+      "levodopa + carbidopa — 200 mg + 50 mg comprimido"
+     ],
+     "indicacoesDoGuia": [
+      "Terapia de reposição dopaminérgica na Doença de Parkinson e síndrome de pernas inquietas grave."
+     ],
+     "fluxoInverso": [],
+     "doencasLigadas": [
+      "Doença de Parkinson e parkinsonismo"
+     ],
+     "monitoramento": []
+    },
+    {
+     "chave": "levomepromazina",
+     "nome": "Levomepromazina",
+     "prioridade": 1,
+     "categoria": "Saúde Mental e Neurologia",
+     "classe": "",
+     "apresentacoesRemume": [
+      "#155 Levomepromazina, maleato 100mg",
+      "#156 Levomepromazina, maleato 25mg"
+     ],
+     "apresentacoesRename": [],
+     "indicacoesDoGuia": [
+      "Antipsicótico sedativo potente para estados psicóticos graves, agitação psicomotora intensa e dor crônica em cuidados paliativos.",
+      "Dose inicial para ansiedade extrema, insônia refratária em pacientes psiquiátricos e sedação paliativa."
+     ],
+     "fluxoInverso": [],
+     "doencasLigadas": [
+      "Esquizofrenia e psicoses",
+      "Agitação psicomotora / delirium",
+      "Dor crônica refratária e cuidados paliativos",
+      "Ansiedade, pânico, TOC e fobias",
+      "Insônia"
+     ],
+     "monitoramento": []
+    },
+    {
+     "chave": "lorazepam",
+     "nome": "Lorazepam",
+     "prioridade": 1,
+     "categoria": "Saúde Mental e Neurologia",
+     "classe": "",
+     "apresentacoesRemume": [
+      "#157 Lorazepam 2mg"
+     ],
+     "apresentacoesRename": [],
+     "indicacoesDoGuia": [
+      "Benzodiazepínico sem metabólitos ativos (metabolização puramente por glicuronidação), seguro em hepatopatas e idosos para ansiedade aguda e insônia."
+     ],
+     "fluxoInverso": [],
+     "doencasLigadas": [
+      "Ansiedade, pânico, TOC e fobias",
+      "Insônia"
+     ],
+     "monitoramento": []
+    }
+   ]
+  },
+  {
+   "lote": 13,
+   "prioridade": 1,
+   "categoria": "Saúde Mental e Neurologia",
+   "itens": [
+    {
+     "chave": "pregabalina",
+     "nome": "Pregabalina",
+     "prioridade": 1,
+     "categoria": "Saúde Mental e Neurologia",
+     "classe": "Gabapentinoides (ligantes de subunidade alfa2-delta)",
+     "apresentacoesRemume": [
+      "#158 Pregabalina 75 mg – comprimido"
+     ],
+     "apresentacoesRename": [],
+     "indicacoesDoGuia": [
+      "Dor neuropática periférica (neuropatia diabética, neuralgia pós-herpética), Transtorno de Ansiedade Generalizada (TAG) e fibromialgia."
+     ],
+     "fluxoInverso": [],
+     "doencasLigadas": [
+      "Dor neuropática e neuralgias",
+      "Fibromialgia",
+      "Epilepsia e crises convulsivas",
+      "Ansiedade, pânico, TOC e fobias"
+     ],
+     "monitoramento": []
+    },
+    {
+     "chave": "prometazina",
+     "nome": "Prometazina",
+     "prioridade": 1,
+     "categoria": "Saúde Mental e Neurologia",
+     "classe": "R: Aparelho respiratório",
+     "apresentacoesRemume": [
+      "#116 Prometazina 25 mg – comprimido"
+     ],
+     "apresentacoesRename": [
+      "cloridrato de prometazina — 25 mg comprimido",
+      "cloridrato de prometazina — 25 mg/mL solução injetável"
+     ],
+     "indicacoesDoGuia": [
+      "Fenotiazínico anti-histamínico e sedativo para náuseas/vômitos refratários, cinetose, reações alérgicas cutâneas agudas e adjuvante sedativo em agitação psicomotora leve."
+     ],
+     "fluxoInverso": [],
+     "doencasLigadas": [
+      "Agitação psicomotora / delirium",
+      "Alergia, urticária e prurido",
+      "Náuseas e vômitos"
+     ],
+     "monitoramento": []
+    },
+    {
+     "chave": "risperidona",
+     "nome": "Risperidona",
+     "prioridade": 1,
+     "categoria": "Saúde Mental e Neurologia",
+     "classe": "Antipsicótico atípico",
+     "apresentacoesRemume": [
+      "#159 Risperidona 1mg",
+      "#160 Risperidona 3mg"
+     ],
+     "apresentacoesRename": [
+      "risperidona — 1 mg/mL solução oral",
+      "risperidona — 1 mg comprimido",
+      "risperidona — 2 mg comprimido",
+      "risperidona — 3 mg comprimido"
+     ],
+     "indicacoesDoGuia": [
+      "Antipsicótico atípico para controle de sintomas psicóticos na esquizofrenia, mania bipolar, alterações comportamentais com agressividade no Autismo (TEA) e agitação em demências.",
+      "Dose plena para estabilização de esquizofrenia e mania bipolar em adultos."
+     ],
+     "fluxoInverso": [],
+     "doencasLigadas": [
+      "Transtorno bipolar",
+      "Esquizofrenia e psicoses",
+      "Transtorno do espectro autista",
+      "Alzheimer e demências",
+      "Depressão",
+      "Doença de Parkinson e parkinsonismo",
+      "Agitação psicomotora / delirium"
+     ],
+     "monitoramento": []
+    }
+   ]
+  },
+  {
+   "lote": 14,
+   "prioridade": 2,
+   "categoria": "Antimicrobianos e Antiparasitários",
+   "itens": [
+    {
+     "chave": "benzoilmetronidazol",
+     "nome": "Benzoilmetronidazol",
+     "prioridade": 2,
+     "categoria": "Antimicrobianos e Antiparasitários",
+     "classe": "P: Produtos antiparasitários, inseticidas e repelentes",
+     "apresentacoesRemume": [],
+     "apresentacoesRename": [
+      "benzoilmetronidazol — 40 mg/mL suspensão oral"
+     ],
+     "indicacoesDoGuia": [],
+     "fluxoInverso": [],
+     "doencasLigadas": [],
+     "monitoramento": []
+    },
+    {
+     "chave": "teclozana",
+     "nome": "Teclozana",
+     "prioridade": 2,
+     "categoria": "Antimicrobianos e Antiparasitários",
+     "classe": "P: Produtos antiparasitários, inseticidas e repelentes",
+     "apresentacoesRemume": [],
+     "apresentacoesRename": [
+      "teclozana — 500 mg comprimido",
+      "teclozana — 10 mg/mL suspensão oral"
+     ],
+     "indicacoesDoGuia": [],
+     "fluxoInverso": [],
+     "doencasLigadas": [],
+     "monitoramento": []
+    }
+   ]
+  },
+  {
+   "lote": 15,
+   "prioridade": 2,
+   "categoria": "Cardiovascular",
+   "itens": [
+    {
+     "chave": "hidralazina",
+     "nome": "Hidralazina",
+     "prioridade": 2,
+     "categoria": "Cardiovascular",
+     "classe": "C: Aparelho cardiovascular",
+     "apresentacoesRemume": [],
+     "apresentacoesRename": [
+      "cloridrato de hidralazina — 25 mg comprimido",
+      "cloridrato de hidralazina — 50 mg comprimido"
+     ],
+     "indicacoesDoGuia": [],
+     "fluxoInverso": [],
+     "doencasLigadas": [
+      "Hipertensão arterial sistêmica"
+     ],
+     "monitoramento": []
+    }
+   ]
+  },
+  {
+   "lote": 16,
+   "prioridade": 2,
+   "categoria": "Dermatológicos",
+   "itens": [
+    {
+     "chave": "alcatrao",
+     "nome": "Alcatrão Mineral",
+     "prioridade": 2,
+     "categoria": "Dermatológicos",
+     "classe": "D: Medicamentos dermatológicos",
+     "apresentacoesRemume": [],
+     "apresentacoesRename": [
+      "alcatrão mineral (FN) — 10 mg/g (1%) pomada"
+     ],
+     "indicacoesDoGuia": [],
+     "fluxoInverso": [],
+     "doencasLigadas": [],
+     "monitoramento": []
+    },
+    {
+     "chave": "alcool-etilico",
+     "nome": "Álcool Etílico",
+     "prioridade": 2,
+     "categoria": "Dermatológicos",
+     "classe": "D: Medicamentos dermatológicos",
+     "apresentacoesRemume": [],
+     "apresentacoesRename": [
+      "álcool etílico (FN) — 70% solução",
+      "álcool etílico (FN) — 70% gel"
+     ],
+     "indicacoesDoGuia": [],
+     "fluxoInverso": [],
+     "doencasLigadas": [],
+     "monitoramento": []
+    },
+    {
+     "chave": "clindamicina",
+     "nome": "Clindamicina",
+     "prioridade": 2,
+     "categoria": "Dermatológicos",
+     "classe": "D: Medicamentos dermatológicos",
+     "apresentacoesRemume": [],
+     "apresentacoesRename": [
+      "fosfato de clindamicina — 10 mg/g solução tópica",
+      "fosfato de clindamicina — 10 mg/g gel"
+     ],
+     "indicacoesDoGuia": [],
+     "fluxoInverso": [],
+     "doencasLigadas": [],
+     "monitoramento": []
+    },
+    {
+     "chave": "imiquimode",
+     "nome": "Imiquimode",
+     "prioridade": 2,
+     "categoria": "Dermatológicos",
+     "classe": "D: Medicamentos dermatológicos",
+     "apresentacoesRemume": [],
+     "apresentacoesRename": [
+      "imiquimode — 50 mg/g creme"
+     ],
+     "indicacoesDoGuia": [],
+     "fluxoInverso": [],
+     "doencasLigadas": [],
+     "monitoramento": []
+    },
+    {
+     "chave": "pasta",
+     "nome": "Pasta de Óxido de Zinco",
+     "prioridade": 2,
+     "categoria": "Dermatológicos",
+     "classe": "D: Medicamentos dermatológicos",
+     "apresentacoesRemume": [],
+     "apresentacoesRename": [
+      "pasta de óxido de zinco (FN) — 250 mg/g (25%) pasta"
+     ],
+     "indicacoesDoGuia": [],
+     "fluxoInverso": [],
+     "doencasLigadas": [],
+     "monitoramento": []
+    },
+    {
+     "chave": "permanganato",
+     "nome": "Permanganato",
+     "prioridade": 2,
+     "categoria": "Dermatológicos",
+     "classe": "D: Medicamentos dermatológicos",
+     "apresentacoesRemume": [],
+     "apresentacoesRename": [
+      "permanganato de potássio — 100 mg comprimido para uso tópico",
+      "permanganato de potássio — 100 mg (FN) pó"
+     ],
+     "indicacoesDoGuia": [],
+     "fluxoInverso": [],
+     "doencasLigadas": [
+      "Infecções de pele e partes moles"
+     ],
+     "monitoramento": []
+    },
+    {
+     "chave": "peroxido",
+     "nome": "Peróxido de Benzoíla",
+     "prioridade": 2,
+     "categoria": "Dermatológicos",
+     "classe": "D: Medicamentos dermatológicos",
+     "apresentacoesRemume": [],
+     "apresentacoesRename": [
+      "peróxido de benzoíla (FN) — 25 mg/g (2,5%) gel",
+      "peróxido de benzoíla (FN) — 50 mg/g (5%) gel"
+     ],
+     "indicacoesDoGuia": [],
+     "fluxoInverso": [],
+     "doencasLigadas": [],
+     "monitoramento": []
+    },
+    {
+     "chave": "podofilina",
+     "nome": "Podofilina",
+     "prioridade": 2,
+     "categoria": "Dermatológicos",
+     "classe": "D: Medicamentos dermatológicos",
+     "apresentacoesRemume": [],
+     "apresentacoesRename": [
+      "podofilina (FN) — 100 mg/mL (10%) a 250 mg/mL (25%) solução para uso tópico"
+     ],
+     "indicacoesDoGuia": [],
+     "fluxoInverso": [],
+     "doencasLigadas": [],
+     "monitoramento": []
+    }
+   ]
+  },
+  {
+   "lote": 17,
+   "prioridade": 2,
+   "categoria": "Dermatológicos",
+   "itens": [
+    {
+     "chave": "podofilotoxina",
+     "nome": "Podofilotoxina",
+     "prioridade": 2,
+     "categoria": "Dermatológicos",
+     "classe": "D: Medicamentos dermatológicos",
+     "apresentacoesRemume": [],
+     "apresentacoesRename": [
+      "podofilotoxina — 1,5 mg/g creme"
+     ],
+     "indicacoesDoGuia": [],
+     "fluxoInverso": [],
+     "doencasLigadas": [],
+     "monitoramento": []
+    },
+    {
+     "chave": "salicilico",
+     "nome": "Salicílico",
+     "prioridade": 2,
+     "categoria": "Dermatológicos",
+     "classe": "D: Medicamentos dermatológicos",
+     "apresentacoesRemume": [],
+     "apresentacoesRename": [
+      "ácido salicílico (FN) — 50 mg/g (5%) pomada"
+     ],
+     "indicacoesDoGuia": [],
+     "fluxoInverso": [],
+     "doencasLigadas": [],
+     "monitoramento": []
+    },
+    {
+     "chave": "sulfadiazina",
+     "nome": "Sulfadiazina de Prata",
+     "prioridade": 2,
+     "categoria": "Dermatológicos",
+     "classe": "D: Medicamentos dermatológicos",
+     "apresentacoesRemume": [],
+     "apresentacoesRename": [
+      "sulfadiazina de prata — 10 mg/g (1%) creme"
+     ],
+     "indicacoesDoGuia": [],
+     "fluxoInverso": [],
+     "doencasLigadas": [],
+     "monitoramento": []
+    }
+   ]
+  },
+  {
+   "lote": 18,
+   "prioridade": 2,
+   "categoria": "Endócrino e Metabólico",
+   "itens": [
+    {
+     "chave": "propiltiouracila",
+     "nome": "Propiltiouracila",
+     "prioridade": 2,
+     "categoria": "Endócrino e Metabólico",
+     "classe": "Antitireoidianos (Tionamidas)",
+     "apresentacoesRemume": [],
+     "apresentacoesRename": [
+      "propiltiouracila — 100 mg comprimido"
+     ],
+     "indicacoesDoGuia": [],
+     "fluxoInverso": [],
+     "doencasLigadas": [
+      "Hipertireoidismo / Graves"
+     ],
+     "monitoramento": []
+    },
+    {
+     "chave": "tiamazol",
+     "nome": "Tiamazol",
+     "prioridade": 2,
+     "categoria": "Endócrino e Metabólico",
+     "classe": "Antitireoidianos (Tionamidas)",
+     "apresentacoesRemume": [],
+     "apresentacoesRename": [
+      "tiamazol — 5 mg comprimido",
+      "tiamazol — 10 mg comprimido"
+     ],
+     "indicacoesDoGuia": [],
+     "fluxoInverso": [],
+     "doencasLigadas": [
+      "Hipertireoidismo / Graves"
+     ],
+     "monitoramento": []
+    }
+   ]
+  },
+  {
+   "lote": 19,
+   "prioridade": 2,
+   "categoria": "Outros / a classificar",
+   "itens": [
+    {
+     "chave": "atropina",
+     "nome": "Atropina",
+     "prioridade": 2,
+     "categoria": "Outros / a classificar",
+     "classe": "A: Aparelho digestivo e metabolismo",
+     "apresentacoesRemume": [],
+     "apresentacoesRename": [
+      "sulfato de atropina — 0,25 mg/mL solução injetável",
+      "sulfato de atropina — sulfato de magnésio - pó para solução oral",
+      "sulfato de atropina — 10% (0,81 mEq/mL Mg++) solução injetável"
+     ],
+     "indicacoesDoGuia": [],
+     "fluxoInverso": [],
+     "doencasLigadas": [],
+     "monitoramento": []
+    },
+    {
+     "chave": "bicarbonato-de-sodio",
+     "nome": "Bicarbonato de Sódio",
+     "prioridade": 2,
+     "categoria": "Outros / a classificar",
+     "classe": "B: Sangue e órgãos hematopoéticos",
+     "apresentacoesRemume": [],
+     "apresentacoesRename": [
+      "bicarbonato de sódio — 84 mg/mL (8,4%) equivalente a 1 mEq/mL solução injetável"
+     ],
+     "indicacoesDoGuia": [],
+     "fluxoInverso": [],
+     "doencasLigadas": [],
+     "monitoramento": []
+    },
+    {
+     "chave": "bupivacaina",
+     "nome": "Bupivacaína",
+     "prioridade": 2,
+     "categoria": "Outros / a classificar",
+     "classe": "N: Sistema nervoso",
+     "apresentacoesRemume": [],
+     "apresentacoesRename": [
+      "cloridrato de bupivacaína — 2,5 mg/mL (0,25%) solução injetável",
+      "cloridrato de bupivacaína — 5 mg/mL (0,50%) solução injetável"
+     ],
+     "indicacoesDoGuia": [],
+     "fluxoInverso": [],
+     "doencasLigadas": [],
+     "monitoramento": []
+    },
+    {
+     "chave": "cianocobalamina",
+     "nome": "Cianocobalamina",
+     "prioridade": 2,
+     "categoria": "Outros / a classificar",
+     "classe": "B: Sangue e órgãos hematopoéticos",
+     "apresentacoesRemume": [],
+     "apresentacoesRename": [
+      "cianocobalamina — 500 mcg/mL solução injetável"
+     ],
+     "indicacoesDoGuia": [],
+     "fluxoInverso": [],
+     "doencasLigadas": [],
+     "monitoramento": []
+    },
+    {
+     "chave": "clomipramina",
+     "nome": "Clomipramina",
+     "prioridade": 2,
+     "categoria": "Outros / a classificar",
+     "classe": "N: Sistema nervoso",
+     "apresentacoesRemume": [],
+     "apresentacoesRename": [
+      "cloridrato de clomipramina — 10 mg comprimido",
+      "cloridrato de clomipramina — 25 mg comprimido"
+     ],
+     "indicacoesDoGuia": [],
+     "fluxoInverso": [],
+     "doencasLigadas": [],
+     "monitoramento": []
+    },
+    {
+     "chave": "cloreto-de-potassio",
+     "nome": "Cloreto de Potássio",
+     "prioridade": 2,
+     "categoria": "Outros / a classificar",
+     "classe": "B: Sangue e órgãos hematopoéticos",
+     "apresentacoesRemume": [],
+     "apresentacoesRename": [
+      "cloreto de potássio — 191 mg/mL (19,1%) equivalente a 2,56 mEq/mL solução injetável"
+     ],
+     "indicacoesDoGuia": [],
+     "fluxoInverso": [],
+     "doencasLigadas": [],
+     "monitoramento": []
+    },
+    {
+     "chave": "clorexidina",
+     "nome": "Clorexidina",
+     "prioridade": 2,
+     "categoria": "Outros / a classificar",
+     "classe": "A: Aparelho digestivo e metabolismo",
+     "apresentacoesRemume": [],
+     "apresentacoesRename": [
+      "digliconato de clorexidina — 0,12% solução bucal",
+      "digliconato de clorexidina — 2% a 4% solução para uso tópico"
+     ],
+     "indicacoesDoGuia": [],
+     "fluxoInverso": [],
+     "doencasLigadas": [],
+     "monitoramento": []
+    },
+    {
+     "chave": "deferiprona",
+     "nome": "Deferiprona",
+     "prioridade": 2,
+     "categoria": "Outros / a classificar",
+     "classe": "V: Vários",
+     "apresentacoesRemume": [],
+     "apresentacoesRename": [
+      "deferiprona — 500 mg comprimido",
+      "deferiprona — diafragma 60 mm de diâmetro -",
+      "deferiprona — 65 mm de diâmetro -",
+      "deferiprona — 70 mm de diâmetro -"
+     ],
+     "indicacoesDoGuia": [],
+     "fluxoInverso": [],
+     "doencasLigadas": [],
+     "monitoramento": []
+    }
+   ]
+  },
+  {
+   "lote": 20,
+   "prioridade": 2,
+   "categoria": "Outros / a classificar",
+   "itens": [
+    {
+     "chave": "dobutamina",
+     "nome": "Dobutamina",
+     "prioridade": 2,
+     "categoria": "Outros / a classificar",
+     "classe": "C: Aparelho cardiovascular",
+     "apresentacoesRemume": [],
+     "apresentacoesRename": [
+      "cloridrato de dobutamina — 12,5 mg/mL solução injetável"
+     ],
+     "indicacoesDoGuia": [],
+     "fluxoInverso": [],
+     "doencasLigadas": [],
+     "monitoramento": []
+    },
+    {
+     "chave": "dopamina",
+     "nome": "Dopamina",
+     "prioridade": 2,
+     "categoria": "Outros / a classificar",
+     "classe": "C: Aparelho cardiovascular",
+     "apresentacoesRemume": [],
+     "apresentacoesRename": [
+      "cloridrato de dopamina — 5 mg/mL solução injetável"
+     ],
+     "indicacoesDoGuia": [],
+     "fluxoInverso": [],
+     "doencasLigadas": [],
+     "monitoramento": []
+    },
+    {
+     "chave": "ferripolimaltose",
+     "nome": "Ferripolimaltose",
+     "prioridade": 2,
+     "categoria": "Outros / a classificar",
+     "classe": "B: Sangue e órgãos hematopoéticos",
+     "apresentacoesRemume": [],
+     "apresentacoesRename": [
+      "ferripolimaltose — 50 mg/mL solução oral",
+      "ferripolimaltose — 10 mg/mL xarope",
+      "ferripolimaltose — 100 mg comprimido mastigável"
+     ],
+     "indicacoesDoGuia": [],
+     "fluxoInverso": [],
+     "doencasLigadas": [],
+     "monitoramento": []
+    },
+    {
+     "chave": "flumazenil",
+     "nome": "Flumazenil",
+     "prioridade": 2,
+     "categoria": "Outros / a classificar",
+     "classe": "V: Vários",
+     "apresentacoesRemume": [],
+     "apresentacoesRename": [
+      "flumazenil — 0,1 mg/mL solução injetável"
+     ],
+     "indicacoesDoGuia": [],
+     "fluxoInverso": [],
+     "doencasLigadas": [],
+     "monitoramento": []
+    },
+    {
+     "chave": "fosfato-de-calcio-colecalciferol",
+     "nome": "Fosfato de Cálcio Tribásico + Colecalciferol",
+     "prioridade": 2,
+     "categoria": "Outros / a classificar",
+     "classe": "A: Aparelho digestivo e metabolismo",
+     "apresentacoesRemume": [],
+     "apresentacoesRename": [
+      "fosfato de cálcio tribásico + colecalciferol — 1661,616 mg (600 mg de cálcio) + 400 UI comprimido"
+     ],
+     "indicacoesDoGuia": [],
+     "fluxoInverso": [],
+     "doencasLigadas": [],
+     "monitoramento": []
+    },
+    {
+     "chave": "fosfato-de-potassio",
+     "nome": "Fosfato de Potássio",
+     "prioridade": 2,
+     "categoria": "Outros / a classificar",
+     "classe": "B: Sangue e órgãos hematopoéticos",
+     "apresentacoesRemume": [],
+     "apresentacoesRename": [
+      "fosfato de potássio monobásico + fosfato de potássio dibásico — 0,03 g/mL + 0,1567 g/mL (equivalente a 2 mEq/mL) solução injetável"
+     ],
+     "indicacoesDoGuia": [],
+     "fluxoInverso": [],
+     "doencasLigadas": [],
+     "monitoramento": []
+    },
+    {
+     "chave": "gentamicina",
+     "nome": "Gentamicina",
+     "prioridade": 2,
+     "categoria": "Outros / a classificar",
+     "classe": "S: Órgãos sensitivos",
+     "apresentacoesRemume": [],
+     "apresentacoesRename": [
+      "gentamicina — 5 mg/g pomada oftálmica",
+      "gentamicina — 5 mg/mL solução oftálmica"
+     ],
+     "indicacoesDoGuia": [],
+     "fluxoInverso": [],
+     "doencasLigadas": [],
+     "monitoramento": []
+    },
+    {
+     "chave": "glicerol",
+     "nome": "Glicerol",
+     "prioridade": 2,
+     "categoria": "Outros / a classificar",
+     "classe": "A: Aparelho digestivo e metabolismo",
+     "apresentacoesRemume": [],
+     "apresentacoesRename": [
+      "glicerol — 120 mg/mL solução retal",
+      "glicerol — 81 mg - 92 mg supositório retal"
+     ],
+     "indicacoesDoGuia": [],
+     "fluxoInverso": [],
+     "doencasLigadas": [],
+     "monitoramento": []
+    }
+   ]
+  },
+  {
+   "lote": 21,
+   "prioridade": 2,
+   "categoria": "Outros / a classificar",
+   "itens": [
+    {
+     "chave": "fitoterapicos",
+     "nome": "H*: Fitoterápicos Alcachofra",
+     "prioridade": 2,
+     "categoria": "Outros / a classificar",
+     "classe": "V: Vários",
+     "apresentacoesRemume": [],
+     "apresentacoesRename": [
+      "H*: Fitoterápicos alcachofra (Cynara scolymus L.) — 24 a 48 mg de derivados de ácido cafeoilquínico expressos em ácido clorogênico (dose diária) cápsula",
+      "H*: Fitoterápicos alcachofra (Cynara scolymus L.) — 24 a 48 mg de derivados de ácido cafeoilquínico expressos em ácido clorogênico (dose diária) comprimido",
+      "H*: Fitoterápicos alcachofra (Cynara scolymus L.) — 24 a 48 mg de derivados de ácido cafeoilquínico expressos em ácido clorogênico (dose diária) solução oral",
+      "H*: Fitoterápicos alcachofra (Cynara scolymus L.) — 24 a 48 mg de derivados de ácido cafeoilquínico expressos em ácido clorogênico (dose diária) tintura"
+     ],
+     "indicacoesDoGuia": [],
+     "fluxoInverso": [],
+     "doencasLigadas": [],
+     "monitoramento": []
+    },
+    {
+     "chave": "heparina",
+     "nome": "Heparina",
+     "prioridade": 2,
+     "categoria": "Outros / a classificar",
+     "classe": "B: Sangue e órgãos hematopoéticos",
+     "apresentacoesRemume": [],
+     "apresentacoesRename": [
+      "heparina sódica — 5.000 UI/0,25 mL solução injetável"
+     ],
+     "indicacoesDoGuia": [],
+     "fluxoInverso": [],
+     "doencasLigadas": [],
+     "monitoramento": []
+    },
+    {
+     "chave": "hipoclorito",
+     "nome": "Hipoclorito",
+     "prioridade": 2,
+     "categoria": "Outros / a classificar",
+     "classe": "V: Vários",
+     "apresentacoesRemume": [],
+     "apresentacoesRename": [
+      "hipoclorito de sódio — 10 mg/mL (1%) solução",
+      "hipoclorito de sódio — 25 mg/mL (2,5%) solução Insumos (Estratégico) NC Iodeto de potássio 130 mg comprimido",
+      "hipoclorito de sódio — 20 mg/mL xarope",
+      "hipoclorito de sódio — lancetas para punção digital - unidade"
+     ],
+     "indicacoesDoGuia": [],
+     "fluxoInverso": [],
+     "doencasLigadas": [],
+     "monitoramento": []
+    },
+    {
+     "chave": "hipromelose",
+     "nome": "Hipromelose",
+     "prioridade": 2,
+     "categoria": "Outros / a classificar",
+     "classe": "S: Órgãos sensitivos",
+     "apresentacoesRemume": [],
+     "apresentacoesRename": [
+      "hipromelose — 3 mg/mL (0,3%) solução oftálmica",
+      "hipromelose — 5 mg/mL (0,5%) solução oftálmica"
+     ],
+     "indicacoesDoGuia": [],
+     "fluxoInverso": [],
+     "doencasLigadas": [],
+     "monitoramento": []
+    },
+    {
+     "chave": "lactato",
+     "nome": "Lactato de Biperideno",
+     "prioridade": 2,
+     "categoria": "Outros / a classificar",
+     "classe": "N: Sistema nervoso",
+     "apresentacoesRemume": [],
+     "apresentacoesRename": [
+      "lactato de biperideno — 5 mg/mL solução injetável"
+     ],
+     "indicacoesDoGuia": [],
+     "fluxoInverso": [],
+     "doencasLigadas": [
+      "Sepse grave / Choque Séptico"
+     ],
+     "monitoramento": []
+    },
+    {
+     "chave": "lidocaina",
+     "nome": "Lidocaína",
+     "prioridade": 2,
+     "categoria": "Outros / a classificar",
+     "classe": "C: Aparelho cardiovascular",
+     "apresentacoesRemume": [],
+     "apresentacoesRename": [
+      "cloridrato de lidocaína — 10 mg/mL (1%) solução injetável",
+      "cloridrato de lidocaína — 20 mg/mL (2%) solução injetável",
+      "cloridrato de lidocaína — 20 mg/g (2%) gel",
+      "cloridrato de lidocaína — 100 mg/mL (10%) solução spray"
+     ],
+     "indicacoesDoGuia": [],
+     "fluxoInverso": [],
+     "doencasLigadas": [],
+     "monitoramento": []
+    },
+    {
+     "chave": "lubrificante",
+     "nome": "Lubrificante",
+     "prioridade": 2,
+     "categoria": "Outros / a classificar",
+     "classe": "V: Vários",
+     "apresentacoesRemume": [],
+     "apresentacoesRename": [
+      "gel lubrificante - gel Insumos (Estratégico) NC glicose — 50 mg/mL (5%) solução injetável",
+      "gel lubrificante - gel Insumos (Estratégico) NC glicose — 100 mg/mL (10%) solução injetável",
+      "gel lubrificante - gel Insumos (Estratégico) NC glicose — 500 mg/mL (50%) solução injetável",
+      "gel lubrificante - gel Insumos (Estratégico) NC glicose — glutaral 0,02 solução"
+     ],
+     "indicacoesDoGuia": [],
+     "fluxoInverso": [],
+     "doencasLigadas": [],
+     "monitoramento": []
+    },
+    {
+     "chave": "metilsulfato",
+     "nome": "Metilsulfato de Pralidoxima",
+     "prioridade": 2,
+     "categoria": "Outros / a classificar",
+     "classe": "V: Vários",
+     "apresentacoesRemume": [],
+     "apresentacoesRename": [
+      "metilsulfato de pralidoxima — 200 mg solução injetável"
+     ],
+     "indicacoesDoGuia": [],
+     "fluxoInverso": [],
+     "doencasLigadas": [],
+     "monitoramento": []
+    }
+   ]
+  },
+  {
+   "lote": 22,
+   "prioridade": 2,
+   "categoria": "Outros / a classificar",
+   "itens": [
+    {
+     "chave": "micronutrientes",
+     "nome": "Micronutrientes Cada",
+     "prioridade": 2,
+     "categoria": "Outros / a classificar",
+     "classe": "V: Vários",
+     "apresentacoesRemume": [],
+     "apresentacoesRename": [
+      "micronutrientes cada sachê de — 1 g contém: vitamina A 400 mcg, vitamina D 5 mcg, vitamina E 5 mg, vitamina C 30 mg, vitamina B1 0,5 mg, vitamina B2 0,5 mg, vitamina B6 0,5 g, vitamina PP 6 mg, vitamina B9 150 mcg, vitamina B12 0,9 mcg, ferro 10 mg, zinco 4,1 mg, cobre 560 mcg, selênio 17 mcg, iodo 90 mcg pó",
+      "micronutrientes cada sachê de — preservativo feminino - até 20 cm Insumos (Estratégico) NC preservativo masculino - 160 mm x 49 mm Insumos (Estratégico) NC - 160 mm x 52 mm Insumos (Estratégico) NC seringas com agulha acoplada para aplicação de insulina - unidade",
+      "micronutrientes cada sachê de — teste quantitativo da atividade da enzima glicose-6-fosfato desidrogenase (G6PD) - - Insumos (Estratégico) NC teste tuberculínico (Derivado Proteico Purificado — PPD) - - Insumos (Estratégico) NC tiras reagentes de medida de glicemia capilar - unidade"
+     ],
+     "indicacoesDoGuia": [],
+     "fluxoInverso": [],
+     "doencasLigadas": [],
+     "monitoramento": []
+    },
+    {
+     "chave": "midazolam",
+     "nome": "Midazolam",
+     "prioridade": 2,
+     "categoria": "Outros / a classificar",
+     "classe": "N: Sistema nervoso",
+     "apresentacoesRemume": [],
+     "apresentacoesRename": [
+      "midazolam — 2 mg/mL solução oral"
+     ],
+     "indicacoesDoGuia": [],
+     "fluxoInverso": [],
+     "doencasLigadas": [],
+     "monitoramento": []
+    },
+    {
+     "chave": "naloxona",
+     "nome": "Naloxona",
+     "prioridade": 2,
+     "categoria": "Outros / a classificar",
+     "classe": "V: Vários",
+     "apresentacoesRemume": [],
+     "apresentacoesRename": [
+      "cloridrato de naloxona — 0,4 mg/mL solução injetável"
+     ],
+     "indicacoesDoGuia": [],
+     "fluxoInverso": [],
+     "doencasLigadas": [],
+     "monitoramento": []
+    },
+    {
+     "chave": "nifedipino",
+     "nome": "Nifedipino",
+     "prioridade": 2,
+     "categoria": "Outros / a classificar",
+     "classe": "C: Aparelho cardiovascular",
+     "apresentacoesRemume": [],
+     "apresentacoesRename": [
+      "nifedipino — 10 mg cápsula",
+      "nifedipino — 10 mg comprimido"
+     ],
+     "indicacoesDoGuia": [],
+     "fluxoInverso": [],
+     "doencasLigadas": [],
+     "monitoramento": []
+    },
+    {
+     "chave": "pancreatina",
+     "nome": "Pancreatina",
+     "prioridade": 2,
+     "categoria": "Outros / a classificar",
+     "classe": "A: Aparelho digestivo e metabolismo",
+     "apresentacoesRemume": [],
+     "apresentacoesRename": [
+      "pancreatina — 10.000 UI cápsula",
+      "pancreatina — 25.000 UI cápsula",
+      "pancreatina — sais para reidratação oral cloreto de sódio, glicose anidra, cloreto de potássio, citrato de sódio diidratado pó para solução oral"
+     ],
+     "indicacoesDoGuia": [],
+     "fluxoInverso": [],
+     "doencasLigadas": [],
+     "monitoramento": []
+    },
+    {
+     "chave": "piridoxina",
+     "nome": "Piridoxina",
+     "prioridade": 2,
+     "categoria": "Outros / a classificar",
+     "classe": "A: Aparelho digestivo e metabolismo",
+     "apresentacoesRemume": [],
+     "apresentacoesRename": [
+      "cloridrato de piridoxina — 50 mg comprimido"
+     ],
+     "indicacoesDoGuia": [],
+     "fluxoInverso": [],
+     "doencasLigadas": [],
+     "monitoramento": []
+    },
+    {
+     "chave": "prilocaina",
+     "nome": "Prilocaína + Felipressina",
+     "prioridade": 2,
+     "categoria": "Outros / a classificar",
+     "classe": "N: Sistema nervoso",
+     "apresentacoesRemume": [],
+     "apresentacoesRename": [
+      "cloridrato de prilocaína + felipressina — 30 mg/mL (3%) + 0,03 UI/mL solução injetável"
+     ],
+     "indicacoesDoGuia": [],
+     "fluxoInverso": [],
+     "doencasLigadas": [],
+     "monitoramento": []
+    },
+    {
+     "chave": "propafenona",
+     "nome": "Propafenona",
+     "prioridade": 2,
+     "categoria": "Outros / a classificar",
+     "classe": "C: Aparelho cardiovascular",
+     "apresentacoesRemume": [],
+     "apresentacoesRename": [
+      "cloridrato de propafenona — 300 mg comprimido",
+      "cloridrato de propafenona — 150 mg comprimido"
+     ],
+     "indicacoesDoGuia": [],
+     "fluxoInverso": [],
+     "doencasLigadas": [],
+     "monitoramento": []
+    }
+   ]
+  },
+  {
+   "lote": 23,
+   "prioridade": 2,
+   "categoria": "Outros / a classificar",
+   "itens": [
+    {
+     "chave": "protamina",
+     "nome": "Protamina",
+     "prioridade": 2,
+     "categoria": "Outros / a classificar",
+     "classe": "V: Vários",
+     "apresentacoesRemume": [],
+     "apresentacoesRename": [
+      "cloridrato de protamina — 10 mg/mL solução injetável"
+     ],
+     "indicacoesDoGuia": [],
+     "fluxoInverso": [],
+     "doencasLigadas": [],
+     "monitoramento": []
+    },
+    {
+     "chave": "ringer",
+     "nome": "Ringer + Lactato Lactato",
+     "prioridade": 2,
+     "categoria": "Outros / a classificar",
+     "classe": "B: Sangue e órgãos hematopoéticos",
+     "apresentacoesRemume": [],
+     "apresentacoesRename": [
+      "solução ringer + lactato lactato de sódio — 3 mg/mL + cloreto de sódio 6 mg/mL + cloreto de potássio 0,3 mg/mL + cloreto de cálcio 0,2 mg/mL solução injetável"
+     ],
+     "indicacoesDoGuia": [],
+     "fluxoInverso": [],
+     "doencasLigadas": [],
+     "monitoramento": []
+    },
+    {
+     "chave": "tetraciclina",
+     "nome": "Tetraciclina",
+     "prioridade": 2,
+     "categoria": "Outros / a classificar",
+     "classe": "S: Órgãos sensitivos",
+     "apresentacoesRemume": [],
+     "apresentacoesRename": [
+      "cloridrato de tetraciclina — 5 mg/g pomada oftálmica"
+     ],
+     "indicacoesDoGuia": [],
+     "fluxoInverso": [],
+     "doencasLigadas": [],
+     "monitoramento": []
+    },
+    {
+     "chave": "zinco",
+     "nome": "Zinco",
+     "prioridade": 2,
+     "categoria": "Outros / a classificar",
+     "classe": "A: Aparelho digestivo e metabolismo",
+     "apresentacoesRemume": [],
+     "apresentacoesRename": [
+      "B05XA05 sulfato de zinco — 200 mcg/mL solução injetável",
+      "B05XA05 sulfato de zinco — 10 mg comprimido mastigável",
+      "B05XA05 sulfato de zinco — 4 mg/mL xarope"
+     ],
+     "indicacoesDoGuia": [],
+     "fluxoInverso": [],
+     "doencasLigadas": [],
+     "monitoramento": []
+    }
+   ]
+  },
+  {
+   "lote": 24,
+   "prioridade": 2,
+   "categoria": "Respiratório",
+   "itens": [
+    {
+     "chave": "epinefrina",
+     "nome": "Epinefrina (Adrenalina)",
+     "prioridade": 2,
+     "categoria": "Respiratório",
+     "classe": "C: Aparelho cardiovascular",
+     "apresentacoesRemume": [],
+     "apresentacoesRename": [
+      "epinefrina — 1 mg/mL solução injetável",
+      "hemitartarato de norepinefrina — 2 mg/mL solução injetável",
+      "cloridrato de lidocaína + hemitartarato de epinefrina — 2% + 1:200.000 (20 mg + 20 mcg/mL) solução injetável",
+      "cloridrato de lidocaína + hemitartarato de epinefrina — 2% + 1:80.000 (20 mg + 12,5 mcg/mL) solução injetável"
+     ],
+     "indicacoesDoGuia": [],
+     "fluxoInverso": [],
+     "doencasLigadas": [
+      "Alergia, urticária e prurido"
+     ],
+     "monitoramento": []
+    }
+   ]
+  },
+  {
+   "lote": 25,
+   "prioridade": 2,
+   "categoria": "Saúde da Mulher e Hormônios",
+   "itens": [
+    {
+     "chave": "estrogenios",
+     "nome": "Estrogênios Conjugados",
+     "prioridade": 2,
+     "categoria": "Saúde da Mulher e Hormônios",
+     "classe": "G: Aparelho geniturinário e hormônios sexuais",
+     "apresentacoesRemume": [],
+     "apresentacoesRename": [
+      "estrogênios conjugados — 0,625 mg/g creme vaginal",
+      "estrogênios conjugados — 0,3 mg comprimido",
+      "estrogênios conjugados — 0,625 mg comprimido"
+     ],
+     "indicacoesDoGuia": [],
+     "fluxoInverso": [],
+     "doencasLigadas": [],
+     "monitoramento": []
+    },
+    {
+     "chave": "etinilestradiol",
+     "nome": "Etinilestradiol + Levonorgestrel",
+     "prioridade": 2,
+     "categoria": "Saúde da Mulher e Hormônios",
+     "classe": "G: Aparelho geniturinário e hormônios sexuais",
+     "apresentacoesRemume": [],
+     "apresentacoesRename": [
+      "etinilestradiol + levonorgestrel — 0,03 mg + 0,15 mg comprimido"
+     ],
+     "indicacoesDoGuia": [],
+     "fluxoInverso": [],
+     "doencasLigadas": [],
+     "monitoramento": []
+    },
+    {
+     "chave": "misoprostol",
+     "nome": "Misoprostol",
+     "prioridade": 2,
+     "categoria": "Saúde da Mulher e Hormônios",
+     "classe": "G: Aparelho geniturinário e hormônios sexuais",
+     "apresentacoesRemume": [],
+     "apresentacoesRename": [
+      "misoprostol — 25 mcg comprimido vaginal",
+      "misoprostol — 200 mcg comprimido vaginal"
+     ],
+     "indicacoesDoGuia": [],
+     "fluxoInverso": [],
+     "doencasLigadas": [],
+     "monitoramento": []
+    }
+   ]
+  },
+  {
+   "lote": 26,
+   "prioridade": 2,
+   "categoria": "Saúde Mental e Neurologia",
+   "itens": [
+    {
+     "chave": "nortriptilina",
+     "nome": "Nortriptilina",
+     "prioridade": 2,
+     "categoria": "Saúde Mental e Neurologia",
+     "classe": "N: Sistema nervoso",
+     "apresentacoesRemume": [],
+     "apresentacoesRename": [
+      "cloridrato de nortriptilina — 10 mg cápsula",
+      "cloridrato de nortriptilina — 25 mg cápsula",
+      "cloridrato de nortriptilina — 50 mg cápsula",
+      "cloridrato de nortriptilina — 75 mg cápsula"
+     ],
+     "indicacoesDoGuia": [],
+     "fluxoInverso": [],
+     "doencasLigadas": [
+      "Depressão"
+     ],
+     "monitoramento": []
+    }
+   ]
+  },
+  {
+   "lote": 27,
+   "prioridade": 3,
+   "categoria": "Analgesia e Anti-inflamatórios",
+   "itens": [
+    {
+     "chave": "naproxeno",
+     "nome": "Naproxeno",
+     "prioridade": 3,
+     "categoria": "Analgesia e Anti-inflamatórios",
+     "classe": "M: Sistema musculoesquelético",
+     "apresentacoesRemume": [],
+     "apresentacoesRename": [
+      "naproxeno — 250 mg comprimido",
+      "naproxeno — 500 mg comprimido"
+     ],
+     "indicacoesDoGuia": [],
+     "fluxoInverso": [],
+     "doencasLigadas": [
+      "Osteoartrite e lombalgia",
+      "Artrite reumatoide e AIJ",
+      "Espondilite, artrite psoriásica e psoríase"
+     ],
+     "monitoramento": []
+    },
+    {
+     "chave": "sulfassalazina",
+     "nome": "Sulfassalazina",
+     "prioridade": 3,
+     "categoria": "Analgesia e Anti-inflamatórios",
+     "classe": "Anti-inflamatório aminossalicilato",
+     "apresentacoesRemume": [],
+     "apresentacoesRename": [
+      "sulfassalazina — 500 mg comprimido",
+      "sulfassalazina — 50 mg comprimido",
+      "sulfassalazina — 100.000 UI cápsula",
+      "sulfassalazina — 200.000 UI cápsula"
+     ],
+     "indicacoesDoGuia": [],
+     "fluxoInverso": [],
+     "doencasLigadas": [
+      "Artrite reumatoide e AIJ",
+      "Espondilite, artrite psoriásica e psoríase",
+      "DRGE, gastrite e úlcera péptica",
+      "Doença inflamatória intestinal"
+     ],
+     "monitoramento": []
+    }
+   ]
+  },
+  {
+   "lote": 28,
+   "prioridade": 3,
+   "categoria": "Antimicrobianos e Antiparasitários",
+   "itens": [
+    {
+     "chave": "antimoniato",
+     "nome": "Antimoniato de Meglumina",
+     "prioridade": 3,
+     "categoria": "Antimicrobianos e Antiparasitários",
+     "classe": "P: Produtos antiparasitários, inseticidas e repelentes",
+     "apresentacoesRemume": [],
+     "apresentacoesRename": [
+      "antimoniato de meglumina — 300 mg/mL solução injetável"
+     ],
+     "indicacoesDoGuia": [],
+     "fluxoInverso": [],
+     "doencasLigadas": [],
+     "monitoramento": []
+    },
+    {
+     "chave": "artemeter",
+     "nome": "Arteméter + Lumefantrina",
+     "prioridade": 3,
+     "categoria": "Antimicrobianos e Antiparasitários",
+     "classe": "P: Produtos antiparasitários, inseticidas e repelentes",
+     "apresentacoesRemume": [],
+     "apresentacoesRename": [
+      "arteméter + lumefantrina — 20 mg + 120 mg comprimido"
+     ],
+     "indicacoesDoGuia": [],
+     "fluxoInverso": [],
+     "doencasLigadas": [],
+     "monitoramento": []
+    },
+    {
+     "chave": "artesunato",
+     "nome": "Artesunato",
+     "prioridade": 3,
+     "categoria": "Antimicrobianos e Antiparasitários",
+     "classe": "P: Produtos antiparasitários, inseticidas e repelentes",
+     "apresentacoesRemume": [],
+     "apresentacoesRename": [
+      "artesunato — 60 mg/mL pó para solução injetável",
+      "artesunato + mefloquina — 25 mg + 50 mg comprimido",
+      "artesunato + mefloquina — 100 mg + 220 mg comprimido"
+     ],
+     "indicacoesDoGuia": [],
+     "fluxoInverso": [],
+     "doencasLigadas": [],
+     "monitoramento": []
+    },
+    {
+     "chave": "benznidazol",
+     "nome": "Benznidazol",
+     "prioridade": 3,
+     "categoria": "Antimicrobianos e Antiparasitários",
+     "classe": "P: Produtos antiparasitários, inseticidas e repelentes",
+     "apresentacoesRemume": [],
+     "apresentacoesRename": [
+      "benznidazol — 12,5 mg comprimido",
+      "benznidazol — 100 mg comprimido"
+     ],
+     "indicacoesDoGuia": [],
+     "fluxoInverso": [],
+     "doencasLigadas": [
+      "Doença de Chagas"
+     ],
+     "monitoramento": []
+    },
+    {
+     "chave": "cloroquina",
+     "nome": "Cloroquina",
+     "prioridade": 3,
+     "categoria": "Antimicrobianos e Antiparasitários",
+     "classe": "P: Produtos antiparasitários, inseticidas e repelentes",
+     "apresentacoesRemume": [],
+     "apresentacoesRename": [
+      "difosfato de cloroquina — 150 mg comprimido Estratégico E"
+     ],
+     "indicacoesDoGuia": [],
+     "fluxoInverso": [],
+     "doencasLigadas": [],
+     "monitoramento": []
+    },
+    {
+     "chave": "dietilcarbamazina",
+     "nome": "Dietilcarbamazina",
+     "prioridade": 3,
+     "categoria": "Antimicrobianos e Antiparasitários",
+     "classe": "P: Produtos antiparasitários, inseticidas e repelentes",
+     "apresentacoesRemume": [],
+     "apresentacoesRename": [
+      "citrato de dietilcarbamazina — 50 mg comprimido"
+     ],
+     "indicacoesDoGuia": [],
+     "fluxoInverso": [],
+     "doencasLigadas": [],
+     "monitoramento": []
+    },
+    {
+     "chave": "nifurtimox",
+     "nome": "Nifurtimox",
+     "prioridade": 3,
+     "categoria": "Antimicrobianos e Antiparasitários",
+     "classe": "P: Produtos antiparasitários, inseticidas e repelentes",
+     "apresentacoesRemume": [],
+     "apresentacoesRename": [
+      "nifurtimox — 120 mg comprimido"
+     ],
+     "indicacoesDoGuia": [],
+     "fluxoInverso": [],
+     "doencasLigadas": [],
+     "monitoramento": []
+    },
+    {
+     "chave": "oxamniquina",
+     "nome": "Oxamniquina",
+     "prioridade": 3,
+     "categoria": "Antimicrobianos e Antiparasitários",
+     "classe": "P: Produtos antiparasitários, inseticidas e repelentes",
+     "apresentacoesRemume": [],
+     "apresentacoesRename": [
+      "oxamniquina — 50 mg/mL suspensão oral"
+     ],
+     "indicacoesDoGuia": [],
+     "fluxoInverso": [],
+     "doencasLigadas": [],
+     "monitoramento": []
+    }
+   ]
+  },
+  {
+   "lote": 29,
+   "prioridade": 3,
+   "categoria": "Antimicrobianos e Antiparasitários",
+   "itens": [
+    {
+     "chave": "pentamidina",
+     "nome": "Pentamidina",
+     "prioridade": 3,
+     "categoria": "Antimicrobianos e Antiparasitários",
+     "classe": "P: Produtos antiparasitários, inseticidas e repelentes",
+     "apresentacoesRemume": [],
+     "apresentacoesRename": [
+      "isetionato de pentamidina — 300 mg pó para solução injetável"
+     ],
+     "indicacoesDoGuia": [],
+     "fluxoInverso": [],
+     "doencasLigadas": [],
+     "monitoramento": []
+    },
+    {
+     "chave": "pirimetamina",
+     "nome": "Pirimetamina",
+     "prioridade": 3,
+     "categoria": "Antimicrobianos e Antiparasitários",
+     "classe": "P: Produtos antiparasitários, inseticidas e repelentes",
+     "apresentacoesRemume": [],
+     "apresentacoesRename": [
+      "pirimetamina — 25 mg comprimido"
+     ],
+     "indicacoesDoGuia": [],
+     "fluxoInverso": [],
+     "doencasLigadas": [],
+     "monitoramento": []
+    },
+    {
+     "chave": "praziquantel",
+     "nome": "Praziquantel",
+     "prioridade": 3,
+     "categoria": "Antimicrobianos e Antiparasitários",
+     "classe": "P: Produtos antiparasitários, inseticidas e repelentes",
+     "apresentacoesRemume": [],
+     "apresentacoesRename": [
+      "praziquantel — 600 mg comprimido"
+     ],
+     "indicacoesDoGuia": [],
+     "fluxoInverso": [],
+     "doencasLigadas": [],
+     "monitoramento": []
+    },
+    {
+     "chave": "primaquina",
+     "nome": "Primaquina",
+     "prioridade": 3,
+     "categoria": "Antimicrobianos e Antiparasitários",
+     "classe": "P: Produtos antiparasitários, inseticidas e repelentes",
+     "apresentacoesRemume": [],
+     "apresentacoesRename": [
+      "difosfato de primaquina — 15 mg comprimido",
+      "difosfato de primaquina — 5 mg comprimido"
+     ],
+     "indicacoesDoGuia": [],
+     "fluxoInverso": [],
+     "doencasLigadas": [],
+     "monitoramento": []
+    },
+    {
+     "chave": "tafenoquina",
+     "nome": "Tafenoquina",
+     "prioridade": 3,
+     "categoria": "Antimicrobianos e Antiparasitários",
+     "classe": "P: Produtos antiparasitários, inseticidas e repelentes",
+     "apresentacoesRemume": [],
+     "apresentacoesRename": [
+      "succinato de tafenoquina — 150 mg comprimido",
+      "succinato de tafenoquina — 150 mg comprimido"
+     ],
+     "indicacoesDoGuia": [],
+     "fluxoInverso": [],
+     "doencasLigadas": [],
+     "monitoramento": []
+    }
+   ]
+  },
+  {
+   "lote": 30,
+   "prioridade": 3,
+   "categoria": "Cardiovascular",
+   "itens": [
+    {
+     "chave": "ambrisentana",
+     "nome": "Ambrisentana",
+     "prioridade": 3,
+     "categoria": "Cardiovascular",
+     "classe": "C: Aparelho cardiovascular",
+     "apresentacoesRemume": [],
+     "apresentacoesRename": [
+      "ambrisentana — 5 mg comprimido",
+      "ambrisentana — 10 mg comprimido"
+     ],
+     "indicacoesDoGuia": [],
+     "fluxoInverso": [],
+     "doencasLigadas": [
+      "Hipertensão arterial pulmonar"
+     ],
+     "monitoramento": []
+    },
+    {
+     "chave": "bezafibrato",
+     "nome": "Bezafibrato",
+     "prioridade": 3,
+     "categoria": "Cardiovascular",
+     "classe": "Fibratos",
+     "apresentacoesRemume": [],
+     "apresentacoesRename": [
+      "bezafibrato — 200 mg comprimido",
+      "bezafibrato — 400 mg comprimido de liberação prolongada"
+     ],
+     "indicacoesDoGuia": [],
+     "fluxoInverso": [],
+     "doencasLigadas": [
+      "Dislipidemia"
+     ],
+     "monitoramento": []
+    },
+    {
+     "chave": "bosentana",
+     "nome": "Bosentana",
+     "prioridade": 3,
+     "categoria": "Cardiovascular",
+     "classe": "C: Aparelho cardiovascular",
+     "apresentacoesRemume": [],
+     "apresentacoesRename": [
+      "bosentana — 62,5 mg comprimido",
+      "bosentana — 125 mg comprimido"
+     ],
+     "indicacoesDoGuia": [],
+     "fluxoInverso": [],
+     "doencasLigadas": [
+      "Hipertensão arterial pulmonar"
+     ],
+     "monitoramento": []
+    },
+    {
+     "chave": "ciprofibrato",
+     "nome": "Ciprofibrato",
+     "prioridade": 3,
+     "categoria": "Cardiovascular",
+     "classe": "Fibratos",
+     "apresentacoesRemume": [],
+     "apresentacoesRename": [
+      "ciprofibrato — 100 mg comprimido"
+     ],
+     "indicacoesDoGuia": [],
+     "fluxoInverso": [],
+     "doencasLigadas": [
+      "Dislipidemia"
+     ],
+     "monitoramento": []
+    },
+    {
+     "chave": "clopidogrel",
+     "nome": "Clopidogrel",
+     "prioridade": 3,
+     "categoria": "Cardiovascular",
+     "classe": "Antiagregante plaquetário inibidor do receptor P2Y12",
+     "apresentacoesRemume": [],
+     "apresentacoesRename": [
+      "bissulfato de clopidogrel — 75 mg comprimido"
+     ],
+     "indicacoesDoGuia": [],
+     "fluxoInverso": [],
+     "doencasLigadas": [
+      "Cardiopatia isquêmica / síndrome coronariana",
+      "AVC e prevenção secundária",
+      "Doença arterial periférica"
+     ],
+     "monitoramento": []
+    },
+    {
+     "chave": "fenofibrato",
+     "nome": "Fenofibrato",
+     "prioridade": 3,
+     "categoria": "Cardiovascular",
+     "classe": "Fibratos",
+     "apresentacoesRemume": [],
+     "apresentacoesRename": [
+      "fenofibrato — 200 mg cápsula",
+      "fenofibrato — 250 mg cápsula de liberação retardada"
+     ],
+     "indicacoesDoGuia": [],
+     "fluxoInverso": [],
+     "doencasLigadas": [
+      "Dislipidemia"
+     ],
+     "monitoramento": []
+    },
+    {
+     "chave": "genfibrozila",
+     "nome": "Genfibrozila",
+     "prioridade": 3,
+     "categoria": "Cardiovascular",
+     "classe": "C: Aparelho cardiovascular",
+     "apresentacoesRemume": [],
+     "apresentacoesRename": [
+      "genfibrozila — 600 mg comprimido",
+      "genfibrozila — 900 mg comprimido"
+     ],
+     "indicacoesDoGuia": [],
+     "fluxoInverso": [],
+     "doencasLigadas": [
+      "Dislipidemia"
+     ],
+     "monitoramento": []
+    },
+    {
+     "chave": "iloprosta",
+     "nome": "Iloprosta",
+     "prioridade": 3,
+     "categoria": "Cardiovascular",
+     "classe": "B: Sangue e órgãos hematopoéticos",
+     "apresentacoesRemume": [],
+     "apresentacoesRename": [
+      "iloprosta — 10 mcg/mL solução inalatória"
+     ],
+     "indicacoesDoGuia": [],
+     "fluxoInverso": [],
+     "doencasLigadas": [
+      "Hipertensão arterial pulmonar"
+     ],
+     "monitoramento": []
+    }
+   ]
+  },
+  {
+   "lote": 31,
+   "prioridade": 3,
+   "categoria": "Cardiovascular",
+   "itens": [
+    {
+     "chave": "nicotinico",
+     "nome": "Nicotínico",
+     "prioridade": 3,
+     "categoria": "Cardiovascular",
+     "classe": "C: Aparelho cardiovascular",
+     "apresentacoesRemume": [],
+     "apresentacoesRename": [
+      "ácido nicotínico — 500 mg comprimido de liberação prolongada"
+     ],
+     "indicacoesDoGuia": [],
+     "fluxoInverso": [],
+     "doencasLigadas": [
+      "Dislipidemia"
+     ],
+     "monitoramento": []
+    },
+    {
+     "chave": "pravastatina",
+     "nome": "Pravastatina",
+     "prioridade": 3,
+     "categoria": "Cardiovascular",
+     "classe": "C: Aparelho cardiovascular",
+     "apresentacoesRemume": [],
+     "apresentacoesRename": [
+      "pravastatina sódica — 10 mg comprimido",
+      "pravastatina sódica — 20 mg comprimido",
+      "pravastatina sódica — 40 mg comprimido"
+     ],
+     "indicacoesDoGuia": [],
+     "fluxoInverso": [],
+     "doencasLigadas": [
+      "Dislipidemia"
+     ],
+     "monitoramento": [
+      "Estatinas: TGO/TGP inicial e se sintomas de hepatotoxicidade; CPK apenas se mialgia intensa com risco de rabdomiólise."
+     ]
+    },
+    {
+     "chave": "sacubitril",
+     "nome": "Sacubitril Valsartana",
+     "prioridade": 3,
+     "categoria": "Cardiovascular",
+     "classe": "C: Aparelho cardiovascular",
+     "apresentacoesRemume": [],
+     "apresentacoesRename": [
+      "sacubitril valsartana sódica hidratada — 50 mg comprimido",
+      "sacubitril valsartana sódica hidratada — 100 mg comprimido",
+      "sacubitril valsartana sódica hidratada — 200 mg comprimido"
+     ],
+     "indicacoesDoGuia": [],
+     "fluxoInverso": [],
+     "doencasLigadas": [
+      "Insuficiência cardíaca"
+     ],
+     "monitoramento": []
+    },
+    {
+     "chave": "selexipague",
+     "nome": "Selexipague",
+     "prioridade": 3,
+     "categoria": "Cardiovascular",
+     "classe": "B: Sangue e órgãos hematopoéticos",
+     "apresentacoesRemume": [],
+     "apresentacoesRename": [
+      "selexipague — 200 mcg comprimido",
+      "selexipague — 400 mcg comprimido",
+      "selexipague — 600 mcg comprimido",
+      "selexipague — 800 mcg comprimido"
+     ],
+     "indicacoesDoGuia": [],
+     "fluxoInverso": [],
+     "doencasLigadas": [
+      "Hipertensão arterial pulmonar"
+     ],
+     "monitoramento": []
+    }
+   ]
+  },
+  {
+   "lote": 32,
+   "prioridade": 3,
+   "categoria": "Dermatológicos",
+   "itens": [
+    {
+     "chave": "acitretina",
+     "nome": "Acitretina",
+     "prioridade": 3,
+     "categoria": "Dermatológicos",
+     "classe": "D: Medicamentos dermatológicos",
+     "apresentacoesRemume": [],
+     "apresentacoesRename": [
+      "acitretina — 10 mg cápsula",
+      "acitretina — 25 mg cápsula"
+     ],
+     "indicacoesDoGuia": [],
+     "fluxoInverso": [],
+     "doencasLigadas": [
+      "Espondilite, artrite psoriásica e psoríase"
+     ],
+     "monitoramento": []
+    },
+    {
+     "chave": "brimonidina",
+     "nome": "Brimonidina",
+     "prioridade": 3,
+     "categoria": "Dermatológicos",
+     "classe": "Agentes hipotensores oculares tópicos",
+     "apresentacoesRemume": [],
+     "apresentacoesRename": [
+      "tartarato de brimonidina — 2 mg/mL (0,2%) solução oftálmica"
+     ],
+     "indicacoesDoGuia": [],
+     "fluxoInverso": [],
+     "doencasLigadas": [
+      "Glaucoma e hipertensão ocular"
+     ],
+     "monitoramento": []
+    },
+    {
+     "chave": "calcipotriol",
+     "nome": "Calcipotriol",
+     "prioridade": 3,
+     "categoria": "Dermatológicos",
+     "classe": "D: Medicamentos dermatológicos",
+     "apresentacoesRemume": [],
+     "apresentacoesRename": [
+      "calcipotriol — 50 mcg/g (0,005%) pomada"
+     ],
+     "indicacoesDoGuia": [],
+     "fluxoInverso": [],
+     "doencasLigadas": [
+      "Espondilite, artrite psoriásica e psoríase"
+     ],
+     "monitoramento": []
+    },
+    {
+     "chave": "ciclosporina",
+     "nome": "Ciclosporina",
+     "prioridade": 3,
+     "categoria": "Dermatológicos",
+     "classe": "Inibidor da calcineurina",
+     "apresentacoesRemume": [],
+     "apresentacoesRename": [
+      "ciclosporina — 10 mg cápsula",
+      "ciclosporina — 25 mg cápsula",
+      "ciclosporina — 100 mg cápsula",
+      "ciclosporina — 50 mg cápsula"
+     ],
+     "indicacoesDoGuia": [],
+     "fluxoInverso": [],
+     "doencasLigadas": [
+      "Dermatites e eczemas",
+      "Dermatoses graves (psoríase, vitiligo, pênfigo...)",
+      "Espondilite, artrite psoriásica e psoríase",
+      "Transplante e imunossupressão",
+      "Doença renal crônica",
+      "Anemia",
+      "Doenças hematológicas (PTI, aplasia, hemofilia...)",
+      "Esclerose múltipla e doenças neurodegenerativas",
+      "DRGE, gastrite e úlcera péptica",
+      "Doença inflamatória intestinal",
+      "Outras doenças autoimunes (miopatias, esclerose sistêmica...)",
+      "Artrite reumatoide e AIJ",
+      "Lúpus eritematoso sistêmico"
+     ],
+     "monitoramento": [
+      "Ciclosporina / Tacrolimo: Monitorização de níveis séricos, função renal e pressão arterial."
+     ]
+    },
+    {
+     "chave": "clobetasol",
+     "nome": "Clobetasol",
+     "prioridade": 3,
+     "categoria": "Dermatológicos",
+     "classe": "D: Medicamentos dermatológicos",
+     "apresentacoesRemume": [],
+     "apresentacoesRename": [
+      "propionato de clobetasol — 0,5 mg/g creme",
+      "propionato de clobetasol — 0,5 mg/g solução capilar"
+     ],
+     "indicacoesDoGuia": [],
+     "fluxoInverso": [],
+     "doencasLigadas": [
+      "Espondilite, artrite psoriásica e psoríase"
+     ],
+     "monitoramento": []
+    },
+    {
+     "chave": "dorzolamida",
+     "nome": "Dorzolamida",
+     "prioridade": 3,
+     "categoria": "Dermatológicos",
+     "classe": "Agentes hipotensores oculares tópicos",
+     "apresentacoesRemume": [],
+     "apresentacoesRename": [
+      "cloridrato de dorzolamida — 20 mg/mL solução oftálmica"
+     ],
+     "indicacoesDoGuia": [],
+     "fluxoInverso": [],
+     "doencasLigadas": [
+      "Glaucoma e hipertensão ocular"
+     ],
+     "monitoramento": []
+    },
+    {
+     "chave": "isotretinoina",
+     "nome": "Isotretinoína",
+     "prioridade": 3,
+     "categoria": "Dermatológicos",
+     "classe": "D: Medicamentos dermatológicos",
+     "apresentacoesRemume": [],
+     "apresentacoesRename": [
+      "isotretinoína — 10 mg cápsula",
+      "isotretinoína — 20 mg cápsula"
+     ],
+     "indicacoesDoGuia": [],
+     "fluxoInverso": [],
+     "doencasLigadas": [
+      "Acne e rosácea"
+     ],
+     "monitoramento": []
+    },
+    {
+     "chave": "latanoprosta",
+     "nome": "Latanoprosta",
+     "prioridade": 3,
+     "categoria": "Dermatológicos",
+     "classe": "Agentes hipotensores oculares tópicos",
+     "apresentacoesRemume": [],
+     "apresentacoesRename": [
+      "latanoprosta — 0,05 mg/mL (0,005%) solução oftálmica"
+     ],
+     "indicacoesDoGuia": [],
+     "fluxoInverso": [],
+     "doencasLigadas": [
+      "Glaucoma e hipertensão ocular"
+     ],
+     "monitoramento": []
+    }
+   ]
+  },
+  {
+   "lote": 33,
+   "prioridade": 3,
+   "categoria": "Dermatológicos",
+   "itens": [
+    {
+     "chave": "mometasona",
+     "nome": "Mometasona",
+     "prioridade": 3,
+     "categoria": "Dermatológicos",
+     "classe": "",
+     "apresentacoesRemume": [],
+     "apresentacoesRename": [],
+     "indicacoesDoGuia": [],
+     "fluxoInverso": [],
+     "doencasLigadas": [
+      "Dermatites e eczemas"
+     ],
+     "monitoramento": []
+    },
+    {
+     "chave": "tacrolimo",
+     "nome": "Tacrolimo",
+     "prioridade": 3,
+     "categoria": "Dermatológicos",
+     "classe": "L: Agentes antineoplásicos e imunomoduladores",
+     "apresentacoesRemume": [],
+     "apresentacoesRename": [
+      "tacrolimo — 1 mg cápsula",
+      "tacrolimo — 5 mg cápsula"
+     ],
+     "indicacoesDoGuia": [],
+     "fluxoInverso": [],
+     "doencasLigadas": [
+      "Dermatites e eczemas"
+     ],
+     "monitoramento": [
+      "Ciclosporina / Tacrolimo: Monitorização de níveis séricos, função renal e pressão arterial."
+     ]
+    }
+   ]
+  },
+  {
+   "lote": 34,
+   "prioridade": 3,
+   "categoria": "Endócrino e Metabólico",
+   "itens": [
+    {
+     "chave": "burosumabe",
+     "nome": "Burosumabe",
+     "prioridade": 3,
+     "categoria": "Endócrino e Metabólico",
+     "classe": "M: Sistema musculoesquelético",
+     "apresentacoesRemume": [],
+     "apresentacoesRename": [
+      "burosumabe — 10 mg/mL solução injetável",
+      "burosumabe — 20 mg/mL solução injetável",
+      "burosumabe — 30 mg/mL solução injetável"
+     ],
+     "indicacoesDoGuia": [],
+     "fluxoInverso": [],
+     "doencasLigadas": [
+      "Osteoporose"
+     ],
+     "monitoramento": []
+    },
+    {
+     "chave": "dapagliflozina",
+     "nome": "Dapagliflozina",
+     "prioridade": 3,
+     "categoria": "Endócrino e Metabólico",
+     "classe": "Inibidor de SGLT2",
+     "apresentacoesRemume": [],
+     "apresentacoesRename": [
+      "dapagliflozina propanodiol — 10 mg comprimido"
+     ],
+     "indicacoesDoGuia": [],
+     "fluxoInverso": [],
+     "doencasLigadas": [
+      "Diabetes mellitus",
+      "Insuficiência cardíaca",
+      "Doença renal crônica",
+      "Obesidade / compulsão alimentar",
+      "Dislipidemia"
+     ],
+     "monitoramento": []
+    },
+    {
+     "chave": "pamidronato",
+     "nome": "Pamidronato Dissódico",
+     "prioridade": 3,
+     "categoria": "Endócrino e Metabólico",
+     "classe": "M: Sistema musculoesquelético",
+     "apresentacoesRemume": [],
+     "apresentacoesRename": [
+      "pamidronato dissódico — 60 mg pó para solução injetável"
+     ],
+     "indicacoesDoGuia": [],
+     "fluxoInverso": [],
+     "doencasLigadas": [
+      "Osteoporose"
+     ],
+     "monitoramento": []
+    },
+    {
+     "chave": "risedronato",
+     "nome": "Risedronato",
+     "prioridade": 3,
+     "categoria": "Endócrino e Metabólico",
+     "classe": "M: Sistema musculoesquelético",
+     "apresentacoesRemume": [],
+     "apresentacoesRename": [
+      "risedronato sódico — 35 mg comprimido"
+     ],
+     "indicacoesDoGuia": [],
+     "fluxoInverso": [],
+     "doencasLigadas": [
+      "Osteoporose"
+     ],
+     "monitoramento": []
+    },
+    {
+     "chave": "romosozumabe",
+     "nome": "Romosozumabe",
+     "prioridade": 3,
+     "categoria": "Endócrino e Metabólico",
+     "classe": "M: Sistema musculoesquelético",
+     "apresentacoesRemume": [],
+     "apresentacoesRename": [
+      "romosozumabe — 90 mg/mL solução injetável"
+     ],
+     "indicacoesDoGuia": [],
+     "fluxoInverso": [],
+     "doencasLigadas": [
+      "Osteoporose"
+     ],
+     "monitoramento": []
+    },
+    {
+     "chave": "zoledronico",
+     "nome": "Zoledrônico",
+     "prioridade": 3,
+     "categoria": "Endócrino e Metabólico",
+     "classe": "M: Sistema musculoesquelético",
+     "apresentacoesRemume": [],
+     "apresentacoesRename": [
+      "ácido zoledrônico — 5 mg/100 mL solução para infusão"
+     ],
+     "indicacoesDoGuia": [],
+     "fluxoInverso": [],
+     "doencasLigadas": [
+      "Osteoporose"
+     ],
+     "monitoramento": []
+    }
+   ]
+  },
+  {
+   "lote": 35,
+   "prioridade": 3,
+   "categoria": "Gastrointestinal",
+   "itens": [
+    {
+     "chave": "mesalazina",
+     "nome": "Mesalazina",
+     "prioridade": 3,
+     "categoria": "Gastrointestinal",
+     "classe": "A: Aparelho digestivo e metabolismo",
+     "apresentacoesRemume": [],
+     "apresentacoesRename": [
+      "mesalazina — 400 mg comprimido",
+      "mesalazina — 500 mg comprimido de libera- ção prolongada",
+      "mesalazina — 800 mg comprimido",
+      "mesalazina — 250 mg supositório retal"
+     ],
+     "indicacoesDoGuia": [],
+     "fluxoInverso": [],
+     "doencasLigadas": [
+      "DRGE, gastrite e úlcera péptica",
+      "Doença inflamatória intestinal"
+     ],
+     "monitoramento": []
+    },
+    {
+     "chave": "ursodesoxicolico",
+     "nome": "Ursodesoxicólico",
+     "prioridade": 3,
+     "categoria": "Gastrointestinal",
+     "classe": "A: Aparelho digestivo e metabolismo",
+     "apresentacoesRemume": [],
+     "apresentacoesRename": [
+      "ácido ursodesoxicólico — 50 mg comprimido",
+      "ácido ursodesoxicólico — 150 mg comprimido",
+      "ácido ursodesoxicólico — 300 mg comprimido"
+     ],
+     "indicacoesDoGuia": [],
+     "fluxoInverso": [],
+     "doencasLigadas": [
+      "Hepatite autoimune e colangite biliar"
+     ],
+     "monitoramento": []
+    },
+    {
+     "chave": "ustequinumabe",
+     "nome": "Ustequinumabe",
+     "prioridade": 3,
+     "categoria": "Gastrointestinal",
+     "classe": "L: Agentes antineoplásicos e imunomoduladores",
+     "apresentacoesRemume": [],
+     "apresentacoesRename": [
+      "ustequinumabe — 45 mg/0,5 mL solução injetável",
+      "ustequinumabe — 130 mg solução injetável"
+     ],
+     "indicacoesDoGuia": [],
+     "fluxoInverso": [],
+     "doencasLigadas": [
+      "DRGE, gastrite e úlcera péptica",
+      "Doença inflamatória intestinal",
+      "Espondilite, artrite psoriásica e psoríase"
+     ],
+     "monitoramento": []
+    },
+    {
+     "chave": "vedolizumabe",
+     "nome": "Vedolizumabe",
+     "prioridade": 3,
+     "categoria": "Gastrointestinal",
+     "classe": "L: Agentes antineoplásicos e imunomoduladores",
+     "apresentacoesRemume": [],
+     "apresentacoesRename": [
+      "vedolizumabe — 300 mg pó para solução injetável"
+     ],
+     "indicacoesDoGuia": [],
+     "fluxoInverso": [],
+     "doencasLigadas": [
+      "DRGE, gastrite e úlcera péptica",
+      "Doença inflamatória intestinal"
+     ],
+     "monitoramento": []
+    }
+   ]
+  },
+  {
+   "lote": 36,
+   "prioridade": 3,
+   "categoria": "Outros / a classificar",
+   "itens": [
+    {
+     "chave": "abatacepte",
+     "nome": "Abatacepte",
+     "prioridade": 3,
+     "categoria": "Outros / a classificar",
+     "classe": "",
+     "apresentacoesRemume": [],
+     "apresentacoesRename": [],
+     "indicacoesDoGuia": [],
+     "fluxoInverso": [],
+     "doencasLigadas": [
+      "Artrite reumatoide e AIJ"
+     ],
+     "monitoramento": []
+    },
+    {
+     "chave": "acetazolamida",
+     "nome": "Acetazolamida",
+     "prioridade": 3,
+     "categoria": "Outros / a classificar",
+     "classe": "S: Órgãos sensitivos",
+     "apresentacoesRemume": [],
+     "apresentacoesRename": [
+      "acetazolamida — 250 mg comprimido",
+      "acetazolamida — 250 mg comprimido Básico E"
+     ],
+     "indicacoesDoGuia": [],
+     "fluxoInverso": [],
+     "doencasLigadas": [],
+     "monitoramento": []
+    },
+    {
+     "chave": "acido-folinico",
+     "nome": "Ácido Folínico",
+     "prioridade": 3,
+     "categoria": "Outros / a classificar",
+     "classe": "V: Vários",
+     "apresentacoesRemume": [],
+     "apresentacoesRename": [
+      "ácido folínico — 15 mg comprimido Básico e"
+     ],
+     "indicacoesDoGuia": [],
+     "fluxoInverso": [],
+     "doencasLigadas": [],
+     "monitoramento": []
+    },
+    {
+     "chave": "adalimumabe",
+     "nome": "Adalimumabe",
+     "prioridade": 3,
+     "categoria": "Outros / a classificar",
+     "classe": "L: Agentes antineoplásicos e imunomoduladores",
+     "apresentacoesRemume": [],
+     "apresentacoesRename": [
+      "adalimumabe — 40 mg solução injetável"
+     ],
+     "indicacoesDoGuia": [],
+     "fluxoInverso": [],
+     "doencasLigadas": [
+      "Artrite reumatoide e AIJ",
+      "Espondilite, artrite psoriásica e psoríase",
+      "DRGE, gastrite e úlcera péptica",
+      "Doença inflamatória intestinal",
+      "Outras doenças autoimunes (miopatias, esclerose sistêmica...)",
+      "Dermatoses graves (psoríase, vitiligo, pênfigo...)"
+     ],
+     "monitoramento": []
+    },
+    {
+     "chave": "alfa-agalsidase",
+     "nome": "Alfa-agalsidase",
+     "prioridade": 3,
+     "categoria": "Outros / a classificar",
+     "classe": "A: Aparelho digestivo e metabolismo",
+     "apresentacoesRemume": [],
+     "apresentacoesRename": [
+      "alfa-agalsidase — 1 mg/mL solução injetável"
+     ],
+     "indicacoesDoGuia": [],
+     "fluxoInverso": [],
+     "doencasLigadas": [],
+     "monitoramento": []
+    },
+    {
+     "chave": "alfa-alglicosidade",
+     "nome": "Alfa-alglicosidade",
+     "prioridade": 3,
+     "categoria": "Outros / a classificar",
+     "classe": "A: Aparelho digestivo e metabolismo",
+     "apresentacoesRemume": [],
+     "apresentacoesRename": [
+      "alfa-alglicosidade — 50 mg pó para solução injetável"
+     ],
+     "indicacoesDoGuia": [],
+     "fluxoInverso": [],
+     "doencasLigadas": [],
+     "monitoramento": []
+    },
+    {
+     "chave": "alfa-alglicosidase",
+     "nome": "Alfa-alglicosidase",
+     "prioridade": 3,
+     "categoria": "Outros / a classificar",
+     "classe": "",
+     "apresentacoesRemume": [],
+     "apresentacoesRename": [],
+     "indicacoesDoGuia": [],
+     "fluxoInverso": [],
+     "doencasLigadas": [],
+     "monitoramento": []
+    },
+    {
+     "chave": "alfacerliponase",
+     "nome": "Alfacerliponase",
+     "prioridade": 3,
+     "categoria": "Outros / a classificar",
+     "classe": "A: Aparelho digestivo e metabolismo",
+     "apresentacoesRemume": [],
+     "apresentacoesRename": [
+      "alfacerliponase — 30 mg/mL solução para infusão"
+     ],
+     "indicacoesDoGuia": [],
+     "fluxoInverso": [],
+     "doencasLigadas": [],
+     "monitoramento": []
+    }
+   ]
+  },
+  {
+   "lote": 37,
+   "prioridade": 3,
+   "categoria": "Outros / a classificar",
+   "itens": [
+    {
+     "chave": "alfadornase",
+     "nome": "Alfadornase",
+     "prioridade": 3,
+     "categoria": "Outros / a classificar",
+     "classe": "R: Aparelho respiratório",
+     "apresentacoesRemume": [],
+     "apresentacoesRename": [
+      "alfadornase — 1 mg/mL solução inalatória"
+     ],
+     "indicacoesDoGuia": [],
+     "fluxoInverso": [],
+     "doencasLigadas": [],
+     "monitoramento": []
+    },
+    {
+     "chave": "alfaelosulfase",
+     "nome": "Alfaelosulfase",
+     "prioridade": 3,
+     "categoria": "Outros / a classificar",
+     "classe": "A: Aparelho digestivo e metabolismo",
+     "apresentacoesRemume": [],
+     "apresentacoesRename": [
+      "alfaelosulfase — 5 mg solução injetável"
+     ],
+     "indicacoesDoGuia": [],
+     "fluxoInverso": [],
+     "doencasLigadas": [],
+     "monitoramento": []
+    },
+    {
+     "chave": "alfaepoetina",
+     "nome": "Alfaepoetina",
+     "prioridade": 3,
+     "categoria": "Outros / a classificar",
+     "classe": "B: Sangue e órgãos hematopoéticos",
+     "apresentacoesRemume": [],
+     "apresentacoesRename": [
+      "alfaepoetina — 1.000 UI solução injetável",
+      "alfaepoetina — 1.000 UI pó para solução injetável",
+      "alfaepoetina — 2.000 UI solução injetável",
+      "alfaepoetina — 2.000 UI pó para solução injetável"
+     ],
+     "indicacoesDoGuia": [],
+     "fluxoInverso": [],
+     "doencasLigadas": [
+      "Doença renal crônica",
+      "Anemia"
+     ],
+     "monitoramento": []
+    },
+    {
+     "chave": "alfagalsidase",
+     "nome": "Alfagalsidase",
+     "prioridade": 3,
+     "categoria": "Outros / a classificar",
+     "classe": "",
+     "apresentacoesRemume": [],
+     "apresentacoesRename": [],
+     "indicacoesDoGuia": [],
+     "fluxoInverso": [],
+     "doencasLigadas": [],
+     "monitoramento": []
+    },
+    {
+     "chave": "alfainterferona",
+     "nome": "Alfainterferona",
+     "prioridade": 3,
+     "categoria": "Outros / a classificar",
+     "classe": "L: Agentes antineoplásicos e imunomoduladores",
+     "apresentacoesRemume": [],
+     "apresentacoesRename": [
+      "alfainterferona 2b 3. — 000.000 UI pó para solução injetável",
+      "alfainterferona 2b 3. — 5.000.000 UI pó para solução injetável"
+     ],
+     "indicacoesDoGuia": [],
+     "fluxoInverso": [],
+     "doencasLigadas": [],
+     "monitoramento": []
+    },
+    {
+     "chave": "alfapeginterferona",
+     "nome": "Alfapeginterferona",
+     "prioridade": 3,
+     "categoria": "Outros / a classificar",
+     "classe": "L: Agentes antineoplásicos e imunomoduladores",
+     "apresentacoesRemume": [],
+     "apresentacoesRename": [
+      "alfapeginterferona 2b 118,4 microgramas (80 microgra- mas/ — 0,5 mL após reconstituição) pó para solução injetável"
+     ],
+     "indicacoesDoGuia": [],
+     "fluxoInverso": [],
+     "doencasLigadas": [],
+     "monitoramento": []
+    },
+    {
+     "chave": "alfataliglicerase",
+     "nome": "Alfataliglicerase",
+     "prioridade": 3,
+     "categoria": "Outros / a classificar",
+     "classe": "A: Aparelho digestivo e metabolismo",
+     "apresentacoesRemume": [],
+     "apresentacoesRename": [
+      "alfataliglicerase — 200 U pó para solução injetável"
+     ],
+     "indicacoesDoGuia": [],
+     "fluxoInverso": [],
+     "doencasLigadas": [],
+     "monitoramento": []
+    },
+    {
+     "chave": "alfavelaglicerase",
+     "nome": "Alfavelaglicerase",
+     "prioridade": 3,
+     "categoria": "Outros / a classificar",
+     "classe": "A: Aparelho digestivo e metabolismo",
+     "apresentacoesRemume": [],
+     "apresentacoesRename": [
+      "alfavelaglicerase — 400 U pó para solução injetável"
+     ],
+     "indicacoesDoGuia": [],
+     "fluxoInverso": [],
+     "doencasLigadas": [],
+     "monitoramento": []
+    }
+   ]
+  },
+  {
+   "lote": 38,
+   "prioridade": 3,
+   "categoria": "Outros / a classificar",
+   "itens": [
+    {
+     "chave": "alfavestronidase",
+     "nome": "Alfavestronidase",
+     "prioridade": 3,
+     "categoria": "Outros / a classificar",
+     "classe": "A: Aparelho digestivo e metabolismo",
+     "apresentacoesRemume": [],
+     "apresentacoesRename": [
+      "alfavestronidase — 2 mg/mL solução injetável"
+     ],
+     "indicacoesDoGuia": [],
+     "fluxoInverso": [],
+     "doencasLigadas": [],
+     "monitoramento": []
+    },
+    {
+     "chave": "azatioprina",
+     "nome": "Azatioprina",
+     "prioridade": 3,
+     "categoria": "Outros / a classificar",
+     "classe": "Antimetabólito purínico imunossupressor",
+     "apresentacoesRemume": [],
+     "apresentacoesRename": [
+      "azatioprina — 50 mg comprimido"
+     ],
+     "indicacoesDoGuia": [],
+     "fluxoInverso": [],
+     "doencasLigadas": [
+      "Lúpus eritematoso sistêmico",
+      "DRGE, gastrite e úlcera péptica",
+      "Doença inflamatória intestinal",
+      "Hepatite autoimune e colangite biliar",
+      "Transplante e imunossupressão",
+      "Esclerose múltipla e doenças neurodegenerativas",
+      "Artrite reumatoide e AIJ",
+      "Outras doenças autoimunes (miopatias, esclerose sistêmica...)",
+      "Doenças hematológicas (PTI, aplasia, hemofilia...)"
+     ],
+     "monitoramento": []
+    },
+    {
+     "chave": "baricitinibe",
+     "nome": "Baricitinibe",
+     "prioridade": 3,
+     "categoria": "Outros / a classificar",
+     "classe": "L: Agentes antineoplásicos e imunomoduladores",
+     "apresentacoesRemume": [],
+     "apresentacoesRename": [
+      "baricitinibe — 2 mg comprimido",
+      "baricitinibe — 4 mg comprimido"
+     ],
+     "indicacoesDoGuia": [],
+     "fluxoInverso": [],
+     "doencasLigadas": [
+      "Artrite reumatoide e AIJ"
+     ],
+     "monitoramento": []
+    },
+    {
+     "chave": "beta-agalsidase",
+     "nome": "Beta-agalsidase",
+     "prioridade": 3,
+     "categoria": "Outros / a classificar",
+     "classe": "A: Aparelho digestivo e metabolismo",
+     "apresentacoesRemume": [],
+     "apresentacoesRename": [
+      "beta-agalsidase — 35 mg pó para solução injetável"
+     ],
+     "indicacoesDoGuia": [],
+     "fluxoInverso": [],
+     "doencasLigadas": [],
+     "monitoramento": []
+    },
+    {
+     "chave": "bimatoprosta",
+     "nome": "Bimatoprosta",
+     "prioridade": 3,
+     "categoria": "Outros / a classificar",
+     "classe": "S: Órgãos sensitivos",
+     "apresentacoesRemume": [],
+     "apresentacoesRename": [
+      "bimatoprosta — 0,3 mg/mL (0,03%) solução oftálmica"
+     ],
+     "indicacoesDoGuia": [],
+     "fluxoInverso": [],
+     "doencasLigadas": [],
+     "monitoramento": []
+    },
+    {
+     "chave": "biotina",
+     "nome": "Biotina",
+     "prioridade": 3,
+     "categoria": "Outros / a classificar",
+     "classe": "A: Aparelho digestivo e metabolismo",
+     "apresentacoesRemume": [],
+     "apresentacoesRename": [
+      "biotina — 2,5 mg cápsula"
+     ],
+     "indicacoesDoGuia": [],
+     "fluxoInverso": [],
+     "doencasLigadas": [],
+     "monitoramento": []
+    },
+    {
+     "chave": "brinzolamida",
+     "nome": "Brinzolamida",
+     "prioridade": 3,
+     "categoria": "Outros / a classificar",
+     "classe": "S: Órgãos sensitivos",
+     "apresentacoesRemume": [],
+     "apresentacoesRename": [
+      "brinzolamida — 10 mg/mL (1%) suspensão oftálmica"
+     ],
+     "indicacoesDoGuia": [],
+     "fluxoInverso": [],
+     "doencasLigadas": [],
+     "monitoramento": []
+    },
+    {
+     "chave": "calcitriol",
+     "nome": "Calcitriol",
+     "prioridade": 3,
+     "categoria": "Outros / a classificar",
+     "classe": "A: Aparelho digestivo e metabolismo",
+     "apresentacoesRemume": [],
+     "apresentacoesRename": [
+      "calcitriol — 0,25 mcg cápsula"
+     ],
+     "indicacoesDoGuia": [],
+     "fluxoInverso": [],
+     "doencasLigadas": [
+      "Doença renal crônica"
+     ],
+     "monitoramento": []
+    }
+   ]
+  },
+  {
+   "lote": 39,
+   "prioridade": 3,
+   "categoria": "Outros / a classificar",
+   "itens": [
+    {
+     "chave": "certolizumabe",
+     "nome": "Certolizumabe Pegol",
+     "prioridade": 3,
+     "categoria": "Outros / a classificar",
+     "classe": "L: Agentes antineoplásicos e imunomoduladores",
+     "apresentacoesRemume": [],
+     "apresentacoesRename": [
+      "certolizumabe pegol — 200 mg solução injetável"
+     ],
+     "indicacoesDoGuia": [],
+     "fluxoInverso": [],
+     "doencasLigadas": [
+      "Artrite reumatoide e AIJ",
+      "DRGE, gastrite e úlcera péptica",
+      "Doença inflamatória intestinal",
+      "Espondilite, artrite psoriásica e psoríase"
+     ],
+     "monitoramento": []
+    },
+    {
+     "chave": "ciclofosfamida",
+     "nome": "Ciclofosfamida",
+     "prioridade": 3,
+     "categoria": "Outros / a classificar",
+     "classe": "L: Agentes antineoplásicos e imunomoduladores",
+     "apresentacoesRemume": [],
+     "apresentacoesRename": [
+      "ciclofosfamida — 50 mg comprimido de liberação retardada"
+     ],
+     "indicacoesDoGuia": [],
+     "fluxoInverso": [],
+     "doencasLigadas": [
+      "Lúpus eritematoso sistêmico",
+      "Anemia",
+      "Outras doenças autoimunes (miopatias, esclerose sistêmica...)",
+      "Doença renal crônica",
+      "Doenças hematológicas (PTI, aplasia, hemofilia...)"
+     ],
+     "monitoramento": []
+    },
+    {
+     "chave": "complemento",
+     "nome": "Complemento Alimentar Fenilcetonúricos",
+     "prioridade": 3,
+     "categoria": "Outros / a classificar",
+     "classe": "",
+     "apresentacoesRemume": [],
+     "apresentacoesRename": [],
+     "indicacoesDoGuia": [],
+     "fluxoInverso": [],
+     "doencasLigadas": [],
+     "monitoramento": []
+    },
+    {
+     "chave": "complexo",
+     "nome": "Complexo Protrombínico",
+     "prioridade": 3,
+     "categoria": "Outros / a classificar",
+     "classe": "B: Sangue e órgãos hematopoéticos",
+     "apresentacoesRemume": [],
+     "apresentacoesRename": [
+      "complexo protrombínico humano — 500 UI pó para solução injetável",
+      "complexo protrombínico humano — 600 UI pó para solução injetável",
+      "complexo protrombínico parcialmente ativado — 500UI pó para solução injetável",
+      "complexo protrombínico parcialmente ativado — 1.000UI pó para solução injetável"
+     ],
+     "indicacoesDoGuia": [],
+     "fluxoInverso": [],
+     "doencasLigadas": [],
+     "monitoramento": []
+    },
+    {
+     "chave": "deferasirox",
+     "nome": "Deferasirox",
+     "prioridade": 3,
+     "categoria": "Outros / a classificar",
+     "classe": "V: Vários",
+     "apresentacoesRemume": [],
+     "apresentacoesRename": [
+      "deferasirox — 125 mg comprimido para suspensão",
+      "deferasirox — 250 mg comprimido para suspensão",
+      "deferasirox — 500 mg comprimido para suspensão"
+     ],
+     "indicacoesDoGuia": [],
+     "fluxoInverso": [],
+     "doencasLigadas": [],
+     "monitoramento": []
+    },
+    {
+     "chave": "desferroxamina",
+     "nome": "Desferroxamina",
+     "prioridade": 3,
+     "categoria": "Outros / a classificar",
+     "classe": "V: Vários",
+     "apresentacoesRemume": [],
+     "apresentacoesRename": [
+      "mesilato de desferroxamina — 500 mg pó para solução injetável"
+     ],
+     "indicacoesDoGuia": [],
+     "fluxoInverso": [],
+     "doencasLigadas": [],
+     "monitoramento": []
+    },
+    {
+     "chave": "eculizumabe",
+     "nome": "Eculizumabe",
+     "prioridade": 3,
+     "categoria": "Outros / a classificar",
+     "classe": "L: Agentes antineoplásicos e imunomoduladores",
+     "apresentacoesRemume": [],
+     "apresentacoesRename": [
+      "eculizumabe — 10 mg/mL solução para diluição para infusão"
+     ],
+     "indicacoesDoGuia": [],
+     "fluxoInverso": [],
+     "doencasLigadas": [],
+     "monitoramento": []
+    },
+    {
+     "chave": "elexacaftor",
+     "nome": "Elexacaftor/tezacaftor/ Ivacaftor + Ivacaftor",
+     "prioridade": 3,
+     "categoria": "Outros / a classificar",
+     "classe": "R: Aparelho respiratório",
+     "apresentacoesRemume": [],
+     "apresentacoesRename": [
+      "elexacaftor/tezacaftor/ ivacaftor + ivacaftor — 50 mg/25 mg/37,5 mg + 75 mg comprimido",
+      "elexacaftor/tezacaftor/ ivacaftor + ivacaftor — 100 mg/50 mg/75 mg + 150 mg comprimido"
+     ],
+     "indicacoesDoGuia": [],
+     "fluxoInverso": [],
+     "doencasLigadas": [],
+     "monitoramento": []
+    }
+   ]
+  },
+  {
+   "lote": 40,
+   "prioridade": 3,
+   "categoria": "Outros / a classificar",
+   "itens": [
+    {
+     "chave": "eltrombopague",
+     "nome": "Eltrombopague",
+     "prioridade": 3,
+     "categoria": "Outros / a classificar",
+     "classe": "B: Sangue e órgãos hematopoéticos",
+     "apresentacoesRemume": [],
+     "apresentacoesRename": [
+      "eltrombopague olamina — 25 mg comprimido",
+      "eltrombopague olamina — 50 mg comprimido"
+     ],
+     "indicacoesDoGuia": [],
+     "fluxoInverso": [],
+     "doencasLigadas": [
+      "Doenças hematológicas (PTI, aplasia, hemofilia...)"
+     ],
+     "monitoramento": []
+    },
+    {
+     "chave": "emicizumabe",
+     "nome": "Emicizumabe",
+     "prioridade": 3,
+     "categoria": "Outros / a classificar",
+     "classe": "B: Sangue e órgãos hematopoéticos",
+     "apresentacoesRemume": [],
+     "apresentacoesRename": [
+      "emicizumabe — 60 mg/0,4 mL solução injetável",
+      "emicizumabe — 30 mg/mL solução injetável",
+      "emicizumabe — 105 mg/ 0,7 mL solução injetável",
+      "emicizumabe — 150 mg/mL solução injetável"
+     ],
+     "indicacoesDoGuia": [],
+     "fluxoInverso": [],
+     "doencasLigadas": [],
+     "monitoramento": []
+    },
+    {
+     "chave": "etanercepte",
+     "nome": "Etanercepte",
+     "prioridade": 3,
+     "categoria": "Outros / a classificar",
+     "classe": "L: Agentes antineoplásicos e imunomoduladores",
+     "apresentacoesRemume": [],
+     "apresentacoesRename": [
+      "etanercepte — 25 mg solução injetável",
+      "etanercepte — 50 mg solução injetável"
+     ],
+     "indicacoesDoGuia": [],
+     "fluxoInverso": [],
+     "doencasLigadas": [
+      "Artrite reumatoide e AIJ",
+      "Espondilite, artrite psoriásica e psoríase"
+     ],
+     "monitoramento": []
+    },
+    {
+     "chave": "etofibrato",
+     "nome": "Etofibrato",
+     "prioridade": 3,
+     "categoria": "Outros / a classificar",
+     "classe": "C: Aparelho cardiovascular",
+     "apresentacoesRemume": [],
+     "apresentacoesRename": [
+      "etofibrato — 500 mg cápsula"
+     ],
+     "indicacoesDoGuia": [],
+     "fluxoInverso": [],
+     "doencasLigadas": [],
+     "monitoramento": []
+    },
+    {
+     "chave": "everolimo",
+     "nome": "Everolimo",
+     "prioridade": 3,
+     "categoria": "Outros / a classificar",
+     "classe": "L: Agentes antineoplásicos e imunomoduladores",
+     "apresentacoesRemume": [],
+     "apresentacoesRename": [
+      "everolimo — 0,5 mg comprimido",
+      "everolimo — 0,75 mg comprimido",
+      "everolimo — 1 mg comprimido"
+     ],
+     "indicacoesDoGuia": [],
+     "fluxoInverso": [],
+     "doencasLigadas": [],
+     "monitoramento": []
+    },
+    {
+     "chave": "fator",
+     "nome": "Fator Ix de Coagulação",
+     "prioridade": 3,
+     "categoria": "Outros / a classificar",
+     "classe": "B: Sangue e órgãos hematopoéticos",
+     "apresentacoesRemume": [],
+     "apresentacoesRename": [
+      "fator IX de coagulação — 200 UI pó para solução injetável",
+      "fator IX de coagulação — 250 UI pó para solução injetável",
+      "fator IX de coagulação — 500 UI pó para solução injetável",
+      "fator IX de coagulação — 600 UI pó para solução injetável"
+     ],
+     "indicacoesDoGuia": [],
+     "fluxoInverso": [],
+     "doencasLigadas": [],
+     "monitoramento": []
+    },
+    {
+     "chave": "fenoterol",
+     "nome": "Fenoterol",
+     "prioridade": 3,
+     "categoria": "Outros / a classificar",
+     "classe": "R: Aparelho respiratório",
+     "apresentacoesRemume": [],
+     "apresentacoesRename": [
+      "bromidrato de fenoterol — 100 mcg/dose solução aerossol"
+     ],
+     "indicacoesDoGuia": [],
+     "fluxoInverso": [],
+     "doencasLigadas": [],
+     "monitoramento": []
+    },
+    {
+     "chave": "fibrinogenio",
+     "nome": "Fibrinogênio",
+     "prioridade": 3,
+     "categoria": "Outros / a classificar",
+     "classe": "B: Sangue e órgãos hematopoéticos",
+     "apresentacoesRemume": [],
+     "apresentacoesRename": [
+      "fibrinogênio — 1 g pó para solução injetável"
+     ],
+     "indicacoesDoGuia": [],
+     "fluxoInverso": [],
+     "doencasLigadas": [],
+     "monitoramento": []
+    }
+   ]
+  },
+  {
+   "lote": 41,
+   "prioridade": 3,
+   "categoria": "Outros / a classificar",
+   "itens": [
+    {
+     "chave": "filgrastim",
+     "nome": "Filgrastim",
+     "prioridade": 3,
+     "categoria": "Outros / a classificar",
+     "classe": "L: Agentes antineoplásicos e imunomoduladores",
+     "apresentacoesRemume": [],
+     "apresentacoesRename": [
+      "filgrastim — 300 mcg solução injetável"
+     ],
+     "indicacoesDoGuia": [],
+     "fluxoInverso": [],
+     "doencasLigadas": [
+      "Doenças hematológicas (PTI, aplasia, hemofilia...)"
+     ],
+     "monitoramento": []
+    },
+    {
+     "chave": "folinato",
+     "nome": "Folinato",
+     "prioridade": 3,
+     "categoria": "Outros / a classificar",
+     "classe": "V: Vários",
+     "apresentacoesRemume": [],
+     "apresentacoesRename": [
+      "folinato de cálcio — 15 mg comprimido Básico E"
+     ],
+     "indicacoesDoGuia": [],
+     "fluxoInverso": [],
+     "doencasLigadas": [],
+     "monitoramento": []
+    },
+    {
+     "chave": "formula",
+     "nome": "Fórmula Padrão Para Nutrição Enteral Em Pó",
+     "prioridade": 3,
+     "categoria": "Outros / a classificar",
+     "classe": "",
+     "apresentacoesRemume": [],
+     "apresentacoesRename": [],
+     "indicacoesDoGuia": [],
+     "fluxoInverso": [],
+     "doencasLigadas": [],
+     "monitoramento": []
+    },
+    {
+     "chave": "galsulfase",
+     "nome": "Galsulfase",
+     "prioridade": 3,
+     "categoria": "Outros / a classificar",
+     "classe": "A: Aparelho digestivo e metabolismo",
+     "apresentacoesRemume": [],
+     "apresentacoesRename": [
+      "galsulfase — 5 mg solução injetável"
+     ],
+     "indicacoesDoGuia": [],
+     "fluxoInverso": [],
+     "doencasLigadas": [],
+     "monitoramento": []
+    },
+    {
+     "chave": "golimumabe",
+     "nome": "Golimumabe",
+     "prioridade": 3,
+     "categoria": "Outros / a classificar",
+     "classe": "L: Agentes antineoplásicos e imunomoduladores",
+     "apresentacoesRemume": [],
+     "apresentacoesRename": [
+      "golimumabe — 50 mg solução injetável"
+     ],
+     "indicacoesDoGuia": [],
+     "fluxoInverso": [],
+     "doencasLigadas": [
+      "Artrite reumatoide e AIJ",
+      "Espondilite, artrite psoriásica e psoríase"
+     ],
+     "monitoramento": []
+    },
+    {
+     "chave": "hidroxicloroquina",
+     "nome": "Hidroxicloroquina",
+     "prioridade": 3,
+     "categoria": "Outros / a classificar",
+     "classe": "Antimalárico / Imunomodulador",
+     "apresentacoesRemume": [],
+     "apresentacoesRename": [
+      "sulfato de hidroxicloroquina — 400 mg comprimido"
+     ],
+     "indicacoesDoGuia": [],
+     "fluxoInverso": [],
+     "doencasLigadas": [
+      "Artrite reumatoide e AIJ",
+      "Lúpus eritematoso sistêmico",
+      "Outras doenças autoimunes (miopatias, esclerose sistêmica...)"
+     ],
+     "monitoramento": []
+    },
+    {
+     "chave": "hidroxiureia",
+     "nome": "Hidroxiureia",
+     "prioridade": 3,
+     "categoria": "Outros / a classificar",
+     "classe": "L: Agentes antineoplásicos e imunomoduladores",
+     "apresentacoesRemume": [],
+     "apresentacoesRename": [
+      "hidroxiureia — 100 mg comprimido",
+      "hidroxiureia — 500 mg cápsula"
+     ],
+     "indicacoesDoGuia": [],
+     "fluxoInverso": [],
+     "doencasLigadas": [],
+     "monitoramento": []
+    },
+    {
+     "chave": "hidroxocoba",
+     "nome": "Hidroxocoba- Lamina",
+     "prioridade": 3,
+     "categoria": "Outros / a classificar",
+     "classe": "V: Vários",
+     "apresentacoesRemume": [],
+     "apresentacoesRename": [
+      "cloridrato de hidroxocoba- lamina — 5 g pó para solução injetável"
+     ],
+     "indicacoesDoGuia": [],
+     "fluxoInverso": [],
+     "doencasLigadas": [],
+     "monitoramento": []
+    }
+   ]
+  },
+  {
+   "lote": 42,
+   "prioridade": 3,
+   "categoria": "Outros / a classificar",
+   "itens": [
+    {
+     "chave": "idursulfase",
+     "nome": "Idursulfase",
+     "prioridade": 3,
+     "categoria": "Outros / a classificar",
+     "classe": "A: Aparelho digestivo e metabolismo",
+     "apresentacoesRemume": [],
+     "apresentacoesRename": [
+      "idursulfase — 2 mg/mL solução injetável"
+     ],
+     "indicacoesDoGuia": [],
+     "fluxoInverso": [],
+     "doencasLigadas": [],
+     "monitoramento": []
+    },
+    {
+     "chave": "imiglucerase",
+     "nome": "Imiglucerase",
+     "prioridade": 3,
+     "categoria": "Outros / a classificar",
+     "classe": "A: Aparelho digestivo e metabolismo",
+     "apresentacoesRemume": [],
+     "apresentacoesRename": [
+      "imiglucerase — 400 U pó para solução injetável"
+     ],
+     "indicacoesDoGuia": [],
+     "fluxoInverso": [],
+     "doencasLigadas": [],
+     "monitoramento": []
+    },
+    {
+     "chave": "infliximabe",
+     "nome": "Infliximabe",
+     "prioridade": 3,
+     "categoria": "Outros / a classificar",
+     "classe": "L: Agentes antineoplásicos e imunomoduladores",
+     "apresentacoesRemume": [],
+     "apresentacoesRename": [
+      "infliximabe — 100 mg pó para solução injetável"
+     ],
+     "indicacoesDoGuia": [],
+     "fluxoInverso": [],
+     "doencasLigadas": [
+      "Artrite reumatoide e AIJ",
+      "DRGE, gastrite e úlcera péptica",
+      "Doença inflamatória intestinal",
+      "Espondilite, artrite psoriásica e psoríase"
+     ],
+     "monitoramento": []
+    },
+    {
+     "chave": "insulina-analoga",
+     "nome": "Insulina Análoga (rápida/longa)",
+     "prioridade": 3,
+     "categoria": "Outros / a classificar",
+     "classe": "A: Aparelho digestivo e metabolismo",
+     "apresentacoesRemume": [],
+     "apresentacoesRename": [
+      "insulina análoga de ação prolongada — 300 UI/mL solução injetável",
+      "insulina análoga de ação prolongada — 100 UI/mL solução injetável",
+      "insulina análoga de ação rápida — 100 UI/mL solução injetável"
+     ],
+     "indicacoesDoGuia": [],
+     "fluxoInverso": [],
+     "doencasLigadas": [],
+     "monitoramento": []
+    },
+    {
+     "chave": "ivacaftor",
+     "nome": "Ivacaftor",
+     "prioridade": 3,
+     "categoria": "Outros / a classificar",
+     "classe": "R: Aparelho respiratório",
+     "apresentacoesRemume": [],
+     "apresentacoesRename": [
+      "ivacaftor — 150 mg comprimido"
+     ],
+     "indicacoesDoGuia": [],
+     "fluxoInverso": [],
+     "doencasLigadas": [],
+     "monitoramento": []
+    },
+    {
+     "chave": "laronidase",
+     "nome": "Laronidase",
+     "prioridade": 3,
+     "categoria": "Outros / a classificar",
+     "classe": "A: Aparelho digestivo e metabolismo",
+     "apresentacoesRemume": [],
+     "apresentacoesRename": [
+      "laronidase — 0,58 mg/mL solução injetável"
+     ],
+     "indicacoesDoGuia": [],
+     "fluxoInverso": [],
+     "doencasLigadas": [],
+     "monitoramento": []
+    },
+    {
+     "chave": "leflunomida",
+     "nome": "Leflunomida",
+     "prioridade": 3,
+     "categoria": "Outros / a classificar",
+     "classe": "L: Agentes antineoplásicos e imunomoduladores",
+     "apresentacoesRemume": [],
+     "apresentacoesRename": [
+      "leflunomida — 20 mg comprimido"
+     ],
+     "indicacoesDoGuia": [],
+     "fluxoInverso": [],
+     "doencasLigadas": [
+      "Artrite reumatoide e AIJ"
+     ],
+     "monitoramento": []
+    },
+    {
+     "chave": "metadona",
+     "nome": "Metadona",
+     "prioridade": 3,
+     "categoria": "Outros / a classificar",
+     "classe": "N: Sistema nervoso",
+     "apresentacoesRemume": [],
+     "apresentacoesRename": [
+      "cloridrato de metadona — 5 mg comprimido",
+      "cloridrato de metadona — 10 mg comprimido",
+      "cloridrato de metadona — 10 mg/mL solução injetável"
+     ],
+     "indicacoesDoGuia": [],
+     "fluxoInverso": [],
+     "doencasLigadas": [],
+     "monitoramento": []
+    }
+   ]
+  },
+  {
+   "lote": 43,
+   "prioridade": 3,
+   "categoria": "Outros / a classificar",
+   "itens": [
+    {
+     "chave": "metotrexato",
+     "nome": "Metotrexato",
+     "prioridade": 3,
+     "categoria": "Outros / a classificar",
+     "classe": "Imunossupressor / Antimetabólito antineoplásico",
+     "apresentacoesRemume": [],
+     "apresentacoesRename": [
+      "metotrexato — 25 mg/mL solução injetável",
+      "metotrexato — 2,5 mg comprimido"
+     ],
+     "indicacoesDoGuia": [],
+     "fluxoInverso": [],
+     "doencasLigadas": [
+      "Artrite reumatoide e AIJ",
+      "Espondilite, artrite psoriásica e psoríase",
+      "Doença inflamatória intestinal",
+      "Lúpus eritematoso sistêmico",
+      "Outras doenças autoimunes (miopatias, esclerose sistêmica...)",
+      "Dermatites e eczemas"
+     ],
+     "monitoramento": [
+      "Metotrexato: Hemograma, transaminases e creatinina regulares; suplementar ácido fólico 5 mg/semana para mitigar toxicidade hematológica e gastrointestinal."
+     ]
+    },
+    {
+     "chave": "micofenolato",
+     "nome": "Micofenolato de Mofetila",
+     "prioridade": 3,
+     "categoria": "Outros / a classificar",
+     "classe": "L: Agentes antineoplásicos e imunomoduladores",
+     "apresentacoesRemume": [],
+     "apresentacoesRename": [
+      "micofenolato de mofetila — 500 mg comprimido",
+      "micofenolato de sódio — 180 mg comprimido",
+      "micofenolato de sódio — 360 mg comprimido"
+     ],
+     "indicacoesDoGuia": [],
+     "fluxoInverso": [],
+     "doencasLigadas": [
+      "Lúpus eritematoso sistêmico",
+      "Transplante e imunossupressão"
+     ],
+     "monitoramento": []
+    },
+    {
+     "chave": "miglustate",
+     "nome": "Miglustate",
+     "prioridade": 3,
+     "categoria": "Outros / a classificar",
+     "classe": "A: Aparelho digestivo e metabolismo",
+     "apresentacoesRemume": [],
+     "apresentacoesRename": [
+      "miglustate — 100 mg cápsula"
+     ],
+     "indicacoesDoGuia": [],
+     "fluxoInverso": [],
+     "doencasLigadas": [],
+     "monitoramento": []
+    },
+    {
+     "chave": "morfina",
+     "nome": "Morfina",
+     "prioridade": 3,
+     "categoria": "Outros / a classificar",
+     "classe": "N: Sistema nervoso",
+     "apresentacoesRemume": [],
+     "apresentacoesRename": [
+      "sulfato de morfina — 10 mg/mL solução injetável",
+      "sulfato de morfina — 10 mg/mL solução oral",
+      "sulfato de morfina — 10 mg comprimido",
+      "sulfato de morfina — 30 mg comprimido"
+     ],
+     "indicacoesDoGuia": [],
+     "fluxoInverso": [],
+     "doencasLigadas": [],
+     "monitoramento": []
+    },
+    {
+     "chave": "penicilamina",
+     "nome": "Penicilamina",
+     "prioridade": 3,
+     "categoria": "Outros / a classificar",
+     "classe": "M: Sistema musculoesquelético",
+     "apresentacoesRemume": [],
+     "apresentacoesRename": [
+      "penicilamina — 250 mg cápsula"
+     ],
+     "indicacoesDoGuia": [],
+     "fluxoInverso": [],
+     "doencasLigadas": [],
+     "monitoramento": []
+    },
+    {
+     "chave": "pentoxifilina",
+     "nome": "Pentoxifilina",
+     "prioridade": 3,
+     "categoria": "Outros / a classificar",
+     "classe": "C: Aparelho cardiovascular",
+     "apresentacoesRemume": [],
+     "apresentacoesRename": [
+      "pentoxifilina — 400 mg comprimido de liberação prolongada"
+     ],
+     "indicacoesDoGuia": [],
+     "fluxoInverso": [],
+     "doencasLigadas": [],
+     "monitoramento": []
+    },
+    {
+     "chave": "pilocarpina",
+     "nome": "Pilocarpina",
+     "prioridade": 3,
+     "categoria": "Outros / a classificar",
+     "classe": "S: Órgãos sensitivos",
+     "apresentacoesRemume": [],
+     "apresentacoesRename": [
+      "cloridrato de pilocarpina — 20 mg/mL (2%) solução oftálmica",
+      "cloridrato de pilocarpina — 20 mg/mL (2%) solução oftálmica Básico E"
+     ],
+     "indicacoesDoGuia": [],
+     "fluxoInverso": [],
+     "doencasLigadas": [],
+     "monitoramento": []
+    },
+    {
+     "chave": "ravulizumabe",
+     "nome": "Ravulizumabe",
+     "prioridade": 3,
+     "categoria": "Outros / a classificar",
+     "classe": "L: Agentes antineoplásicos e imunomoduladores",
+     "apresentacoesRemume": [],
+     "apresentacoesRename": [
+      "ravulizumabe — 100 mg/mL solução para diluição para infusão"
+     ],
+     "indicacoesDoGuia": [],
+     "fluxoInverso": [],
+     "doencasLigadas": [],
+     "monitoramento": []
+    }
+   ]
+  },
+  {
+   "lote": 44,
+   "prioridade": 3,
+   "categoria": "Outros / a classificar",
+   "itens": [
+    {
+     "chave": "risanquizumabe",
+     "nome": "Risanquizumabe",
+     "prioridade": 3,
+     "categoria": "Outros / a classificar",
+     "classe": "L: Agentes antineoplásicos e imunomoduladores",
+     "apresentacoesRemume": [],
+     "apresentacoesRename": [
+      "risanquizumabe — 75 mg/ 0,83 mL solução injetável"
+     ],
+     "indicacoesDoGuia": [],
+     "fluxoInverso": [],
+     "doencasLigadas": [
+      "Espondilite, artrite psoriásica e psoríase"
+     ],
+     "monitoramento": []
+    },
+    {
+     "chave": "rituximabe",
+     "nome": "Rituximabe",
+     "prioridade": 3,
+     "categoria": "Outros / a classificar",
+     "classe": "L: Agentes antineoplásicos e imunomoduladores",
+     "apresentacoesRemume": [],
+     "apresentacoesRename": [
+      "rituximabe — 10 mg/mL solução para diluição para infusão"
+     ],
+     "indicacoesDoGuia": [],
+     "fluxoInverso": [],
+     "doencasLigadas": [
+      "Artrite reumatoide e AIJ",
+      "Outras doenças autoimunes (miopatias, esclerose sistêmica...)"
+     ],
+     "monitoramento": []
+    },
+    {
+     "chave": "romiplostim",
+     "nome": "Romiplostim",
+     "prioridade": 3,
+     "categoria": "Outros / a classificar",
+     "classe": "",
+     "apresentacoesRemume": [],
+     "apresentacoesRename": [],
+     "indicacoesDoGuia": [],
+     "fluxoInverso": [],
+     "doencasLigadas": [
+      "Doenças hematológicas (PTI, aplasia, hemofilia...)"
+     ],
+     "monitoramento": []
+    },
+    {
+     "chave": "sacarato-de-oxido-ferrico",
+     "nome": "Sacarato de Óxido Férrico",
+     "prioridade": 3,
+     "categoria": "Outros / a classificar",
+     "classe": "B: Sangue e órgãos hematopoéticos",
+     "apresentacoesRemume": [],
+     "apresentacoesRename": [
+      "sacarato de óxido férrico — 20 mg/mL solução injetável"
+     ],
+     "indicacoesDoGuia": [],
+     "fluxoInverso": [],
+     "doencasLigadas": [
+      "Doença renal crônica",
+      "Anemia"
+     ],
+     "monitoramento": []
+    },
+    {
+     "chave": "sapropterina",
+     "nome": "Sapropterina",
+     "prioridade": 3,
+     "categoria": "Outros / a classificar",
+     "classe": "A: Aparelho digestivo e metabolismo",
+     "apresentacoesRemume": [],
+     "apresentacoesRename": [
+      "dicloridrato de sapropterina — 100 mg comprimido solúvel Estratégico E"
+     ],
+     "indicacoesDoGuia": [],
+     "fluxoInverso": [],
+     "doencasLigadas": [],
+     "monitoramento": []
+    },
+    {
+     "chave": "secuquinumabe",
+     "nome": "Secuquinumabe",
+     "prioridade": 3,
+     "categoria": "Outros / a classificar",
+     "classe": "L: Agentes antineoplásicos e imunomoduladores",
+     "apresentacoesRemume": [],
+     "apresentacoesRename": [
+      "secuquinumabe — 150 mg/mL solução injetável"
+     ],
+     "indicacoesDoGuia": [],
+     "fluxoInverso": [],
+     "doencasLigadas": [
+      "Espondilite, artrite psoriásica e psoríase"
+     ],
+     "monitoramento": []
+    },
+    {
+     "chave": "sevelamer",
+     "nome": "Sevelâmer",
+     "prioridade": 3,
+     "categoria": "Outros / a classificar",
+     "classe": "V: Vários",
+     "apresentacoesRemume": [],
+     "apresentacoesRename": [
+      "cloridrato de sevelâmer — 800 mg comprimido"
+     ],
+     "indicacoesDoGuia": [],
+     "fluxoInverso": [],
+     "doencasLigadas": [
+      "Doença renal crônica"
+     ],
+     "monitoramento": []
+    },
+    {
+     "chave": "sirolimo",
+     "nome": "Sirolimo",
+     "prioridade": 3,
+     "categoria": "Outros / a classificar",
+     "classe": "L: Agentes antineoplásicos e imunomoduladores",
+     "apresentacoesRemume": [],
+     "apresentacoesRename": [
+      "sirolimo — 1 mg comprimido",
+      "sirolimo — 2 mg comprimido"
+     ],
+     "indicacoesDoGuia": [],
+     "fluxoInverso": [],
+     "doencasLigadas": [],
+     "monitoramento": []
+    }
+   ]
+  },
+  {
+   "lote": 45,
+   "prioridade": 3,
+   "categoria": "Outros / a classificar",
+   "itens": [
+    {
+     "chave": "tafamidis",
+     "nome": "Tafamidis",
+     "prioridade": 3,
+     "categoria": "Outros / a classificar",
+     "classe": "N: Sistema nervoso",
+     "apresentacoesRemume": [],
+     "apresentacoesRename": [
+      "tafamidis — 61 mg cápsula",
+      "tafamidis meglumina — 20 mg cápsula"
+     ],
+     "indicacoesDoGuia": [],
+     "fluxoInverso": [],
+     "doencasLigadas": [],
+     "monitoramento": []
+    },
+    {
+     "chave": "talidomida",
+     "nome": "Talidomida",
+     "prioridade": 3,
+     "categoria": "Outros / a classificar",
+     "classe": "L: Agentes antineoplásicos e imunomoduladores",
+     "apresentacoesRemume": [],
+     "apresentacoesRename": [
+      "talidomida — 100 mg comprimido"
+     ],
+     "indicacoesDoGuia": [],
+     "fluxoInverso": [],
+     "doencasLigadas": [
+      "Lúpus eritematoso sistêmico",
+      "Hanseníase"
+     ],
+     "monitoramento": []
+    },
+    {
+     "chave": "tocilizumabe",
+     "nome": "Tocilizumabe",
+     "prioridade": 3,
+     "categoria": "Outros / a classificar",
+     "classe": "L: Agentes antineoplásicos e imunomoduladores",
+     "apresentacoesRemume": [],
+     "apresentacoesRename": [
+      "tocilizumabe — 20 mg/mL solução injetável"
+     ],
+     "indicacoesDoGuia": [],
+     "fluxoInverso": [],
+     "doencasLigadas": [
+      "Artrite reumatoide e AIJ"
+     ],
+     "monitoramento": []
+    },
+    {
+     "chave": "tofacitinibe",
+     "nome": "Tofacitinibe",
+     "prioridade": 3,
+     "categoria": "Outros / a classificar",
+     "classe": "L: Agentes antineoplásicos e imunomoduladores",
+     "apresentacoesRemume": [],
+     "apresentacoesRename": [
+      "tofacitinibe — 5 mg comprimido"
+     ],
+     "indicacoesDoGuia": [],
+     "fluxoInverso": [],
+     "doencasLigadas": [
+      "Artrite reumatoide e AIJ",
+      "DRGE, gastrite e úlcera péptica",
+      "Doença inflamatória intestinal"
+     ],
+     "monitoramento": []
+    },
+    {
+     "chave": "toxina",
+     "nome": "Toxina Botulínica A",
+     "prioridade": 3,
+     "categoria": "Outros / a classificar",
+     "classe": "M: Sistema musculoesquelético",
+     "apresentacoesRemume": [],
+     "apresentacoesRename": [
+      "toxina botulínica A — 100 U pó para solução injetável",
+      "toxina botulínica A — 500 U pó para solução injetável"
+     ],
+     "indicacoesDoGuia": [],
+     "fluxoInverso": [],
+     "doencasLigadas": [],
+     "monitoramento": []
+    },
+    {
+     "chave": "tranexamico",
+     "nome": "Tranexâmico",
+     "prioridade": 3,
+     "categoria": "Outros / a classificar",
+     "classe": "B: Sangue e órgãos hematopoéticos",
+     "apresentacoesRemume": [],
+     "apresentacoesRename": [
+      "ácido tranexâmico — 250 mg comprimido"
+     ],
+     "indicacoesDoGuia": [],
+     "fluxoInverso": [],
+     "doencasLigadas": [],
+     "monitoramento": []
+    },
+    {
+     "chave": "travoprosta",
+     "nome": "Travoprosta",
+     "prioridade": 3,
+     "categoria": "Outros / a classificar",
+     "classe": "S: Órgãos sensitivos",
+     "apresentacoesRemume": [],
+     "apresentacoesRename": [
+      "travoprosta — 0,04 mg/mL (0,004%) solução oftálmica"
+     ],
+     "indicacoesDoGuia": [],
+     "fluxoInverso": [],
+     "doencasLigadas": [],
+     "monitoramento": []
+    },
+    {
+     "chave": "trientina",
+     "nome": "Trientina",
+     "prioridade": 3,
+     "categoria": "Outros / a classificar",
+     "classe": "A: Aparelho digestivo e metabolismo",
+     "apresentacoesRemume": [],
+     "apresentacoesRename": [
+      "dicloridrato de trientina — 250 mg cápsula"
+     ],
+     "indicacoesDoGuia": [],
+     "fluxoInverso": [],
+     "doencasLigadas": [],
+     "monitoramento": []
+    }
+   ]
+  },
+  {
+   "lote": 46,
+   "prioridade": 3,
+   "categoria": "Outros / a classificar",
+   "itens": [
+    {
+     "chave": "upadacitinibe",
+     "nome": "Upadacitinibe",
+     "prioridade": 3,
+     "categoria": "Outros / a classificar",
+     "classe": "L: Agentes antineoplásicos e imunomoduladores",
+     "apresentacoesRemume": [],
+     "apresentacoesRename": [
+      "upadacitinibe — 15 mg comprimido de liberação prolongada"
+     ],
+     "indicacoesDoGuia": [],
+     "fluxoInverso": [],
+     "doencasLigadas": [
+      "Artrite reumatoide e AIJ"
+     ],
+     "monitoramento": []
+    },
+    {
+     "chave": "xinafoato",
+     "nome": "Xinafoato de Salmeterol",
+     "prioridade": 3,
+     "categoria": "Outros / a classificar",
+     "classe": "R: Aparelho respiratório",
+     "apresentacoesRemume": [],
+     "apresentacoesRename": [
+      "xinafoato de salmeterol — 50 mcg pó inalatório"
+     ],
+     "indicacoesDoGuia": [],
+     "fluxoInverso": [],
+     "doencasLigadas": [],
+     "monitoramento": []
+    }
+   ]
+  },
+  {
+   "lote": 47,
+   "prioridade": 3,
+   "categoria": "Respiratório",
+   "itens": [
+    {
+     "chave": "benralizumabe",
+     "nome": "Benralizumabe",
+     "prioridade": 3,
+     "categoria": "Respiratório",
+     "classe": "",
+     "apresentacoesRemume": [],
+     "apresentacoesRename": [],
+     "indicacoesDoGuia": [],
+     "fluxoInverso": [],
+     "doencasLigadas": [
+      "Asma",
+      "Alergia, urticária e prurido"
+     ],
+     "monitoramento": []
+    },
+    {
+     "chave": "fluticasona",
+     "nome": "Fluticasona",
+     "prioridade": 3,
+     "categoria": "Respiratório",
+     "classe": "",
+     "apresentacoesRemume": [],
+     "apresentacoesRename": [],
+     "indicacoesDoGuia": [],
+     "fluxoInverso": [],
+     "doencasLigadas": [
+      "DPOC"
+     ],
+     "monitoramento": []
+    },
+    {
+     "chave": "formoterol",
+     "nome": "Formoterol",
+     "prioridade": 3,
+     "categoria": "Respiratório",
+     "classe": "R: Aparelho respiratório",
+     "apresentacoesRemume": [],
+     "apresentacoesRename": [
+      "fumarato de formoterol — 12 mcg cápsula inalatória",
+      "fumarato de formoterol — 12 mcg pó inalatório",
+      "fumarato de formoterol + budesonida — 6 mcg + 200 mcg cápsula inalatória",
+      "fumarato de formoterol + budesonida — 6 mcg + 200 mcg pó inalatório"
+     ],
+     "indicacoesDoGuia": [],
+     "fluxoInverso": [],
+     "doencasLigadas": [
+      "DPOC"
+     ],
+     "monitoramento": []
+    },
+    {
+     "chave": "mepolizumabe",
+     "nome": "Mepolizumabe",
+     "prioridade": 3,
+     "categoria": "Respiratório",
+     "classe": "R: Aparelho respiratório",
+     "apresentacoesRemume": [],
+     "apresentacoesRename": [
+      "mepolizumabe — 40 mg/0,4 mL solução injetável",
+      "mepolizumabe — 100 mg pó para solução injetável",
+      "mepolizumabe — 100 mg/mL solução injetável"
+     ],
+     "indicacoesDoGuia": [],
+     "fluxoInverso": [],
+     "doencasLigadas": [
+      "Asma",
+      "Alergia, urticária e prurido"
+     ],
+     "monitoramento": []
+    },
+    {
+     "chave": "omalizumabe",
+     "nome": "Omalizumabe",
+     "prioridade": 3,
+     "categoria": "Respiratório",
+     "classe": "R: Aparelho respiratório",
+     "apresentacoesRemume": [],
+     "apresentacoesRename": [
+      "omalizumabe — 150 mg pó para solução injetável",
+      "omalizumabe — 150 mg solução injetável"
+     ],
+     "indicacoesDoGuia": [],
+     "fluxoInverso": [],
+     "doencasLigadas": [
+      "Asma",
+      "Alergia, urticária e prurido"
+     ],
+     "monitoramento": []
+    },
+    {
+     "chave": "tiotropio",
+     "nome": "Tiotrópio Monoidratado + Cloridrato de Olodaterol",
+     "prioridade": 3,
+     "categoria": "Respiratório",
+     "classe": "R: Aparelho respiratório",
+     "apresentacoesRemume": [],
+     "apresentacoesRename": [
+      "brometo de tiotrópio monoidratado + cloridrato de olodaterol — 2,5 mcg + 2,5 mcg solução inalatória"
+     ],
+     "indicacoesDoGuia": [],
+     "fluxoInverso": [],
+     "doencasLigadas": [
+      "DPOC"
+     ],
+     "monitoramento": []
+    },
+    {
+     "chave": "umeclidinio",
+     "nome": "Umeclidínio + Trifenatato de Vilanterol",
+     "prioridade": 3,
+     "categoria": "Respiratório",
+     "classe": "R: Aparelho respiratório",
+     "apresentacoesRemume": [],
+     "apresentacoesRename": [
+      "brometo de umeclidínio + trifenatato de vilanterol — 62,5 mcg + 25 mcg pó inalatório"
+     ],
+     "indicacoesDoGuia": [],
+     "fluxoInverso": [],
+     "doencasLigadas": [
+      "DPOC"
+     ],
+     "monitoramento": []
+    }
+   ]
+  },
+  {
+   "lote": 48,
+   "prioridade": 3,
+   "categoria": "Saúde da Mulher e Hormônios",
+   "itens": [
+    {
+     "chave": "bromocriptina",
+     "nome": "Bromocriptina",
+     "prioridade": 3,
+     "categoria": "Saúde da Mulher e Hormônios",
+     "classe": "G: Aparelho geniturinário e hormônios sexuais",
+     "apresentacoesRemume": [],
+     "apresentacoesRename": [
+      "mesilato de bromocriptina — 2,5 mg comprimido"
+     ],
+     "indicacoesDoGuia": [],
+     "fluxoInverso": [],
+     "doencasLigadas": [],
+     "monitoramento": []
+    },
+    {
+     "chave": "cabergolina",
+     "nome": "Cabergolina",
+     "prioridade": 3,
+     "categoria": "Saúde da Mulher e Hormônios",
+     "classe": "G: Aparelho geniturinário e hormônios sexuais",
+     "apresentacoesRemume": [],
+     "apresentacoesRename": [
+      "cabergolina — 0,5 mg comprimido"
+     ],
+     "indicacoesDoGuia": [],
+     "fluxoInverso": [],
+     "doencasLigadas": [
+      "Hiperprolactinemia / acromegalia"
+     ],
+     "monitoramento": []
+    },
+    {
+     "chave": "calcitonina",
+     "nome": "Calcitonina",
+     "prioridade": 3,
+     "categoria": "Saúde da Mulher e Hormônios",
+     "classe": "H: Preparações hormonais sistêmicas, excluindo hormônios",
+     "apresentacoesRemume": [],
+     "apresentacoesRename": [
+      "calcitonina — 200 UI/dose solução nasal"
+     ],
+     "indicacoesDoGuia": [],
+     "fluxoInverso": [],
+     "doencasLigadas": [
+      "Osteoporose"
+     ],
+     "monitoramento": []
+    },
+    {
+     "chave": "cinacalcete",
+     "nome": "Cinacalcete",
+     "prioridade": 3,
+     "categoria": "Saúde da Mulher e Hormônios",
+     "classe": "H: Preparações hormonais sistêmicas, excluindo hormônios",
+     "apresentacoesRemume": [],
+     "apresentacoesRename": [
+      "cloridrato de cinacalcete — 60 mg comprimido",
+      "cloridrato de cinacalcete — 30 mg comprimido"
+     ],
+     "indicacoesDoGuia": [],
+     "fluxoInverso": [],
+     "doencasLigadas": [
+      "Doença renal crônica"
+     ],
+     "monitoramento": []
+    },
+    {
+     "chave": "ciproterona",
+     "nome": "Ciproterona",
+     "prioridade": 3,
+     "categoria": "Saúde da Mulher e Hormônios",
+     "classe": "G: Aparelho geniturinário e hormônios sexuais",
+     "apresentacoesRemume": [],
+     "apresentacoesRename": [
+      "acetato de ciproterona — 50 mg comprimido"
+     ],
+     "indicacoesDoGuia": [],
+     "fluxoInverso": [],
+     "doencasLigadas": [
+      "Sangramento uterino e alterações menstruais"
+     ],
+     "monitoramento": []
+    },
+    {
+     "chave": "danazol",
+     "nome": "Danazol",
+     "prioridade": 3,
+     "categoria": "Saúde da Mulher e Hormônios",
+     "classe": "G: Aparelho geniturinário e hormônios sexuais",
+     "apresentacoesRemume": [],
+     "apresentacoesRename": [
+      "danazol — 100 mg cápsula",
+      "danazol — 200 mg cápsula"
+     ],
+     "indicacoesDoGuia": [],
+     "fluxoInverso": [],
+     "doencasLigadas": [
+      "Doenças hematológicas (PTI, aplasia, hemofilia...)"
+     ],
+     "monitoramento": []
+    },
+    {
+     "chave": "desmopressina",
+     "nome": "Desmopressina",
+     "prioridade": 3,
+     "categoria": "Saúde da Mulher e Hormônios",
+     "classe": "H: Preparações hormonais sistêmicas, excluindo hormônios",
+     "apresentacoesRemume": [],
+     "apresentacoesRename": [
+      "acetato de desmopressina — 0,1 mg/mL solução spray nasal",
+      "acetato de desmopressina — 4 microgramas/mL solução injetável",
+      "acetato de desmopressina — 15 microgramas/mL solução injetável",
+      "acetato de desmopressina — 0,1 mg comprimido"
+     ],
+     "indicacoesDoGuia": [],
+     "fluxoInverso": [],
+     "doencasLigadas": [
+      "Diabetes mellitus"
+     ],
+     "monitoramento": []
+    },
+    {
+     "chave": "enoxaparina",
+     "nome": "Enoxaparina",
+     "prioridade": 3,
+     "categoria": "Saúde da Mulher e Hormônios",
+     "classe": "B: Sangue e órgãos hematopoéticos",
+     "apresentacoesRemume": [],
+     "apresentacoesRename": [
+      "enoxaparina sódica — 40 mg/0,4 mL solução injetável",
+      "enoxaparina sódica — 60 mg/0,6 mL solução injetável"
+     ],
+     "indicacoesDoGuia": [],
+     "fluxoInverso": [],
+     "doencasLigadas": [
+      "Gestação e pré-natal"
+     ],
+     "monitoramento": []
+    }
+   ]
+  },
+  {
+   "lote": 49,
+   "prioridade": 3,
+   "categoria": "Saúde da Mulher e Hormônios",
+   "itens": [
+    {
+     "chave": "fludrocortisona",
+     "nome": "Fludrocortisona",
+     "prioridade": 3,
+     "categoria": "Saúde da Mulher e Hormônios",
+     "classe": "H: Preparações hormonais sistêmicas, excluindo hormônios",
+     "apresentacoesRemume": [],
+     "apresentacoesRename": [
+      "acetato de fludrocortisona — 0,1 mg comprimido"
+     ],
+     "indicacoesDoGuia": [],
+     "fluxoInverso": [],
+     "doencasLigadas": [],
+     "monitoramento": []
+    },
+    {
+     "chave": "gosserrelina",
+     "nome": "Gosserrelina",
+     "prioridade": 3,
+     "categoria": "Saúde da Mulher e Hormônios",
+     "classe": "L: Agentes antineoplásicos e imunomoduladores",
+     "apresentacoesRemume": [],
+     "apresentacoesRename": [
+      "acetato de gosserrelina — 3,6 mg implante",
+      "acetato de gosserrelina — 10,8 mg implante"
+     ],
+     "indicacoesDoGuia": [],
+     "fluxoInverso": [],
+     "doencasLigadas": [
+      "Sangramento uterino e alterações menstruais"
+     ],
+     "monitoramento": []
+    },
+    {
+     "chave": "lanreotida",
+     "nome": "Lanreotida",
+     "prioridade": 3,
+     "categoria": "Saúde da Mulher e Hormônios",
+     "classe": "H: Preparações hormonais sistêmicas, excluindo hormônios",
+     "apresentacoesRemume": [],
+     "apresentacoesRename": [
+      "acetato de lanreotida — 60 mg solução injetável de liberação prolongada",
+      "acetato de lanreotida — 90 mg solução injetável de liberação prolongada",
+      "acetato de lanreotida — 120 mg solução injetável de liberação prolongada"
+     ],
+     "indicacoesDoGuia": [],
+     "fluxoInverso": [],
+     "doencasLigadas": [
+      "Hiperprolactinemia / acromegalia"
+     ],
+     "monitoramento": []
+    },
+    {
+     "chave": "leuprorrelina",
+     "nome": "Leuprorrelina",
+     "prioridade": 3,
+     "categoria": "Saúde da Mulher e Hormônios",
+     "classe": "L: Agentes antineoplásicos e imunomoduladores",
+     "apresentacoesRemume": [],
+     "apresentacoesRename": [
+      "acetato de leuprorrelina — 3,75 mg pó para suspensão injetável de liberação prolongada",
+      "acetato de leuprorrelina — 11,25 mg pó para suspensão injetável",
+      "acetato de leuprorrelina — 45 mg pó para suspensão injetável de liberação prolongada"
+     ],
+     "indicacoesDoGuia": [],
+     "fluxoInverso": [],
+     "doencasLigadas": [
+      "Sangramento uterino e alterações menstruais"
+     ],
+     "monitoramento": []
+    },
+    {
+     "chave": "metilprednisolona",
+     "nome": "Metilprednisolona",
+     "prioridade": 3,
+     "categoria": "Saúde da Mulher e Hormônios",
+     "classe": "H: Preparações hormonais sistêmicas, excluindo hormônios",
+     "apresentacoesRemume": [],
+     "apresentacoesRename": [
+      "succinato sódico de metil- prednisolona — 500 mg pó para solução injetável"
+     ],
+     "indicacoesDoGuia": [],
+     "fluxoInverso": [],
+     "doencasLigadas": [],
+     "monitoramento": []
+    },
+    {
+     "chave": "octreotida",
+     "nome": "Octreotida",
+     "prioridade": 3,
+     "categoria": "Saúde da Mulher e Hormônios",
+     "classe": "H: Preparações hormonais sistêmicas, excluindo hormônios",
+     "apresentacoesRemume": [],
+     "apresentacoesRename": [
+      "acetato de octreotida — 10 mg solução injetável",
+      "acetato de octreotida — 20 mg pó para suspensão injetável",
+      "acetato de octreotida — 30 mg pó para suspensão injetável",
+      "acetato de octreotida — 0,1 mg/mL pó para suspensão injetável"
+     ],
+     "indicacoesDoGuia": [],
+     "fluxoInverso": [],
+     "doencasLigadas": [
+      "Hiperprolactinemia / acromegalia"
+     ],
+     "monitoramento": []
+    },
+    {
+     "chave": "paricalcitol",
+     "nome": "Paricalcitol",
+     "prioridade": 3,
+     "categoria": "Saúde da Mulher e Hormônios",
+     "classe": "H: Preparações hormonais sistêmicas, excluindo hormônios",
+     "apresentacoesRemume": [],
+     "apresentacoesRename": [
+      "paricalcitol — 5 mcg/mL solução injetável"
+     ],
+     "indicacoesDoGuia": [],
+     "fluxoInverso": [],
+     "doencasLigadas": [
+      "Doença renal crônica"
+     ],
+     "monitoramento": []
+    },
+    {
+     "chave": "pasireotida",
+     "nome": "Pasireotida",
+     "prioridade": 3,
+     "categoria": "Saúde da Mulher e Hormônios",
+     "classe": "H: Preparações hormonais sistêmicas, excluindo hormônios",
+     "apresentacoesRemume": [],
+     "apresentacoesRename": [
+      "pamoato de pasireotida — 40 mg pó para suspensão injetável",
+      "pamoato de pasireotida — 60 mg pó para suspensão injetável"
+     ],
+     "indicacoesDoGuia": [],
+     "fluxoInverso": [],
+     "doencasLigadas": [
+      "Hiperprolactinemia / acromegalia"
+     ],
+     "monitoramento": []
+    }
+   ]
+  },
+  {
+   "lote": 50,
+   "prioridade": 3,
+   "categoria": "Saúde da Mulher e Hormônios",
+   "itens": [
+    {
+     "chave": "raloxifeno",
+     "nome": "Raloxifeno",
+     "prioridade": 3,
+     "categoria": "Saúde da Mulher e Hormônios",
+     "classe": "G: Aparelho geniturinário e hormônios sexuais",
+     "apresentacoesRemume": [],
+     "apresentacoesRename": [
+      "cloridrato de raloxifeno — 60 mg comprimido"
+     ],
+     "indicacoesDoGuia": [],
+     "fluxoInverso": [],
+     "doencasLigadas": [
+      "Osteoporose"
+     ],
+     "monitoramento": []
+    },
+    {
+     "chave": "sildenafila",
+     "nome": "Sildenafila",
+     "prioridade": 3,
+     "categoria": "Saúde da Mulher e Hormônios",
+     "classe": "G: Aparelho geniturinário e hormônios sexuais",
+     "apresentacoesRemume": [],
+     "apresentacoesRename": [
+      "N04BC06 citrato de sildenafila — 20 mg comprimido",
+      "N04BC06 citrato de sildenafila — 25 mg comprimido",
+      "N04BC06 citrato de sildenafila — 50 mg comprimido"
+     ],
+     "indicacoesDoGuia": [],
+     "fluxoInverso": [],
+     "doencasLigadas": [
+      "Hipertensão arterial pulmonar"
+     ],
+     "monitoramento": []
+    },
+    {
+     "chave": "somatropina",
+     "nome": "Somatropina",
+     "prioridade": 3,
+     "categoria": "Saúde da Mulher e Hormônios",
+     "classe": "H: Preparações hormonais sistêmicas, excluindo hormônios",
+     "apresentacoesRemume": [],
+     "apresentacoesRename": [
+      "somatropina — 4 UI solução injetável",
+      "somatropina — 4 UI pó para solução injetável",
+      "somatropina — 12 UI solução injetável",
+      "somatropina — 12 UI pó para solução injetável"
+     ],
+     "indicacoesDoGuia": [],
+     "fluxoInverso": [],
+     "doencasLigadas": [],
+     "monitoramento": []
+    },
+    {
+     "chave": "triptorrelina",
+     "nome": "Triptorrelina",
+     "prioridade": 3,
+     "categoria": "Saúde da Mulher e Hormônios",
+     "classe": "L: Agentes antineoplásicos e imunomoduladores",
+     "apresentacoesRemume": [],
+     "apresentacoesRename": [
+      "embonato de triptorrelina — 11,25 mg pó para suspensão injetável de liberação prolongada",
+      "embonato de triptorrelina — 22,5 mg pó para suspensão injetável de liberação prolongada",
+      "triptorrelina — 3,75 mg pó para suspensão injetável de liberação prolongada"
+     ],
+     "indicacoesDoGuia": [],
+     "fluxoInverso": [],
+     "doencasLigadas": [
+      "Sangramento uterino e alterações menstruais"
+     ],
+     "monitoramento": []
+    }
+   ]
+  },
+  {
+   "lote": 51,
+   "prioridade": 3,
+   "categoria": "Saúde Mental e Neurologia",
+   "itens": [
+    {
+     "chave": "alentuzumabe",
+     "nome": "Alentuzumabe",
+     "prioridade": 3,
+     "categoria": "Saúde Mental e Neurologia",
+     "classe": "L: Agentes antineoplásicos e imunomoduladores",
+     "apresentacoesRemume": [],
+     "apresentacoesRename": [
+      "alentuzumabe — 10 mg/mL solução para diluição para infusão"
+     ],
+     "indicacoesDoGuia": [],
+     "fluxoInverso": [],
+     "doencasLigadas": [
+      "Esclerose múltipla e doenças neurodegenerativas"
+     ],
+     "monitoramento": []
+    },
+    {
+     "chave": "amantadina",
+     "nome": "Amantadina",
+     "prioridade": 3,
+     "categoria": "Saúde Mental e Neurologia",
+     "classe": "N: Sistema nervoso",
+     "apresentacoesRemume": [],
+     "apresentacoesRename": [
+      "cloridrato de amantadina — 100 mg comprimido"
+     ],
+     "indicacoesDoGuia": [],
+     "fluxoInverso": [],
+     "doencasLigadas": [
+      "Doença de Parkinson e parkinsonismo"
+     ],
+     "monitoramento": []
+    },
+    {
+     "chave": "betainterferona",
+     "nome": "Betainterferona",
+     "prioridade": 3,
+     "categoria": "Saúde Mental e Neurologia",
+     "classe": "L: Agentes antineoplásicos e imunomoduladores",
+     "apresentacoesRemume": [],
+     "apresentacoesRename": [
+      "betainterferona — 1a 22 mcg (6.000.000 UI) solução injetável",
+      "betainterferona — 30 mcg (6.000.000 UI) solução injetável",
+      "betainterferona — 44 mcg (12.000.000 UI) solução injetável",
+      "betainterferona 1b — 300 mcg (9.600.000 UI) pó para solução injetável"
+     ],
+     "indicacoesDoGuia": [],
+     "fluxoInverso": [],
+     "doencasLigadas": [
+      "Esclerose múltipla e doenças neurodegenerativas"
+     ],
+     "monitoramento": []
+    },
+    {
+     "chave": "bupropiona",
+     "nome": "Bupropiona",
+     "prioridade": 3,
+     "categoria": "Saúde Mental e Neurologia",
+     "classe": "N: Sistema nervoso",
+     "apresentacoesRemume": [],
+     "apresentacoesRename": [
+      "cloridrato de bupropiona — 150 mg comprimido de liberação prolongada"
+     ],
+     "indicacoesDoGuia": [],
+     "fluxoInverso": [],
+     "doencasLigadas": [
+      "Tabagismo"
+     ],
+     "monitoramento": []
+    },
+    {
+     "chave": "canabidiol",
+     "nome": "Canabidiol",
+     "prioridade": 3,
+     "categoria": "Saúde Mental e Neurologia",
+     "classe": "",
+     "apresentacoesRemume": [],
+     "apresentacoesRename": [],
+     "indicacoesDoGuia": [],
+     "fluxoInverso": [],
+     "doencasLigadas": [
+      "Epilepsia e crises convulsivas"
+     ],
+     "monitoramento": []
+    },
+    {
+     "chave": "cladribina",
+     "nome": "Cladribina",
+     "prioridade": 3,
+     "categoria": "Saúde Mental e Neurologia",
+     "classe": "L: Agentes antineoplásicos e imunomoduladores",
+     "apresentacoesRemume": [],
+     "apresentacoesRename": [
+      "cladribina — 10 mg comprimido"
+     ],
+     "indicacoesDoGuia": [],
+     "fluxoInverso": [],
+     "doencasLigadas": [
+      "Esclerose múltipla e doenças neurodegenerativas"
+     ],
+     "monitoramento": []
+    },
+    {
+     "chave": "clobazam",
+     "nome": "Clobazam",
+     "prioridade": 3,
+     "categoria": "Saúde Mental e Neurologia",
+     "classe": "N: Sistema nervoso",
+     "apresentacoesRemume": [],
+     "apresentacoesRename": [
+      "clobazam — 10 mg comprimido",
+      "clobazam — 20 mg comprimido"
+     ],
+     "indicacoesDoGuia": [],
+     "fluxoInverso": [],
+     "doencasLigadas": [
+      "Epilepsia e crises convulsivas"
+     ],
+     "monitoramento": []
+    },
+    {
+     "chave": "clozapina",
+     "nome": "Clozapina",
+     "prioridade": 3,
+     "categoria": "Saúde Mental e Neurologia",
+     "classe": "Antipsicótico atípico para refratariedade",
+     "apresentacoesRemume": [],
+     "apresentacoesRename": [
+      "clozapina — 25 mg comprimido",
+      "clozapina — 100 mg comprimido"
+     ],
+     "indicacoesDoGuia": [],
+     "fluxoInverso": [],
+     "doencasLigadas": [
+      "Transtorno bipolar",
+      "Esquizofrenia e psicoses",
+      "Doença de Parkinson e parkinsonismo",
+      "Depressão",
+      "Transtorno do espectro autista"
+     ],
+     "monitoramento": [
+      "Clozapina: Hemograma com contagem absoluta de neutrófilos mandatória (risco de agranulocitose potencialmente fatal)."
+     ]
+    }
+   ]
+  },
+  {
+   "lote": 52,
+   "prioridade": 3,
+   "categoria": "Saúde Mental e Neurologia",
+   "itens": [
+    {
+     "chave": "dimetila",
+     "nome": "Dimetila",
+     "prioridade": 3,
+     "categoria": "Saúde Mental e Neurologia",
+     "classe": "L: Agentes antineoplásicos e imunomoduladores",
+     "apresentacoesRemume": [],
+     "apresentacoesRename": [
+      "fumarato de dimetila — 120 mg cápsula de liberação retardada",
+      "fumarato de dimetila — 240 mg cápsula de liberação retardada"
+     ],
+     "indicacoesDoGuia": [],
+     "fluxoInverso": [],
+     "doencasLigadas": [
+      "Esclerose múltipla e doenças neurodegenerativas"
+     ],
+     "monitoramento": []
+    },
+    {
+     "chave": "donepezila",
+     "nome": "Donepezila",
+     "prioridade": 3,
+     "categoria": "Saúde Mental e Neurologia",
+     "classe": "Inibidores da acetilcolinesterase central",
+     "apresentacoesRemume": [],
+     "apresentacoesRename": [
+      "cloridrato de donepezila — 5 mg comprimido",
+      "cloridrato de donepezila — 10 mg comprimido"
+     ],
+     "indicacoesDoGuia": [],
+     "fluxoInverso": [],
+     "doencasLigadas": [
+      "Alzheimer e demências",
+      "Doença de Parkinson e parkinsonismo"
+     ],
+     "monitoramento": []
+    },
+    {
+     "chave": "entacapona",
+     "nome": "Entacapona",
+     "prioridade": 3,
+     "categoria": "Saúde Mental e Neurologia",
+     "classe": "N: Sistema nervoso",
+     "apresentacoesRemume": [],
+     "apresentacoesRename": [
+      "entacapona — 200 mg comprimido"
+     ],
+     "indicacoesDoGuia": [],
+     "fluxoInverso": [],
+     "doencasLigadas": [
+      "Doença de Parkinson e parkinsonismo"
+     ],
+     "monitoramento": []
+    },
+    {
+     "chave": "etossuximida",
+     "nome": "Etossuximida",
+     "prioridade": 3,
+     "categoria": "Saúde Mental e Neurologia",
+     "classe": "N: Sistema nervoso",
+     "apresentacoesRemume": [],
+     "apresentacoesRename": [
+      "etossuximida — 50 mg/mL xarope"
+     ],
+     "indicacoesDoGuia": [],
+     "fluxoInverso": [],
+     "doencasLigadas": [
+      "Epilepsia e crises convulsivas"
+     ],
+     "monitoramento": []
+    },
+    {
+     "chave": "fingolimode",
+     "nome": "Fingolimode",
+     "prioridade": 3,
+     "categoria": "Saúde Mental e Neurologia",
+     "classe": "L: Agentes antineoplásicos e imunomoduladores",
+     "apresentacoesRemume": [],
+     "apresentacoesRename": [
+      "cloridrato de fingolimode — 0,5 mg cápsula"
+     ],
+     "indicacoesDoGuia": [],
+     "fluxoInverso": [],
+     "doencasLigadas": [
+      "Esclerose múltipla e doenças neurodegenerativas"
+     ],
+     "monitoramento": []
+    },
+    {
+     "chave": "gabapentina",
+     "nome": "Gabapentina",
+     "prioridade": 3,
+     "categoria": "Saúde Mental e Neurologia",
+     "classe": "Gabapentinoides (ligantes de subunidade alfa2-delta)",
+     "apresentacoesRemume": [],
+     "apresentacoesRename": [
+      "gabapentina — 300 mg cápsula",
+      "gabapentina — 400 mg cápsula"
+     ],
+     "indicacoesDoGuia": [],
+     "fluxoInverso": [],
+     "doencasLigadas": [
+      "Dor neuropática e neuralgias",
+      "Fibromialgia",
+      "Epilepsia e crises convulsivas",
+      "Ansiedade, pânico, TOC e fobias"
+     ],
+     "monitoramento": []
+    },
+    {
+     "chave": "galantamina",
+     "nome": "Galantamina",
+     "prioridade": 3,
+     "categoria": "Saúde Mental e Neurologia",
+     "classe": "Inibidores da acetilcolinesterase central",
+     "apresentacoesRemume": [],
+     "apresentacoesRename": [
+      "bromidrato de galantamina — 8 mg cápsula de liberação prolongada",
+      "bromidrato de galantamina — 16 mg cápsula de liberação prolongada",
+      "bromidrato de galantamina — 24 mg cápsula de liberação prolongada"
+     ],
+     "indicacoesDoGuia": [],
+     "fluxoInverso": [],
+     "doencasLigadas": [
+      "Alzheimer e demências",
+      "Doença de Parkinson e parkinsonismo"
+     ],
+     "monitoramento": []
+    },
+    {
+     "chave": "glatiramer",
+     "nome": "Glatirâmer",
+     "prioridade": 3,
+     "categoria": "Saúde Mental e Neurologia",
+     "classe": "L: Agentes antineoplásicos e imunomoduladores",
+     "apresentacoesRemume": [],
+     "apresentacoesRename": [
+      "acetato de glatirâmer — 20 mg solução injetável",
+      "acetato de glatirâmer — 40 mg solução injetável"
+     ],
+     "indicacoesDoGuia": [],
+     "fluxoInverso": [],
+     "doencasLigadas": [
+      "Esclerose múltipla e doenças neurodegenerativas"
+     ],
+     "monitoramento": []
+    }
+   ]
+  },
+  {
+   "lote": 53,
+   "prioridade": 3,
+   "categoria": "Saúde Mental e Neurologia",
+   "itens": [
+    {
+     "chave": "imunoglobulina",
+     "nome": "Imunoglobulina",
+     "prioridade": 3,
+     "categoria": "Saúde Mental e Neurologia",
+     "classe": "",
+     "apresentacoesRemume": [],
+     "apresentacoesRename": [],
+     "indicacoesDoGuia": [],
+     "fluxoInverso": [],
+     "doencasLigadas": [
+      "Esclerose múltipla e doenças neurodegenerativas"
+     ],
+     "monitoramento": []
+    },
+    {
+     "chave": "lamotrigina",
+     "nome": "Lamotrigina",
+     "prioridade": 3,
+     "categoria": "Saúde Mental e Neurologia",
+     "classe": "N: Sistema nervoso",
+     "apresentacoesRemume": [],
+     "apresentacoesRename": [
+      "lamotrigina — 25 mg comprimido",
+      "lamotrigina — 50 mg comprimido",
+      "lamotrigina — 100 mg comprimido"
+     ],
+     "indicacoesDoGuia": [],
+     "fluxoInverso": [],
+     "doencasLigadas": [
+      "Epilepsia e crises convulsivas"
+     ],
+     "monitoramento": []
+    },
+    {
+     "chave": "levetiracetam",
+     "nome": "Levetiracetam",
+     "prioridade": 3,
+     "categoria": "Saúde Mental e Neurologia",
+     "classe": "N: Sistema nervoso",
+     "apresentacoesRemume": [],
+     "apresentacoesRename": [
+      "levetiracetam — 250 mg comprimido",
+      "levetiracetam — 750 mg comprimido",
+      "levetiracetam — 100 mg/mL solução oral",
+      "levetiracetam — 500 mg comprimido"
+     ],
+     "indicacoesDoGuia": [],
+     "fluxoInverso": [],
+     "doencasLigadas": [
+      "Epilepsia e crises convulsivas"
+     ],
+     "monitoramento": []
+    },
+    {
+     "chave": "memantina",
+     "nome": "Memantina",
+     "prioridade": 3,
+     "categoria": "Saúde Mental e Neurologia",
+     "classe": "Antagonista do receptor NMDA de glutamato",
+     "apresentacoesRemume": [],
+     "apresentacoesRename": [
+      "cloridrato de memantina — 10 mg comprimido"
+     ],
+     "indicacoesDoGuia": [],
+     "fluxoInverso": [],
+     "doencasLigadas": [
+      "Alzheimer e demências"
+     ],
+     "monitoramento": []
+    },
+    {
+     "chave": "natalizumabe",
+     "nome": "Natalizumabe",
+     "prioridade": 3,
+     "categoria": "Saúde Mental e Neurologia",
+     "classe": "L: Agentes antineoplásicos e imunomoduladores",
+     "apresentacoesRemume": [],
+     "apresentacoesRename": [
+      "natalizumabe — 20 mg/mL solução injetável"
+     ],
+     "indicacoesDoGuia": [],
+     "fluxoInverso": [],
+     "doencasLigadas": [
+      "Esclerose múltipla e doenças neurodegenerativas"
+     ],
+     "monitoramento": []
+    },
+    {
+     "chave": "nicotina",
+     "nome": "Nicotina",
+     "prioridade": 3,
+     "categoria": "Saúde Mental e Neurologia",
+     "classe": "N: Sistema nervoso",
+     "apresentacoesRemume": [],
+     "apresentacoesRename": [
+      "nicotina — 7 mg adesivo transdérmico",
+      "nicotina — 14 mg adesivo transdérmico",
+      "nicotina — 21 mg adesivo transdérmico",
+      "nicotina — 2 mg goma de mascar"
+     ],
+     "indicacoesDoGuia": [],
+     "fluxoInverso": [],
+     "doencasLigadas": [
+      "Tabagismo"
+     ],
+     "monitoramento": []
+    },
+    {
+     "chave": "nusinersena",
+     "nome": "Nusinersena",
+     "prioridade": 3,
+     "categoria": "Saúde Mental e Neurologia",
+     "classe": "M: Sistema musculoesquelético",
+     "apresentacoesRemume": [],
+     "apresentacoesRename": [
+      "nusinersena — 2,4 mg/mL solução injetável"
+     ],
+     "indicacoesDoGuia": [],
+     "fluxoInverso": [],
+     "doencasLigadas": [
+      "Esclerose múltipla e doenças neurodegenerativas"
+     ],
+     "monitoramento": []
+    },
+    {
+     "chave": "olanzapina",
+     "nome": "Olanzapina",
+     "prioridade": 3,
+     "categoria": "Saúde Mental e Neurologia",
+     "classe": "N: Sistema nervoso",
+     "apresentacoesRemume": [],
+     "apresentacoesRename": [
+      "olanzapina — 5 mg comprimido",
+      "olanzapina — 10 mg comprimido"
+     ],
+     "indicacoesDoGuia": [],
+     "fluxoInverso": [],
+     "doencasLigadas": [
+      "Transtorno bipolar",
+      "Esquizofrenia e psicoses"
+     ],
+     "monitoramento": []
+    }
+   ]
+  },
+  {
+   "lote": 54,
+   "prioridade": 3,
+   "categoria": "Saúde Mental e Neurologia",
+   "itens": [
+    {
+     "chave": "onasemnogeno",
+     "nome": "Onasemnogeno Abeparvoveque",
+     "prioridade": 3,
+     "categoria": "Saúde Mental e Neurologia",
+     "classe": "M: Sistema musculoesquelético",
+     "apresentacoesRemume": [],
+     "apresentacoesRename": [
+      "onasemnogeno abeparvoveque 2,0 x — 1013 gv/mL suspensão injetável"
+     ],
+     "indicacoesDoGuia": [],
+     "fluxoInverso": [],
+     "doencasLigadas": [
+      "Esclerose múltipla e doenças neurodegenerativas"
+     ],
+     "monitoramento": []
+    },
+    {
+     "chave": "piridostigmina",
+     "nome": "Piridostigmina",
+     "prioridade": 3,
+     "categoria": "Saúde Mental e Neurologia",
+     "classe": "N: Sistema nervoso",
+     "apresentacoesRemume": [],
+     "apresentacoesRename": [
+      "brometo de piridostigmina — 60 mg comprimido"
+     ],
+     "indicacoesDoGuia": [],
+     "fluxoInverso": [],
+     "doencasLigadas": [
+      "Esclerose múltipla e doenças neurodegenerativas"
+     ],
+     "monitoramento": []
+    },
+    {
+     "chave": "pramipexol",
+     "nome": "Pramipexol",
+     "prioridade": 3,
+     "categoria": "Saúde Mental e Neurologia",
+     "classe": "N: Sistema nervoso",
+     "apresentacoesRemume": [],
+     "apresentacoesRename": [
+      "dicloridrato de pramipexol — 0,125 mg comprimido",
+      "dicloridrato de pramipexol — 0,25 mg comprimido",
+      "dicloridrato de pramipexol — 1 mg comprimido"
+     ],
+     "indicacoesDoGuia": [],
+     "fluxoInverso": [],
+     "doencasLigadas": [
+      "Doença de Parkinson e parkinsonismo"
+     ],
+     "monitoramento": []
+    },
+    {
+     "chave": "primidona",
+     "nome": "Primidona",
+     "prioridade": 3,
+     "categoria": "Saúde Mental e Neurologia",
+     "classe": "N: Sistema nervoso",
+     "apresentacoesRemume": [],
+     "apresentacoesRename": [
+      "primidona — 100 mg comprimido",
+      "primidona — 250 mg comprimido"
+     ],
+     "indicacoesDoGuia": [],
+     "fluxoInverso": [],
+     "doencasLigadas": [
+      "Epilepsia e crises convulsivas"
+     ],
+     "monitoramento": []
+    },
+    {
+     "chave": "quetiapina",
+     "nome": "Quetiapina",
+     "prioridade": 3,
+     "categoria": "Saúde Mental e Neurologia",
+     "classe": "Antipsicótico atípico",
+     "apresentacoesRemume": [],
+     "apresentacoesRename": [
+      "hemifumarato de quetiapina — 25 mg comprimido",
+      "hemifumarato de quetiapina — 100 mg comprimido",
+      "hemifumarato de quetiapina — 200 mg comprimido",
+      "hemifumarato de quetiapina — 300 mg comprimido"
+     ],
+     "indicacoesDoGuia": [],
+     "fluxoInverso": [],
+     "doencasLigadas": [
+      "Transtorno bipolar",
+      "Esquizofrenia e psicoses",
+      "Depressão",
+      "Doença de Parkinson e parkinsonismo",
+      "Insônia",
+      "Transtorno do espectro autista"
+     ],
+     "monitoramento": []
+    },
+    {
+     "chave": "rasagilina",
+     "nome": "Rasagilina",
+     "prioridade": 3,
+     "categoria": "Saúde Mental e Neurologia",
+     "classe": "N: Sistema nervoso",
+     "apresentacoesRemume": [],
+     "apresentacoesRename": [
+      "mesilato de rasagilina — 1 mg comprimido"
+     ],
+     "indicacoesDoGuia": [],
+     "fluxoInverso": [],
+     "doencasLigadas": [
+      "Doença de Parkinson e parkinsonismo"
+     ],
+     "monitoramento": []
+    },
+    {
+     "chave": "riluzol",
+     "nome": "Riluzol",
+     "prioridade": 3,
+     "categoria": "Saúde Mental e Neurologia",
+     "classe": "N: Sistema nervoso",
+     "apresentacoesRemume": [],
+     "apresentacoesRename": [
+      "riluzol — 50 mg comprimido"
+     ],
+     "indicacoesDoGuia": [],
+     "fluxoInverso": [],
+     "doencasLigadas": [
+      "Esclerose múltipla e doenças neurodegenerativas"
+     ],
+     "monitoramento": []
+    },
+    {
+     "chave": "risdiplam",
+     "nome": "Risdiplam",
+     "prioridade": 3,
+     "categoria": "Saúde Mental e Neurologia",
+     "classe": "M: Sistema musculoesquelético",
+     "apresentacoesRemume": [],
+     "apresentacoesRename": [
+      "risdiplam — 0,75 mg/mL pó para solução oral"
+     ],
+     "indicacoesDoGuia": [],
+     "fluxoInverso": [],
+     "doencasLigadas": [
+      "Esclerose múltipla e doenças neurodegenerativas"
+     ],
+     "monitoramento": []
+    }
+   ]
+  },
+  {
+   "lote": 55,
+   "prioridade": 3,
+   "categoria": "Saúde Mental e Neurologia",
+   "itens": [
+    {
+     "chave": "rivastigmina",
+     "nome": "Rivastigmina",
+     "prioridade": 3,
+     "categoria": "Saúde Mental e Neurologia",
+     "classe": "Inibidores da acetilcolinesterase central",
+     "apresentacoesRemume": [],
+     "apresentacoesRename": [
+      "rivastigmina — 1,5 mg cápsula",
+      "rivastigmina — 3 mg cápsula",
+      "rivastigmina — 4,5 mg cápsula",
+      "rivastigmina — 6 mg cápsula"
+     ],
+     "indicacoesDoGuia": [],
+     "fluxoInverso": [],
+     "doencasLigadas": [
+      "Alzheimer e demências",
+      "Doença de Parkinson e parkinsonismo"
+     ],
+     "monitoramento": []
+    },
+    {
+     "chave": "selegilina",
+     "nome": "Selegilina",
+     "prioridade": 3,
+     "categoria": "Saúde Mental e Neurologia",
+     "classe": "N: Sistema nervoso",
+     "apresentacoesRemume": [],
+     "apresentacoesRename": [
+      "cloridrato de selegilina — 5 mg comprimido"
+     ],
+     "indicacoesDoGuia": [],
+     "fluxoInverso": [],
+     "doencasLigadas": [
+      "Doença de Parkinson e parkinsonismo"
+     ],
+     "monitoramento": []
+    },
+    {
+     "chave": "teriflunomida",
+     "nome": "Teriflunomida",
+     "prioridade": 3,
+     "categoria": "Saúde Mental e Neurologia",
+     "classe": "L: Agentes antineoplásicos e imunomoduladores",
+     "apresentacoesRemume": [],
+     "apresentacoesRename": [
+      "teriflunomida — 14 mg comprimido"
+     ],
+     "indicacoesDoGuia": [],
+     "fluxoInverso": [],
+     "doencasLigadas": [
+      "Esclerose múltipla e doenças neurodegenerativas"
+     ],
+     "monitoramento": []
+    },
+    {
+     "chave": "topiramato",
+     "nome": "Topiramato",
+     "prioridade": 3,
+     "categoria": "Saúde Mental e Neurologia",
+     "classe": "Anticonvulsivante neuromodulador",
+     "apresentacoesRemume": [],
+     "apresentacoesRename": [
+      "topiramato — 25 mg comprimido",
+      "topiramato — 50 mg comprimido",
+      "topiramato — 100 mg comprimido"
+     ],
+     "indicacoesDoGuia": [],
+     "fluxoInverso": [],
+     "doencasLigadas": [
+      "Epilepsia e crises convulsivas",
+      "Enxaqueca e cefaleias",
+      "Obesidade / compulsão alimentar"
+     ],
+     "monitoramento": []
+    },
+    {
+     "chave": "triexifenidil",
+     "nome": "Triexifenidil",
+     "prioridade": 3,
+     "categoria": "Saúde Mental e Neurologia",
+     "classe": "N: Sistema nervoso",
+     "apresentacoesRemume": [],
+     "apresentacoesRename": [
+      "cloridrato de triexifenidil — 5 mg comprimido"
+     ],
+     "indicacoesDoGuia": [],
+     "fluxoInverso": [],
+     "doencasLigadas": [
+      "Doença de Parkinson e parkinsonismo"
+     ],
+     "monitoramento": []
+    },
+    {
+     "chave": "vigabatrina",
+     "nome": "Vigabatrina",
+     "prioridade": 3,
+     "categoria": "Saúde Mental e Neurologia",
+     "classe": "N: Sistema nervoso",
+     "apresentacoesRemume": [],
+     "apresentacoesRename": [
+      "vigabatrina — 500 mg comprimido"
+     ],
+     "indicacoesDoGuia": [],
+     "fluxoInverso": [],
+     "doencasLigadas": [
+      "Epilepsia e crises convulsivas"
+     ],
+     "monitoramento": []
+    },
+    {
+     "chave": "ziprasidona",
+     "nome": "Ziprasidona",
+     "prioridade": 3,
+     "categoria": "Saúde Mental e Neurologia",
+     "classe": "N: Sistema nervoso",
+     "apresentacoesRemume": [],
+     "apresentacoesRename": [
+      "cloridrato de ziprasidona — 40 mg cápsula",
+      "cloridrato de ziprasidona — 80 mg cápsula"
+     ],
+     "indicacoesDoGuia": [],
+     "fluxoInverso": [],
+     "doencasLigadas": [
+      "Transtorno bipolar",
+      "Esquizofrenia e psicoses"
+     ],
+     "monitoramento": []
+    }
+   ]
+  }
+ ]
+}

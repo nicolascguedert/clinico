@@ -54,14 +54,17 @@ function primeiroNumero(texto = '') {
 }
 
 const GRUPOS_CATEGORIA = [
-  [/antibiot|antisseptic|antiprotozo|anti-helmint|antiparasit/, 'Antimicrobianos e Antiparasitários'],
-  [/anti-hipertens|diuretic|betabloq|antiarritm|antiagreg|anticoag|hipolipem|estatina/, 'Cardiovascular'],
-  [/antidiabet|insulina|tireoid/, 'Endócrino e Metabólico'],
-  [/broncodil|corticoide inalat/, 'Respiratório'],
-  [/analgesic|antiinflam|anti-inflam|aine|relaxante|corticoide sistem/, 'Analgesia e Anti-inflamatórios'],
-  [/bomba de protons|antiacid|antiemet/, 'Gastrointestinal'],
-  [/antidepress/, 'Saúde Mental'],
-  [/antianemic|suplemento/, 'Vitaminas e Suplementos']
+  [/antibiot|antisseptic|antiprotozo|anti-helmint|antiparasit|antimicrob|antifung|antiviral|antimicot|antirretrov|escabicida/, 'Antimicrobianos e Antiparasitários'],
+  [/anti-hipertens|diuretic|betabloq|antiarritm|antiagreg|anticoag|hipolipem|estatina|vasodilatador|inotropic|nitrato|bloqueador de canais de calcio|alfa-bloq|simpaticolitic|glicosideo/, 'Cardiovascular'],
+  [/antidiabet|insulina|tireoid|hormonio tireoid|osteoporose|bifosfonato|antitireoid|vitamina d/, 'Endócrino e Metabólico'],
+  [/broncodil|corticoide inalat|antileucotrien|mucolit|expectorant|antitussig|anti-histam|antialergic/, 'Respiratório'],
+  [/analgesic|antiinflam|anti-inflam|aine|relaxante|corticoide sistem|corticoide|opioide|antigot|hiperuricem/, 'Analgesia e Anti-inflamatórios'],
+  [/bomba de protons|antiacid|antiemet|laxativ|procinet|antiflatul|antiespasm|antidiarreic|hepatoprotet|inibidor da h2/, 'Gastrointestinal'],
+  [/antidepress|anticonvuls|antipsic|ansiolit|benzodiaz|hipnotic|antiparkin|antimaniac|estabilizador de humor|anticolinergic central|neuroleptic|barbituric|antiepilep|sedativ/, 'Saúde Mental e Neurologia'],
+  [/antianemic|suplemento|vitamina|mineral|eletrolit|reidratacao/, 'Vitaminas e Suplementos'],
+  [/hormon|contracep|estrogen|progest|androgen|antiandrogen|uterotonic|ocitoc|prostaglandina/, 'Saúde da Mulher e Hormônios'],
+  [/oftalm|hipotensor ocular|otologic|colirio|glaucoma/, 'Oftalmológicos e Otológicos'],
+  [/dermato|topic|queratolit|emoliente|cicatrizante|antipruriginos|fotoprotet/, 'Dermatológicos']
 ];
 
 export function categoriaDaClasse(classe = '') {

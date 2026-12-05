@@ -1,0 +1,273 @@
+# GUIA EXAUSTIVO DO COMPONENTE ESPECIALIZADO DA ASSISTÊNCIA FARMACÊUTICA (CEAF/SC - REME PCDT E CID-10)
+*Mapeamento Clínico dos Medicamentos de Alto Custo: Diagnóstico, CIDs-10, PCDT Norteador e Lógica de Consulta no SUS*
+
+---
+
+### APRESENTAÇÃO
+Este inventário contempla a totalidade dos medicamentos padronizados no Componente Especializado da Assistência Farmacêutica (CEAF) de Santa Catarina (REME Novembro 2026) [1] em consonância com a Relação Nacional de Medicamentos Essenciais (RENAME 2024 - Anexo III) [3].
+
+---
+
+### 1. REUMATOLOGIA E CONECTIVOPATIAS AUTOIMUNES
+
+* **Abatacepte (125 mg/mL injetável e 250 mg pó para infusão) [1, 3]:**
+  * *PCDT / CIDs:* Artrite Reumatoide (M05.0 a M05.8, M06.0, M06.8) [1, 3] e Artrite Idiopática Juvenil (M08.0 a M08.9) [1, 3].
+* **Adalimumabe e Adalimumabe Biossimilar (40 mg injetável) [1, 3]:**
+  * *PCDT / CIDs:* Artrite Reumatoide [1, 3], Artrite Idiopática Juvenil [1, 3], Espondilite Ancilosante (M45, M46.8) [1, 3], Artrite Psoríaca (M07.0 a M07.3) [1, 3], Doença de Crohn (K50.0 a K50.8) [1, 3], Psoríase (L40.0 a L40.8) [1, 3], Hidradenite Supurativa (L73.2) [1, 3], Uveítes Não Infecciosas (H30.1, H30.2, H30.8, H20.1, H15.0) [1, 3].
+* **Azatioprina (50 mg comprimido) [1, 3]:**
+  * *PCDT / CIDs:* Artrite Reumatoide [1, 3], Lúpus Eritematoso Sistêmico (L93.0, L93.1, M32.1, M32.8) [1, 3], Miopatias Inflamatórias/Dermatomiosite/Polimiosite (M33.0 a M33.2) [1, 3], Esclerose Sistêmica (M34.0 a M34.8) [1, 3], Uveítes Não Infecciosas [1, 3], Retocolite Ulcerativa e Crohn [1, 3], Hepatite Autoimune (K75.4) [1, 3], Miastenia Gravis (G70.0, G70.2) [1, 3], Esclerose Múltipla (G35) [1, 3], PTI (D69.3) [1, 3], Imunossupressão pós-transplante (renal, cardíaco, pulmonar, hepático) [1, 3].
+* **Baricitinibe (2 mg e 4 mg comprimido) [1, 3]:**
+  * *PCDT / CIDs:* Artrite Reumatoide ativa moderada a grave [1, 3].
+* **Certolizumabe Pegol (200 mg/mL injetável) [1, 3]:**
+  * *PCDT / CIDs:* Artrite Reumatoide [1, 3], Artrite Psoríaca [1, 3], Espondilite Ancilosante [1, 3] e Doença de Crohn [1, 3].
+* **Ciclofosfamida (50 mg drágea) [1, 3]:**
+  * *PCDT / CIDs:* Lúpus Eritematoso Sistêmico (nefrite lúpica) [1, 3], Esclerose Sistêmica [1, 3], Síndrome Nefrótica Primária (adulto e pediátrica) [1, 3], Anemia Hemolítica Autoimune (D59.0, D59.1) [1, 3], PTI [1, 3], Síndrome de Falência Medular [1, 3].
+* **Ciclosporina (10 mg, 25 mg, 50 mg, 100 mg cápsulas e 100 mg/mL solução oral) [1, 3]:**
+  * *PCDT / CIDs:* Artrite Reumatoide [1, 3], Artrite Idiopática Juvenil [1, 3], Artrite Psoríaca [1, 3], Psoríase grave [1, 3], Dermatite Atópica grave (L20.0, L20.8) [1, 3], LES [1, 3], Miopatias Inflamatórias [1, 3], Uveítes Não Infecciosas [1, 3], Retocolite Ulcerativa [1, 3], Síndrome Nefrótica [1, 3], Falência Medular/Aplasia [1, 3], Anemia Hemolítica Autoimune [1, 3], Miastenia Gravis [1, 3], Transplantes de órgãos sólidos [1, 3].
+* **Etanercepte (25 mg e 50 mg injetável - Originador e Biossimilar) [1, 3]:**
+  * *PCDT / CIDs:* Artrite Reumatoide [1, 3], Artrite Idiopática Juvenil [1, 3], Espondilite Ancilosante [1, 3], Artrite Psoríaca [1, 3], Psoríase em placas [1, 3].
+* **Golimumabe (50 mg injetável) [1, 3]:**
+  * *PCDT / CIDs:* Artrite Reumatoide [1, 3], Espondilite Ancilosante [1, 3], Artrite Psoríaca [1, 3].
+* **Hidroxicloroquina (400 mg comprimido) [1, 3]:**
+  * *PCDT / CIDs:* Lúpus Eritematoso Sistêmico [1, 3], Artrite Reumatoide [1, 3], Miopatias Inflamatórias (Dermatomiosite) [1, 3].
+* **Infliximabe (10 mg/mL frasco-ampola 10 mL - Originador e Biossimilar) [1, 3]:**
+  * *PCDT / CIDs:* Artrite Reumatoide [1, 3], Artrite Idiopática Juvenil [1, 3], Artrite Psoríaca [1, 3], Espondilite Ancilosante [1, 3], Doença de Crohn [1, 3], Retocolite Ulcerativa [1, 3].
+* **Leflunomida (20 mg comprimido) [1, 3]:**
+  * *PCDT / CIDs:* Artrite Reumatoide [1, 3], Artrite Idiopática Juvenil [1, 3], Artrite Psoríaca [1, 3].
+* **Metotrexato (2,5 mg comprimido e 25 mg/mL injetável) [1, 3]:**
+  * *PCDT / CIDs:* Artrite Reumatoide [1, 3], Artrite Psoríaca [1, 3], Artrite Idiopática Juvenil [1, 3], Espondilite Ancilosante [1, 3], Psoríase [1, 3], Doença de Crohn [1, 3], Lúpus Eritematoso Sistêmico [1, 3], Esclerose Sistêmica [1, 3], Miopatias Inflamatórias [1, 3], Dermatite Atópica [1, 3].
+* **Micofenolato de Mofetila (500 mg) e Micofenolato de Sódio (180 mg e 360 mg) [1, 3]:**
+  * *PCDT / CIDs:* Lúpus Eritematoso Sistêmico (Nefrite Lúpica) [1, 3], Imunossupressão em transplantes (renal, hepático, cardíaco) [1, 3].
+* **Naproxeno (250 mg e 500 mg comprimido) [1, 3]:**
+  * *PCDT / CIDs:* Artrite Reumatoide [1, 3], Artrite Idiopática Juvenil [1, 3], Artrite Psoríaca [1, 3], Espondilite Ancilosante [1, 3], Artrite Reativa (M02.1 a M03.6) [1, 3], Artrose/Dor Crônica de quadril e joelho (M16, M17) [1, 3].
+* **Rituximabe (10 mg/mL injetável - 100 mg e 500 mg) [1, 3]:**
+  * *PCDT / CIDs:* Artrite Reumatoide refratária a anti-TNF [1, 3], Vasculites associadas ao ANCA (Granulomatose com Poliangiite e Poliangiite Microscópica - M31.3, M31.7) [1, 3].
+* **Secuquinumabe (150 mg/mL injetável) [1, 3]:**
+  * *PCDT / CIDs:* Espondilite Ancilosante [1, 3], Artrite Psoríaca [1, 3], Psoríase [1, 3].
+* **Sulfassalazina (500 mg comprimido) [1, 3]:**
+  * *PCDT / CIDs:* Artrite Reumatoide [1, 3], Artrite Psoríaca [1, 3], Artrite Idiopática Juvenil [1, 3], Espondilite Ancilosante [1, 3], Artrite Reativa [1, 3], Artropatias Enteropáticas (M07.4 a M07.6) [1, 3], Retocolite Ulcerativa e Crohn [1, 3].
+* **Tocilizumabe (20 mg/mL injetável) [1, 3]:**
+  * *PCDT / CIDs:* Artrite Reumatoide [1, 3] e Artrite Idiopática Juvenil sistêmica e poliarticular [1, 3].
+* **Tofacitinibe (5 mg comprimido) [1, 3]:**
+  * *PCDT / CIDs:* Artrite Reumatoide [1, 3], Artrite Psoríaca [1, 3] e Retocolite Ulcerativa [1, 3].
+* **Upadacitinibe (15 mg comprimido de liberação prolongada) [1, 3]:**
+  * *PCDT / CIDs:* Artrite Reumatoide moderada a grave [1, 3].
+
+---
+
+### 2. NEUROLOGIA, DEMÊNCIAS, EPILEPSIAS E DOENÇAS NEUROMUSCULARES
+
+* **Alzheimer e Déficits Cognitivos:**
+  * *Donepezila (5 mg e 10 mg comprimido):* Doença de Alzheimer (G30.0 a G30.8, F00.0 a F00.2) [1, 3].
+  * *Galantamina (8 mg, 16 mg e 24 mg cápsula de liberação prolongada):* Doença de Alzheimer [1, 3].
+  * *Rivastigmina (1,5 mg, 3 mg, 4,5 mg, 6 mg cápsulas, 2 mg/mL oral e Adesivos de 9 mg e 18 mg):* Doença de Alzheimer e Demência associada à Doença de Parkinson [1, 3].
+  * *Memantina (10 mg comprimido):* Doença de Alzheimer estágios moderado a grave [1, 3].
+* **Doença de Parkinson:**
+  * *Amantadina (100 mg comprimido):* Doença de Parkinson (G20) [1, 3].
+  * *Entacapona (200 mg comprimido):* Doença de Parkinson com flutuações motoras [1, 3].
+  * *Pramipexol (0,125 mg, 0,25 mg e 1 mg comprimido):* Doença de Parkinson [1, 3].
+  * *Rasagilina (1 mg comprimido) e Selegilina (5 mg comprimido):* Doença de Parkinson [1, 3].
+  * *Triexifenidil (5 mg comprimido):* Doença de Parkinson e distonias [1, 3].
+* **Epilepsias Farmacorresistentes:**
+  * *Canabidiol (CBD 100 mg/mL oral):* Epilepsia farmacorresistente (G40.4, G40.9, Q85.1) [1].
+  * *Clobazam (10 mg e 20 mg comprimido):* Epilepsias refratárias (G40.0 a G40.8) [1, 3].
+  * *Etossuximida (50 mg/mL xarope):* Crises de ausência epilépticas típicas e atípicas [1, 3].
+  * *Gabapentina (300 mg e 400 mg cápsula):* Epilepsia focal e Dor Crônica neuropática (R52.1, R52.2) [1, 3].
+  * *Lamotrigina (25 mg, 50 mg e 100 mg comprimido):* Epilepsia refratária e Transtorno Afetivo Bipolar [1, 3].
+  * *Levetiracetam (250 mg, 500 mg, 750 mg, 1.000 mg comprimido e 100 mg/mL oral):* Epilepsia focal e generalizada farmacorresistente [1, 3].
+  * *Primidona (100 mg e 250 mg comprimido):* Epilepsia refratária [1, 3].
+  * *Topiramato (25 mg, 50 mg e 100 mg comprimido):* Epilepsia [1, 3].
+  * *Vigabatrina (500 mg comprimido):* Epilepsia (espasmos infantis / Síndrome de West) [1, 3].
+* **Esclerose Múltipla (G35):**
+  * *Alentuzumabe (10 mg/mL infusão)* [1, 3].
+  * *Betainterferona 1a (22 mcg, 30 mcg, 44 mcg) e Betainterferona 1b (300 mcg)* [1, 3].
+  * *Cladribina (10 mg comprimido)* [1, 3].
+  * *Fingolimode (0,5 mg cápsula)* [1, 3].
+  * *Fumarato de Dimetila (120 mg e 240 mg cápsula)* [1, 3].
+  * *Glatirâmer (20 mg e 40 mg injetável)* [1, 3].
+  * *Natalizumabe (300 mg injetável)* [1, 3].
+  * *Teriflunomida (14 mg comprimido)* [1, 3].
+* **Esclerose Lateral Amiotrófica (ELA - G12.2):**
+  * *Riluzol (50 mg comprimido)* [1, 3].
+* **Atrofia Muscular Espinhal 5q (AME - G12.0 e G12.1):**
+  * *Nusinersena (2,4 mg/mL injetável intratecal)* [1, 3].
+  * *Risdiplam (0,75 mg/mL pó para solução oral)* [1, 3].
+  * *Onasemnogeno Abeparvoveque (terapia gênica em infusão única para AME tipo 1)* [1, 3].
+* **Miastenia Gravis (G70.0, G70.2):**
+  * *Piridostigmina (60 mg comprimido)* [1, 3], *Azatioprina* [1, 3], *Ciclosporina* [1, 3] e *Imunoglobulina Humana* [1, 3].
+* **Distonias, Espasmo Hemifacial e Espasticidade:**
+  * *Toxina Botulínica Tipo A (100 U e 500 U injetável)* [1, 3].
+* **Amiloidose Hereditária por Transtirretina (ATTR - E85.0, E85.1):**
+  * *Tafamidis meglumina (20 mg) e Tafamidis (61 mg cápsula)* [1, 3].
+
+---
+
+### 3. PSIQUIATRIA E TRANSTORNOS DO HUMOR / PSICOSES GRAVES
+
+* **Clozapina (25 mg e 100 mg comprimido) [1, 3]:**
+  * *PCDT / CIDs:* Esquizofrenia resistente a tratamento (F20.0 a F20.8) [1, 3], Transtorno Esquizoafetivo (F25.0 a F25.2) [1, 3], Transtorno Bipolar refratário [1, 3], Psicose na Doença de Parkinson sem agravamento motor [1, 3].
+* **Olanzapina (5 mg e 10 mg comprimido) [1, 3]:**
+  * *PCDT / CIDs:* Esquizofrenia [1, 3], Transtorno Esquizoafetivo [1, 3], Transtorno Afetivo Bipolar [1, 3].
+* **Quetiapina (25 mg, 100 mg, 200 mg e 300 mg comprimido) [1, 3]:**
+  * *PCDT / CIDs:* Esquizofrenia [1, 3], Transtorno Esquizoafetivo [1, 3], Transtorno Afetivo Bipolar (mania e depressão bipolar) [1, 3].
+* **Risperidona (1 mg, 2 mg, 3 mg comprimido e 1 mg/mL oral) [1, 3]:**
+  * *PCDT / CIDs:* Autismo com sintomas de agressividade e irritabilidade grave (F84.0 a F84.8) [1, 3], Esquizofrenia [1, 3], Transtorno Esquizoafetivo [1, 3], Transtorno Bipolar [1, 3].
+* **Ziprasidona (40 mg e 80 mg cápsula) [1, 3]:**
+  * *PCDT / CIDs:* Esquizofrenia [1, 3] e Transtorno Esquizoafetivo [1, 3].
+
+---
+
+### 4. PNEUMOLOGIA AVANÇADA
+
+* **Asma Grave Eosinofílica e Alérgica Refratária (J45.0 a J45.8):**
+  * *Omalizumabe (75 mg e 150 mg seringa preenchida):* Asma alérgica grave mediada por IgE [1, 3].
+  * *Mepolizumabe (40 mg e 100 mg injetável):* Asma grave eosinofílica refratária [1, 3].
+  * *Benralizumabe (30 mg/mL injetável):* Asma grave eosinofílica [1].
+* **Doença Pulmonar Obstrutiva Crônica Avançada (DPOC - J44.0 a J44.8):**
+  * *Brometo de Tiotrópio + Olodaterol (2,5 mcg + 2,5 mcg inalação)* [1, 3].
+  * *Brometo de Umeclidínio + Vilanterol (62,5 mcg + 25 mcg pó inalatório)* [1, 3].
+  * *Fluticasona + Umeclidínio + Vilanterol (100/62,5/25 mcg pó inalatório)* [1].
+  * *Beclometasona + Formoterol + Glicopirrônico (100/6/12,5 mcg aerossol)* [1].
+  * *Formoterol + Budesonida (6/200 mcg e 12/400 mcg inalatórios)* [1, 3].
+  * *Budesonida pura (200 mcg e 400 mcg pó/cápsula inalante)* [1, 3].
+* **Hipertensão Arterial Pulmonar (HAP - I27.0, I27.2, I27.8):**
+  * *Ambrisentana (5 mg e 10 mg comprimido)* [1, 3].
+  * *Bosentana (62,5 mg e 125 mg comprimido)* [1, 3].
+  * *Iloprosta (10 mcg/mL inalatória)* [1, 3].
+  * *Selexipague (200 mcg a 1.600 mcg comprimido)* [1, 3].
+  * *Sildenafila (20 mg comprimido)* [1, 3].
+* **Fibrose Cística (Mucoviscidose - E84.0 a E84.8):**
+  * *Alfadornase (2,5 mg ampola para inalação)* [1, 3].
+  * *Colistimetato de Sódio (80 mg e 160 mg pó inalatório)* [1, 3].
+  * *Tobramicina (300 mg/5 mL solução inalatória)* [1, 3].
+  * *Ivacaftor (150 mg comprimido)* [1, 3].
+  * *Elexacaftor + Tezacaftor + Ivacaftor co-embalados com Ivacaftor* [1, 3].
+  * *Pancreatina (10.000 UI e 25.000 UI cápsula gastro-resistente)* [1, 3].
+
+---
+
+### 5. GASTROENTEROLOGIA E HEPATOLOGIA
+
+* **Doença Inflamatória Intestinal (Crohn - K50 e Retocolite - K51):**
+  * *Mesalazina (400 mg, 500 mg, 800 mg comprimidos, sachê 2g grânulos, supositórios 250, 500, 1000 mg e enema 1g)* [1, 3].
+  * *Sulfassalazina (500 mg comprimido)* [1, 3].
+  * *Vedolizumabe (300 mg pó injetável - Retocolite)* [1, 3].
+  * *Ustequinumabe (45 mg/0,5 mL e 130 mg injetável - Crohn)* [1, 3].
+  * *Infliximabe, Adalimumabe e Certolizumabe* [1, 3].
+* **Colangite Biliar Primária (K74.3) e Hepatite Autoimune (K75.4):**
+  * *Ácido Ursodesoxicólico (50 mg, 150 mg e 300 mg comprimido)* [1, 3].
+  * *Azatioprina (50 mg comprimido)* [1, 3].
+* **Doença de Wilson (E83.0):**
+  * *Penicilamina (250 mg cápsula)* [1, 3] e *Dicloridrato de Trientina (250 mg cápsula)* [1, 3].
+
+---
+
+### 6. NEFROLOGIA, METABOLISMO ÓSSEO E DOENÇA CARDIOVASCULAR COMPLEXA
+
+* **Insuficiência Cardíaca com Fração Reduzida (ICFEr - I50.0 a I50.9):**
+  * *Sacubitril / Valsartana Sódica (50 mg, 100 mg e 200 mg comprimido)* [1, 3].
+  * *Dapagliflozina (10 mg comprimido)* [1, 3].
+* **Diabetes Mellitus Tipo 2 com Alto Risco Cardiovascular / DRC (E11.2 a E11.9, N18):**
+  * *Dapagliflozina (10 mg comprimido)* [1, 3].
+* **Distúrbio Mineral e Ósseo na Doença Renal Crônica (DMO-DRC - N18 e N25.0):**
+  * *Calcitriol (0,25 mcg cápsula)* [1, 3].
+  * *Paricalcitol (5 mcg/mL solução injetável)* [1, 3].
+  * *Carbonato / Cloridrato de Sevelâmer (800 mg comprimido)* [1, 3].
+  * *Cinacalcete (30 mg e 60 mg comprimido)* [1, 3].
+* **Anemia na Doença Renal Crônica:**
+  * *Alfaepoetina (1.000 UI, 2.000 UI, 3.000 UI, 4.000 UI e 10.000 UI injetável)* [1, 3].
+  * *Sacarato de Óxido / Hidróxido Férrico (20 mg/mL injetável)* [1, 3].
+* **Osteoporose Grave e Doença de Paget (M80, M81, M88):**
+  * *Ácido Zoledrônico (5 mg/100 mL infusão)* [1, 3].
+  * *Risedronato Sódico (35 mg comprimido)* [1, 3].
+  * *Romosozumabe (90 mg/mL injetável)* [1, 3].
+  * *Raloxifeno (60 mg comprimido)* [1, 3].
+  * *Pamidronato Dissódico (60 mg injetável)* [1, 3].
+  * *Calcitonina (200 UI/dose spray nasal)* [1, 3].
+  * *Burosumabe (10, 20, 30 mg/mL) para Raquitismo e Osteomalácia hipofosfatêmica* [1, 3].
+* **Dislipidemias Graves / Risco Pancreático (E78.0 a E78.8):**
+  * *Atorvastatina (10, 20, 40 e 80 mg comprimido)* [1, 3].
+  * *Pravastatina (10, 20 e 40 mg comprimido)* [1, 3].
+  * *Bezafibrato (200 e 400 mg), Genfibrozila (600 e 900 mg), Ciprofibrato (100 mg), Fenofibrato (200 e 250 mg) e Ácido Nicotínico (500 mg)* [1, 3].
+* **Síndrome Coronariana Aguda (Pós-stent):**
+  * *Clopidogrel (75 mg comprimido)* [1, 3].
+
+---
+
+### 7. HEMATOLOGIA E IMUNOLOGIA AVANÇADA
+
+* **Síndrome de Falência Medular e Púrpura Trombocitopênica Imune (PTI - D69.3):**
+  * *Eltrombopague (25 mg e 50 mg comprimido)* [1, 3].
+  * *Romiplostim (250 mcg/0,5 mL pó injetável)* [1, 3].
+  * *Danazol (100 mg e 200 mg cápsula)* [1, 3].
+  * *Filgrastim (300 mcg injetável)* [1, 3].
+  * *Ciclosporina e Ciclofosfamida* [1, 3].
+* **Doença Falciforme (D57.0 a D57.2):**
+  * *Hidroxiureia (100 mg comprimido e 500 mg cápsula)* [1, 3].
+  * *Alfaepoetina injetável* [1, 3].
+* **Hemoglobinúria Paroxística Noturna (D59.5):**
+  * *Eculizumabe (10 mg/mL)* [1, 3] e *Ravulizumabe (100 mg/mL)* [1, 3].
+* **Sobrecarga de Ferro Secundária (E83.1, T45.4):**
+  * *Deferasirox (125, 250 e 500 mg comprimido solúvel)* [1, 3], *Deferiprona (500 e 1.000 mg)* [1, 3] e *Desferroxamina (500 mg injetável)* [1, 3].
+* **Imunodeficiências Primárias e Imunomodulação:**
+  * *Imunoglobulina Humana (0,5 g, 1 g, 2,5 g e 5 g injetável):* Imunodeficiências primárias (D80 a D83), Guillain-Barré (G61.0), Miastenia Gravis, PTI, SIM-P/SIM-A (B34.2) e Transplante renal [1, 3].
+* **Trombofilia na Gestação:**
+  * *Enoxaparina Sódica (40 mg/0,4 mL e 60 mg/0,6 mL seringa preenchida)* [1, 3].
+
+---
+
+### 8. DERMATOLOGIA DE ALTA COMPLEXIDADE
+
+* **Psoríase em Placas Moderada a Grave (L40.0 a L40.8):**
+  * *Acitretina (10 mg e 25 mg cápsula)* [1, 3], *Calcipotriol (50 mcg/g pomada)* [1, 3], *Propionato de Clobetasol (creme e capilar)* [1, 3], *Metotrexato*, *Ciclosporina*, *Adalimumabe*, *Etanercepte*, *Infliximabe*, *Secuquinumabe*, *Ustequinumabe* e *Risanquizumabe* [1, 3].
+* **Dermatite Atópica Moderada a Grave (L20.0, L20.8):**
+  * *Ciclosporina (25, 50, 100 mg e oral)* [1, 3], *Metotrexato* [1, 3], *Tacrolimo pomada 0,3 mg/g e 1 mg/g* [1], *Mometasona pomada* [1].
+* **Acne Grave Nodulocística e Conglobata (L70.0, L70.1):**
+  * *Isotretinoína (10 mg e 20 mg cápsula)* [1, 3].
+
+---
+
+### 9. ENDOCRINOLOGIA, GINECOLOGIA E DOENÇAS RARAS / ERROS INATOS
+
+* **Puberdade Precoce Central (E22.8), Endometriose (N80) e Leiomioma Uterino (D25):**
+  * *Acetato de Gosserrelina (3,6 mg e 10,8 mg implante)* [1, 3].
+  * *Acetato de Leuprorrelina (3,75 mg, 11,25 mg e 45 mg)* [1, 3].
+  * *Triptorrelina (3,75 mg, 11,25 mg e 22,5 mg)* [1, 3].
+  * *Acetato de Ciproterona (50 mg comprimido)* [1, 3].
+* **Acromegalia (E22.0) e Hiperprolactinemia (E22.1):**
+  * *Cabergolina (0,5 mg comprimido)* [1, 3], *Octreotida (0,1 mg/mL, 10, 20 e 30 mg)* [1, 3], *Lanreotida (60, 90 e 120 mg)* [1, 3] e *Pasireotida (40 e 60 mg)* [1, 3].
+* **Deficiência de Hormônio de Crescimento e Síndrome de Turner (E23.0, Q96):**
+  * *Somatropina (4 UI, 12 UI, 15 UI, 16 UI, 18 UI, 24 UI e 30 UI injetável)* [1, 3].
+* **Insuficiência Adrenal e Hiperplasia Adrenal Congênita (E25.0, E27.1):**
+  * *Fludrocortisona (0,1 mg comprimido)* [1, 3] e *Hidrocortisona (2,5 mg, 5 mg e 10 mg cápsulas)* [1].
+* **Diabetes Insipidus Central (E23.2):**
+  * *Desmopressina (spray nasal 0,1 mg/mL e comprimidos de 0,1 mg e 0,2 mg)* [1, 3].
+* **Doenças de Depósito Lisossômico e Erros Inatos:**
+  * *Doença de Gaucher (E75.2):* Alfataliglicerase, Alfavelaglicerase, Imiglucerase e Miglustate [1, 3].
+  * *Doença de Fabry (E75.2):* Alfa-agalsidase e Beta-agalsidase [1, 3].
+  * *Doença de Pompe (E74.0):* Alfa-alglicosidase [1, 3].
+  * *Mucopolissacaridoses (MPS):* Laronidase (Tipo I - E76.0), Idursulfase (Tipo II - E76.1), Alfaelosulfase (Tipo IVA - E76.2), Galsulfase (Tipo VI - E76.2) e Alfavestronidase (Tipo VII - E76.2) [1, 3].
+  * *Fenilcetonúria (E70.0, E70.1):* Sapropterina e Fórmulas de aminoácidos isentas de fenilalanina por faixa etária [1, 3].
+  * *Deficiência de Biotinidase (E88.9):* Biotina (2,5 mg cápsula) [1, 3].
+
+---
+
+### 10. OFTALMOLOGIA (GLAUCOMA - H40.0 A H40.8, Q15.0)
+
+* *Acetazolamida 250 mg comprimido* [1, 3].
+* *Bimatoprosta 0,3 mg/mL colírio* [1, 3].
+* *Brimonidina 2 mg/mL colírio* [1, 3].
+* *Brinzolamida 10 mg/mL suspensão oftálmica* [1, 3].
+* *Dorzolamida 20 mg/mL colírio* [1, 3].
+* *Latanoprosta 0,05 mg/mL colírio* [1, 3].
+* *Pilocarpina 20 mg/mL colírio* [1, 3].
+* *Timolol 5 mg/mL (0,5%) colírio* [1, 3].
+* *Travoprosta 0,04 mg/mL colírio* [1, 3].
+
+---
+
+### 11. MEDICAMENTOS EM CUIDADOS PALIATIVOS E DOR CRÔNICA REFRATÁRIA (R52.1, R52.2)
+
+* *Codeína (30 mg comprimido e 3 mg/mL solução oral)* [1, 3].
+* *Morfina (10 mg e 30 mg comprimidos, cápsulas de liberação controlada de 30 mg e 60 mg, e 10 mg/mL solução oral)* [1, 3].
+* *Metadona (5 mg e 10 mg comprimido)* [1, 3].

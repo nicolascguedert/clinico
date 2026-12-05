@@ -1,0 +1,143 @@
+# GUIA EXAUSTIVO DA RENAME 2024: CBAF, CESAF, CEAF E FITOTERAPIA NA PRÁTICA CLÍNICA
+*Manual Clínico de Farmacoterapia Integrada do SUS: Componente Básico (Anexo I), Estratégico (Anexo II), Especializado (Anexo III), Insumos (Anexo IV) e Fitoterápicos*
+
+---
+
+### 1. ESTRUTURA GERAL DA RENAME 2024
+A Relação Nacional de Medicamentos Essenciais (RENAME 2024) [3] é o instrumento orientador da Política Nacional de Assistência Farmacêutica (PNAF) e do Uso Racional de Medicamentos no SUS [3]. O documento organiza o acesso por blocos de financiamento e responsabilidade federativa [3]:
+
+* **Anexo I – Componente Básico (CBAF):** Medicamentos para as afecções mais frequentes na Atenção Primária à Saúde (APS/UBS) [3]. Financiamento compartilhado (União, Estados e Municípios) [3].
+* **Anexo II – Componente Estratégico (CESAF):** Fármacos e insumos de programas estratégicos de controle de endemias, doenças negligenciadas, perfil epidemiológico de relevância pública e imunobiológicos [3]. Financiamento e aquisição centralizados pelo Ministério da Saúde [3].
+* **Anexo III – Componente Especializado (CEAF):** Linhas de cuidado de alta complexidade reguladas por Protocolos Clínicos e Diretrizes Terapêuticas (PCDT) [3], subdivididas nos Grupos 1A, 1B e 2 [3].
+* **Anexo IV – Relação Nacional de Insumos:** Materiais médicos, dispositivos contraceptivos, reagentes para monitoramento de diabetes e testes rápidos [3].
+* **Elenco de Fitoterápicos:** 12 plantas medicinais padronizadas para manejo na atenção primária [3].
+* **Classificação AWaRe (OMS):** Categorização dos antimicrobianos sistêmicos em *Acesso* (Access), *Alerta* (Watch) e *Reservado* (Reserve) para combater a resistência bacteriana [3].
+
+---
+
+### 2. COMPONENTE ESTRATÉGICO (CESAF - ANEXO II): MANEJO NA UBS E PONTOS DE VIGILÂNCIA
+
+O médico de família da UBS é o primeiro diagnosticador e frequentemente o responsável direto pelo acompanhamento das doenças atendidas pelo CESAF [3]:
+
+#### A. Tuberculose (ILTB e Doença Ativa)
+* **Tratamento da Tuberculose Ativa Sensível (Esquema Básico Adulto - RHZE):**
+  * *Medicamento Combinado:* Rifampicina 150 mg + Isoniazida 75 mg + Pirazinamida 400 mg + Cloridrato de Etambutol 275 mg (comprimido 4 em 1) [3].
+  * *Fase Intensiva (2 meses):* 4 comprimidos em dose única diária em jejum [3].
+  * *Fase de Manutenção (4 meses):* Rifampicina + Isoniazida (300/150 mg ou 150/75 mg) [3].
+  * *Formulações Pediátricas Dispersíveis:* RHZ dispersível (75/50/150 mg) e RH dispersível (75/50 mg) [3].
+* **Tratamento da Infecção Latente da Tuberculose (ILTB):**
+  * *Esquema Ultracurto (3HP):* Rifapentina 300 mg + Isoniazida 300 mg (1 dose semanal por 12 semanas) [3].
+  * *Esquema Alternativo:* Isoniazida pura (100 mg ou 300 mg) por 6 a 9 meses [3].
+  * *Rifapentina 150 mg isolada:* Tratamento de ILTB em esquemas específicos [3].
+* **Tuberculose Multirresistente (TB-MDR):**
+  * *Manejo Especializado/Referência Terciária:* Bedaquilina 100 mg [3], Pretomanida 200 mg [3], Delamanida 50 mg [3], Linezolida 600 mg [3], Terizidona 250 mg [3], Clofazimina [3], Capreomicina injetável [3], Sulfato de Amicacina [3] e Sulfato de Estreptomicina [3].
+
+#### B. Hanseníase
+* **Poliquimioterapia Única (PQT-U):** Dispensada em cartelas/blísteres mensais supervisionados e doses diárias autoadministradas [3]:
+  * *Rifampicina (cápsula 150 mg e 300 mg):* Dose mensal supervisionada [3].
+  * *Dapsona (comprimido 50 mg e 100 mg):* Uso diário autoadministrado [3].
+  * *Clofazimina (cápsula 50 mg e 100 mg):* Dose mensal supervisionada + doses diárias autoadministradas [3].
+* **Reações Hansênicas (Eritema Nodoso Hansênico - ENH):**
+  * *Talidomida 100 mg [3]:* Medicamento estratégico de controle especial estrito, não teratogênico em homens/mulheres sem potencial reprodutivo, indicado para reação tipo 2 (ENH) grave e neurites refratárias [3].
+  * *Prednisona (5 mg e 20 mg) [3]:* Controle de reação tipo 1 (reversa) e neurite aguda na UBS.
+
+#### C. Infecções Sexualmente Transmissíveis (IST), HIV/Aids e Profilaxias
+* **Terapia Antirretroviral de 1ª Linha (TARV Adulto):**
+  * *Dose Fixa Combinada:* Tenofovir (TDF) 300 mg + Lamivudina (3TC) 300 mg [3] + Dolutegravir (DTG) 50 mg [3].
+  * *Associação em Dose Fixa Única (ADF):* Dolutegravir sódico 50 mg + Lamivudina 300 mg [3].
+* **Profilaxia Pré-Exposição (PrEP):**
+  * Fumarato de Tenofovir Desoproxila 300 mg + Entricitabina 200 mg (TDF/FTC) em uso contínuo ou sob demanda [3].
+* **Profilaxia Pós-Exposição (PEP - Emergência na UBS até 72h do evento):**
+  * TDF 300 mg + 3TC 300 mg (comprimido coformulado) associado a Dolutegravir 50 mg por 28 dias ininterruptos [3].
+* **Outros Antirretrovirais Estratégicos:**
+  * Efavirenz (600 mg e solução oral) [3], Darunavir (75, 150, 600 e 800 mg) [3], Ritonavir 100 mg [3], Raltegravir (100 mg mastigável/granulado e 400 mg) [3], Atazanavir 300 mg [3], Lopinavir + Ritonavir [3], Nevirapina [3], Etravirina [3], Maraviroque [3], Zidovudina (AZT) [3], Fostensavir 600 mg (para pacientes multirresistentes) [3] e Tenofovir Alafenamida (TAF) 25 mg [3].
+
+#### D. Hepatites Virais B e C
+* **Hepatite C Crônica (Tratamento Curativo Pangenotípico com Antivirais de Ação Direta - DAA):**
+  * *Sofosbuvir 400 mg + Velpatasvir 100 mg (SOF/VEL):* Esquema de 12 semanas pangenotípico [3].
+  * *Glecaprevir 100 mg + Pibrentasvir 40 mg:* Esquema de 8 a 12 semanas [3].
+  * *Ledipasvir + Sofosbuvir (90/100 mg):* Genótipo 1 [3].
+  * *Daclatasvir (30 e 60 mg):* Esquemas associados [3].
+  * *Sofosbuvir + Velpatasvir + Voxilaprevir (SOF/VEL/VOX):* Terapia de resgate para falhas prévias a DAAs [3].
+* **Hepatite B Crônica:**
+  * *Entecavir (0,5 mg e 1 mg):* Análogo de nucleosídeo de barreira genética elevada [3].
+  * *Tenofovir Desoproxila 300 mg:* Opção de primeira escolha, inclusive em gestantes com alta carga viral [3].
+
+#### E. Endemias, Doenças Tropicais Negligenciadas e Parasitoses
+* **Doença de Chagas:** Benznidazol (12,5 mg e 100 mg) de 1ª linha [3]; Nifurtimox 120 mg como alternativa terapêutica [3].
+* **Leishmanioses (Tegumentar e Visceral):**
+  * *Antimoniato de Meglumina 300 mg/mL injetável:* Primeira escolha na leishmaniose cutânea/mucosa [3].
+  * *Anfotericina B Lipossomal 50 mg injetável:* De escolha na leishmaniose visceral grave, gestantes, idosos e imunossuprimidos [3].
+  * *Miltefosina (10 mg e 50 mg cápsulas):* Droga oral para leishmaniose tegumentar [3].
+* **Malária:**
+  * *Plasmodium falciparum:* Arteméter + Lumefantrina (20/120 mg) [3] ou Artesunato + Mefloquina [3].
+  * *Plasmodium vivax:* Cloroquina [3] associada a Difosfato de Primaquina (5 e 15 mg) [3] ou dose única de Succinato de Tafenoquina 150 mg [3] (condicionada à dosagem prévia da atividade enzimática de G6PD via teste rápido) [3].
+* **Toxoplasmose na Gestação e Congênita:**
+  * *Espiramicina 1.500.000 UI:* Prevenção de transmissão fetal na infecção materna aguda precoce [3].
+  * *Esquema Tríplice (Feto acometido / Infecção fetal confirmada):* Sulfadiazina 500 mg [3] + Pirimetamina 25 mg [3] + Ácido Folínico 15 mg (para prevenir aplasia medular) [3].
+* **Micoses Sistêmicas e Oportunistas:**
+  * Anfotericina B (lipídica, lipossomal e desoxicolato) [3], Anidulafungina 100 mg [3], Voriconazol (200 mg oral e injetável) [3], Flucitosina 500 mg [3], Itraconazol [3] e Sulfato de Isavuconazônio [3].
+* **Esquistossomose e Filariose:** Praziquantel 600 mg [3], Oxamniquina [3] e Citrato de Dietilcarbamazina 50 mg [3].
+
+#### F. Tabagismo (Programa Nacional de Controle do Tabagismo)
+* **Terapia de Reposição de Nicotina (TRN):** Adesivos transdérmicos (7 mg, 14 mg e 21 mg) associados a formas de alívio rápido (goma de mascar 2 mg e pastilha 2 mg) [3].
+* **Farmacoterapia Oral:** Cloridrato de Bupropiona 150 mg de liberação prolongada [3].
+
+#### G. Soros Heterólogos e Imunoglobulinas para Acidentes e Toxinas
+Todos do CESAF [3], mantidos em estoques hospitalares/UPAs ou polos estratégicos da rede de urgência:
+* Soro Antibotrópico (jararaca) [3], Soro Anticrotálico (cascavel) [3], Soro Antibotrópico-Crotálico [3], Soro Antibotrópico-Laquético (surucucu) [3], Soro Antielapídico (coral verdadeira) [3], Soro Antiescorpiônico [3], Soro Antiaracnídico (Loxosceles, Phoneutria e Tityus) [3], Soro Antiloxoscélico [3], Soro Antilonômico (taturana *Lonomia*) [3], Soro Antirrábico e Imunoglobulina Antirrábica humana [3], Soro Antitetânico e Imunoglobulina Antitetânica humana [3], Soro Antidiftérico [3] e Soro Antibotulínico AB bivalente [3].
+
+---
+
+### 3. FITOTERÁPICOS DA RENAME (ANEXO DE PLANTAS MEDICINAIS NO SUS)
+A RENAME 2024 padroniza 12 espécies vegetais fitoterápicas para dispensação e prescrição na Atenção Primária [3]:
+
+1. **Alcachofra (*Cynara scolymus* L.):** Cápsula, comprimido, solução e tintura. Indicada para dispepsia não ulcerosa e suporte em hipercolesterolemia leve [3].
+2. **Aroeira (*Schinus terebinthifolia* Raddi):** Gel e óvulo vaginal. Indicada para cervicites inflamatórias e vaginose associada [3].
+3. **Babosa (*Aloe vera* Burm. f.):** Gel e creme fresco (10-70%). Cicatrizante e anti-inflamatório cutâneo em queimaduras solares e dermatites [3].
+4. **Cáscara-Sagrada (*Rhamnus purshiana*):** Cápsula e tintura. Laxativo antracênico de contato para constipação ocasional [3].
+5. **Espinheira-Santa (*Maytenus ilicifolia* / *Monteverdia ilicifolia*):** Cápsula, tintura, suspensão e emulsão oral. Gastrite, úlcera péptica e dispepsia epigástrica [3].
+6. **Garra-do-Diabo (*Harpagophytum procumbens*):** Cápsula, comprimido e comprimido de liberação retardada. Anti-inflamatório para osteoartrite de joelho/quadril e lombalgia crônica [3].
+7. **Guaco (*Mikania glomerata* Spreng.):** Xarope, tintura e solução oral. Expectorante e broncodilatador leve em afecções respiratórias superiores [3].
+8. **Hortelã (*Mentha x piperita* L.):** Cápsula gastro-resistente. Antiespasmódico em Síndrome do Intestino Irritável e flatulência dolorosa [3].
+9. **Isoflavona-de-Soja (*Glycine max*):** Cápsula e comprimido. Alívio de sintomas vasomotores (fogachos e ondas de calor) no climatério [3].
+10. **Plantago (*Plantago ovata*):** Pó para dispersão, granulado e pó efervescente. Fonte de fibras solúveis (psyllium) para constipação intestinal funcional e regulação do trânsito entérico [3].
+11. **Salgueiro (*Salix alba* L.):** Comprimido, elixir e solução oral (rico em salicina). Analgésico e antipirético fitoterápico para cefaleia leve e dor osteomuscular [3].
+12. **Unha-de-Gato (*Uncaria tomentosa*):** Cápsula, comprimido e gel. Imunomodulador e coadjuvante no manejo de osteoartrite e dores articulares crônicas [3].
+
+---
+
+### 4. INSUMOS DA ATENÇÃO BÁSICA E ESTRATÉGICA (ANEXO IV)
+
+* **Monitoramento e Aplicação de Insulinas:** Tiras reagentes de medida de glicemia capilar, lancetas de punção digital, seringas descartáveis com agulha acoplada e agulhas para canetas aplicadoras [3].
+* **Planejamento Familiar e Saúde Reprodutiva:** Dispositivo Intrauterino (DIU) de Cobre modelo T 380 mm², diafragmas de silicone com diâmetros de 60 mm a 85 mm, preservativos masculinos (tamanhos 49 mm e 52 mm) e preservativos femininos [3].
+* **Testagem Rápida e Diagnóstico na APS:** Teste quantitativo rápido para atividade de G6PD (para prescrição de tafenoquina na malária) [3] e teste tuberculínico PPD (Derivado Proteico Purificado para triagem de ILTB) [3].
+* **Antissepsia e Diluentes:** Água para injetáveis (frascos de 5, 10, 100 e 500 mL), álcool etílico 70% (gel e solução), hipoclorito de sódio (1% e 2,5%) e iodopovidona tópica [3].
+
+---
+
+### 5. CLASSIFICAÇÃO AWaRe DA OMS NA RENAME 2024
+Implementada para orientar a prescrição racional de antimicrobianos e frear cepas resistentes no território nacional [3]:
+
+| Categoria | Definição e Papel Clínico | Exemplos na RENAME 2024 |
+| :--- | :--- | :--- |
+| **Acesso (Access)** | 1ª ou 2ª escolha para as infecções comunitárias mais comuns. Alta eficácia terapêutica e menor potencial de induzir resistência. Devem estar amplamente disponíveis na UBS [3]. | Amoxicilina, Amoxicilina + Clavulanato, Benzilpenicilina Benzatina, Cefalexina, Doxiciclina, Metronidazol, Nitrofurantoína, Sulfametoxazol + Trimetoprima, Fenoximetilpenicilina [3]. |
+| **Alerta (Watch)** | Antibióticos com maior risco de toxicidade ou de gerar seleção bacteriana resistente. Indicados para síndromes clínicas específicas ou germes identificados, sob monitoramento restrito [3]. | Azitromicina, Claritromicina, Ciprofloxacino, Levofloxacino, Ceftriaxona, Cefotaxima, Tobramicina, Rifampicina [3]. |
+| **Reservado (Reserve)** | Fármacos de último recurso clínico para patógenos multirresistentes confirmados. Manejo estritamente hospitalar e especializado [3]. | Linezolida oral e injetável [3]. |
+
+---
+
+### 6. MATRIZ BIDIRECIONAL CLÍNICA: FÁRMACO ➔ DOENÇA ➔ FLUXO NA UBS
+
+| Medicamento Encontrado | Doença de Base Subjacente | Conduta e Fluxo na Rede SUS |
+| :--- | :--- | :--- |
+| **RHZE 4 em 1** (Rifampicina + Isoniazida + Pirazinamida + Etambutol) | Tuberculose pulmonar ou extrapulmonar ativa sensível [3] | Notificação compulsória no SINAN, tratamento diretamente observado (TDO) na UBS, pesquisa de contatos domiciliares [3]. |
+| **Rifapentina + Isoniazida (3HP)** | Infecção Latente da Tuberculose (ILTB) com teste PPD positivo ou IGRA reagente [3] | Acompanhamento ambulatorial na UBS (1 tomada semanal por 12 semanas) [3]. |
+| **Dapsona + Clofazimina + Rifampicina (PQT-U)** | Hanseníase paucibacilar ou multibacilar [3] | Acompanhamento e dose mensal supervisionada na UBS, avaliação neurológica e de incapacidades físicas, vigilância de reações hansênicas [3]. |
+| **Tenofovir + Lamivudina + Dolutegravir (TLD)** | Infecção pelo HIV/Aids [3] ou PEP pós-exposição de risco recente | Manutenção clínica, contagem semestral de linfócitos T-CD4+ e Carga Viral, triagem de comorbidades metabólicas [3]. |
+| **Tenofovir + Entricitabina (TDF/FTC)** | Uso profilático contínuo para prevenção de infecção por HIV (PrEP) [3] | Acompanhamento trimestral na UBS com testagem de HIV, sífilis, hepatites e dosagem de creatinina sérica [3]. |
+| **Sofosbuvir + Velpatasvir** | Hepatite C Crônica em qualquer genótipo [3] | Tratamento de 12 semanas com avaliação de Resposta Virológica Sustentada (RVS) após 12 a 24 semanas do término [3]. |
+| **Entecavir** | Hepatite B Crônica ativa com replicação viral e fibrose [3] | Monitoramento regular de função hepática, alfa-fetoproteína e rastreio de carcinoma hepatocelular [3]. |
+| **Benznidazol** | Doença de Chagas (fase aguda congênita/vetorial ou crônica recente) [3] | Monitoramento de toxicidade cutânea, neuropatia periférica e avaliação de ECG periódico [3]. |
+| **Bupropiona + Adesivos de Nicotina** | Dependência química de Nicotina / Tabagismo [3] | Inserção do paciente nos grupos de cessação de tabagismo da UBS com suporte cognitivo-comportamental [3]. |
+| **Talidomida** | Eritema Nodoso Hansênico grave, Doença do Enxerto contra Hospedeiro ou LES cutâneo resistente [1, 3] | Controle restrito sob Termo de Consentimento Livre e Esclarecido; estritamente contraindicada em mulheres com potencial reprodutivo [1, 3]. |

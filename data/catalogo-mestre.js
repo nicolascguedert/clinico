@@ -15,7 +15,7 @@ import { normalizarAtivo, normalizarMedicamento } from './schema-ubs.js';
 import { REMUME_TUBARAO } from './remume-tubarao.js';
 import { RENAME_2024 } from './rename-2024.js';
 import { REME_CEAF_SC } from './reme-ceaf-sc.js';
-import { BULARIO_UBS } from './bulario-ubs.js';
+import { BULARIO_COMPLETO } from './bulario-completo.js';
 
 /**
  * Snapshot pré-compilado preenchido por tools/gerar-catalogo-mestre.mjs.
@@ -157,7 +157,7 @@ export function construirCatalogoMestre({
   remume = REMUME_TUBARAO,
   rename = RENAME_2024,
   ceaf = REME_CEAF_SC,
-  bulario = BULARIO_UBS
+  bulario = BULARIO_COMPLETO
 } = {}) {
   const mapa = new Map();
 
