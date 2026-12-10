@@ -4,34 +4,51 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#0f4c81" />
-  <meta name="description" content="Guia Clínico APS, Bulário REMUME/RENAME/CEAF, Auditor de Interações, Calculadoras Clínicas, Documentos SISREG, Evolução SOAP e Prescritor Limpo e-SUS PEC (v2.8)." />
-  <title>Guia Clínico & Prescritor APS • UBS v2.9</title>
-
+  <meta name="description" content="Guia Clínico do Internato: farmacoterapia bidirecional (doença ↔ fármaco), compêndio de doenças, classes e mecanismos, bulário, listas oficiais, calculadoras, modelos de documentos, guia de evolução SOAP, flashcards e quiz clínico interativo." />
+  <title>Guia Clínico do Internato • v3.3</title>
   <link rel="manifest" href="./manifest.json" />
   <link rel="stylesheet" href="./css/style.css" />
 </head>
 <body>
+  <!-- BARRA SUPERIOR (TOPBAR) -->
   <header class="topbar">
     <div class="topbar__brand">
-      <span class="topbar__tag">SUS • APS v2.9</span>
-      <h1>Guia Clínico & Prescritor UBS</h1>
+      <span class="topbar__tag">Ciclo clínico • v3.3</span>
+      <h1>Guia Clínico do Internato</h1>
     </div>
 
+    <!-- Gatilho de Busca Global (Spotlight) -->
+    <button id="btn-open-busca" class="topbar__search-trigger" type="button" title="Busca rápida em todo o guia (Ctrl+K)">
+      <span aria-hidden="true">🔍</span>
+      <span class="topbar__search-text">Buscar fármaco, doença ou calculadora...</span>
+      <kbd class="topbar__search-kbd">Ctrl K</kbd>
+    </button>
+
     <div class="topbar__status">
+      <!-- Alternador de Tema Escuro / Claro -->
+      <button id="theme-toggle-btn" class="topbar__icon-btn" type="button" aria-label="Alternar tema claro e escuro" title="Alternar tema">
+        <span id="theme-icon" aria-hidden="true">🌙</span>
+      </button>
+
+      <!-- Badge de Conectividade -->
       <span id="network-badge" class="status-pill status-pill--online" aria-live="polite">
         Online
       </span>
-      <button id="btn-install-pwa" class="btn btn--ghost hidden" type="button">
-        Instalar App
+
+      <!-- Botão de Instalação PWA -->
+      <button id="btn-install-pwa" class="btn btn--ghost hidden" type="button" title="Instalar aplicativo no dispositivo">
+        📥 Instalar App
       </button>
     </div>
   </header>
 
+  <!-- BANNER DE ATUALIZAÇÃO DO SERVICE WORKER -->
   <div id="sw-update-banner" class="update-banner hidden" role="region" aria-label="Atualização disponível">
-    <span>Nova versão do guia clínico disponível offline.</span>
+    <span>Nova versão do Guia Clínico disponível offline.</span>
     <button id="btn-reload-sw" class="btn btn--sm btn--primary" type="button">Atualizar agora</button>
   </div>
 
+  <!-- NAVEGAÇÃO POR ABAS -->
   <nav class="tabs" role="tablist" aria-label="Módulos do sistema">
     <div class="tabs__grupo" role="group" aria-label="Consulta">
       <span class="tabs__rotulo">Consulta</span>
@@ -39,22 +56,19 @@
         <span class="tab-btn__ico" aria-hidden="true">🔁</span> Farmacoterapia
       </button>
       <button class="tab-btn" role="tab" aria-selected="false" data-tab="protocolos" type="button">
-        <span class="tab-btn__ico" aria-hidden="true">📋</span> Protocolos APS
+        <span class="tab-btn__ico" aria-hidden="true">📋</span> Esquemas APS
       </button>
       <button class="tab-btn" role="tab" aria-selected="false" data-tab="bulario" type="button">
         <span class="tab-btn__ico" aria-hidden="true">📖</span> Bulário Clínico
       </button>
       <button class="tab-btn" role="tab" aria-selected="false" data-tab="listas" type="button">
-        <span class="tab-btn__ico" aria-hidden="true">🏛️</span> Listas SUS
-      </button>
-      <button class="tab-btn" role="tab" aria-selected="false" data-tab="guias" type="button">
-        <span class="tab-btn__ico" aria-hidden="true">📚</span> Guias SUS
+        <span class="tab-btn__ico" aria-hidden="true">🏛️</span> Listas oficiais
       </button>
     </div>
     <div class="tabs__grupo" role="group" aria-label="Prática">
       <span class="tabs__rotulo">Prática</span>
       <button class="tab-btn tab-btn--rx" role="tab" aria-selected="false" data-tab="prescricao" type="button">
-        <span class="tab-btn__ico" aria-hidden="true">✍️</span> Prescritor e-SUS
+        <span class="tab-btn__ico" aria-hidden="true">✍️</span> Prescrição
         <span id="rx-count-badge" class="counter-pill">0</span>
         <span id="rx-risk-dot" class="risk-dot hidden" title="Interação medicamentosa detectada">!</span>
       </button>
@@ -62,27 +76,33 @@
         <span class="tab-btn__ico" aria-hidden="true">🧮</span> Calculadoras
       </button>
       <button class="tab-btn" role="tab" aria-selected="false" data-tab="documentos" type="button">
-        <span class="tab-btn__ico" aria-hidden="true">📄</span> Documentos & SISREG
+        <span class="tab-btn__ico" aria-hidden="true">📄</span> Documentos
       </button>
       <button class="tab-btn" role="tab" aria-selected="false" data-tab="soap" type="button">
-        <span class="tab-btn__ico" aria-hidden="true">📝</span> Evolução SOAP
+        <span class="tab-btn__ico" aria-hidden="true">📝</span> Como evoluir
+      </button>
+    </div>
+    <div class="tabs__grupo" role="group" aria-label="Estudo">
+      <span class="tabs__rotulo">Estudo</span>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="estudo" type="button">
+        <span class="tab-btn__ico" aria-hidden="true">🎓</span> Modo Estudo
       </button>
     </div>
   </nav>
 
+  <!-- CONTEÚDO PRINCIPAL -->
   <main class="container">
-    <!-- ABA: FARMACOTERAPIA BIDIRECIONAL (doença <-> remédio <-> sacola) -->
+    <!-- ABA: FARMACOTERAPIA BIDIRECIONAL -->
     <section id="panel-farmaco" class="tab-panel is-active" role="tabpanel">
       <div id="farmaco-root"></div>
     </section>
 
-    <!-- ABA: GUIAS SUS (RENAME / CEAF) -->
-    <section id="panel-guias" class="tab-panel hidden" role="tabpanel">
-      <div id="guias-root"></div>
-    </section>
-
-    <!-- ABA 1: PROTOCOLOS CLÍNICOS -->
+    <!-- ABA: PROTOCOLOS CLÍNICOS -->
     <section id="panel-protocolos" class="tab-panel hidden" role="tabpanel">
+      <div class="info-banner">
+        <strong><span data-conta="protocolos">12</span> esquemas prontos</strong> para prescrição (com botão <em>+ Prescrever</em>). Para estudar qualquer doença e <strong>como os fármacos atuam</strong> em cada uma (<span data-conta="doencas">100+</span> doenças), use
+        <button type="button" class="btn btn--sm btn--primary" data-ir-aba="farmaco">Farmacoterapia</button>.
+      </div>
       <div class="toolbar">
         <input
           id="doenca-search"
@@ -99,8 +119,13 @@
       <div id="doencas-list" class="cards-stack"></div>
     </section>
 
-    <!-- ABA 2: BULÁRIO CLÍNICO -->
+    <!-- ABA: BULÁRIO CLÍNICO -->
     <section id="panel-bulario" class="tab-panel hidden" role="tabpanel">
+      <div class="info-banner">
+        Esta aba reúne as <strong><span data-conta="bulario">47</span> fichas clínicas completas</strong> (bula resumida com posologia, contraindicações e efeitos adversos). O app conhece <strong><span data-conta="farmacos">385</span> fármacos</strong>: os demais têm ficha unificada na
+        <button type="button" class="btn btn--sm btn--primary" data-ir-aba="farmaco">Farmacoterapia</button>
+        (mecanismo, doenças, interações e link da bula oficial).
+      </div>
       <div class="toolbar">
         <input
           id="bulario-search"
@@ -114,7 +139,7 @@
         </select>
         <select id="bulario-filtro-especial" class="select-filter" aria-label="Filtrar por lista ou controle">
           <option value="">Todas as listas / filtros</option>
-          <option value="remume">REMUME Tubarão</option>
+          <option value="remume">REMUME (lista municipal)</option>
           <option value="fp">Farmácia Popular</option>
           <option value="344">Portaria 344/98</option>
           <option value="antibiotico">Antimicrobianos e antiparasitários</option>
@@ -124,34 +149,61 @@
       <div id="bulario-list" class="cards-grid"></div>
     </section>
 
-    <!-- ABA 3: LISTAS OFICIAIS -->
+    <!-- ABA: LISTAS OFICIAIS -->
     <section id="panel-listas" class="tab-panel hidden" role="tabpanel">
       <div id="listas-oficiais-root"></div>
     </section>
 
-    <!-- ABA 4: PRESCRITOR LIMPO e-SUS PEC + INTERAÇÕES -->
+    <!-- ABA: PRESCRITOR e-SUS PEC + INTERAÇÕES -->
     <section id="panel-prescricao" class="tab-panel hidden" role="tabpanel">
       <div id="rx-root"></div>
     </section>
 
-    <!-- ABA 5: CALCULADORAS CLÍNICAS BEIRA-LEITO -->
+    <!-- ABA: CALCULADORAS CLÍNICAS (9 MÓDULOS) -->
     <section id="panel-calculadoras" class="tab-panel hidden" role="tabpanel">
       <div id="calculadoras-root"></div>
     </section>
 
-    <!-- ABA 6: DOCUMENTOS CLÍNICOS, SISREG & EXAMES APS -->
+    <!-- ABA: DOCUMENTOS CLÍNICOS E SISREG -->
     <section id="panel-documentos" class="tab-panel hidden" role="tabpanel">
       <div id="documentos-root"></div>
     </section>
 
-    <!-- ABA 7: EVOLUÇÃO CLÍNICA SOAP & INTEGRADOR e-SUS PEC -->
+    <!-- ABA: EVOLUÇÃO CLÍNICA SOAP -->
     <section id="panel-soap" class="tab-panel hidden" role="tabpanel">
       <div id="soap-root"></div>
     </section>
+
+    <!-- ABA: MODO ESTUDO -->
+    <section id="panel-estudo" class="tab-panel hidden" role="tabpanel">
+      <div id="estudo-root"></div>
+    </section>
   </main>
 
-  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <!-- MODAL DE BUSCA GLOBAL UNIFICADA (SPOTLIGHT / CTRL+K) -->
+  <div id="modal-busca-global" class="spotlight-backdrop hidden" role="dialog" aria-modal="true" aria-label="Busca global no Guia Clínico">
+    <div class="spotlight-dialog">
+      <div class="spotlight-header">
+        <span class="spotlight-ico" aria-hidden="true">🔍</span>
+        <input
+          id="spotlight-input"
+          class="spotlight-input"
+          type="search"
+          placeholder="Busque fármacos, agravos, calculadoras (ex: curb, amoxi, diabetes, has)..."
+          autocomplete="off"
+        />
+        <button id="spotlight-btn-close" class="spotlight-close" type="button" title="Fechar busca (Esc)">✕</button>
+      </div>
+      <div class="spotlight-shortcuts-hint">
+        <span>Use <kbd>↑</kbd> <kbd>↓</kbd> para navegar</span>
+        <span><kbd>Enter</kbd> para abrir</span>
+        <span><kbd>Esc</kbd> para fechar</span>
+      </div>
+      <div id="spotlight-results" class="spotlight-results-list"></div>
+    </div>
+  </div>
 
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
   <script type="module" src="./js/app.js"></script>
 </body>
 </html>

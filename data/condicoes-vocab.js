@@ -37,6 +37,7 @@ export const CONDICOES_VOCAB = [
   { id: 'tev', nome: 'Tromboembolismo venoso / anticoagulação', area: 'Cardiovascular', a: ['tromboembolismo', '\\btvp\\b', '\\btep\\b', 'trombose', 'protese valvar', 'anticoagula'] },
   { id: 'edema', nome: 'Edema e sobrecarga hídrica', area: 'Cardiovascular', a: ['edema periferico', 'sobrecarga hidrica', 'retencao hidrica', 'edema agudo de pulmao'] },
   { id: 'insuficiencia-venosa', nome: 'Insuficiência venosa crônica', area: 'Cardiovascular', a: ['insuficiencia venosa', 'varizes de membros'] },
+  { id: 'hap', nome: 'Hipertensão arterial pulmonar', area: 'Cardiovascular', a: ['hipertensao arterial pulmonar', 'hipertensao pulmonar'] },
 
   // ---------------- Endócrino e Metabólico ----------------
   { id: 'dm2', nome: 'Diabetes mellitus', area: 'Endócrino e Metabólico', a: ['diabetes', '\\bdm\\s?[12]?\\b', 'pre-diabetes', 'hiperglicemia', 'hipoglicemia', 'cetoacidose'] },
@@ -45,9 +46,9 @@ export const CONDICOES_VOCAB = [
   { id: 'osteoporose', nome: 'Osteoporose', area: 'Endócrino e Metabólico', a: ['osteoporose', 'osteopenia'] },
   { id: 'sop', nome: 'Síndrome dos ovários policísticos', area: 'Endócrino e Metabólico', a: ['ovarios policisticos', '\\bsop\\b'] },
   { id: 'hipovitaminose', nome: 'Deficiências vitamínicas e minerais', area: 'Endócrino e Metabólico', a: ['hipovitaminose', 'deficiencia de vitamina', 'raquitismo', 'carencia', 'hipocalcemia', 'hipocalemia', 'hipopotassemia', 'suplementacao'] },
-  { id: 'anemia', nome: 'Anemia', area: 'Renal, Sangue e Transplante', a: ['anemia'] },
   { id: 'obesidade', nome: 'Obesidade / compulsão alimentar', area: 'Endócrino e Metabólico', a: ['obesidade', 'perda de peso', 'compulsao alimentar'] },
   { id: 'hiperprolactinemia', nome: 'Hiperprolactinemia / acromegalia', area: 'Endócrino e Metabólico', a: ['hiperprolactinemia', 'acromegalia', 'prolactinoma'] },
+  { id: 'pe-diabetico', nome: 'Pé diabético e úlceras neuropáticas', area: 'Endócrino e Metabólico', a: ['pe diabetico', 'ulcera diabetica', 'mal perfurante plantar'] },
 
   // ---------------- Respiratório e Alergia ----------------
   { id: 'asma', nome: 'Asma', area: 'Respiratório e Alergia', a: ['\\basma', 'broncoespasmo', 'crise asmatica'] },
@@ -66,7 +67,6 @@ export const CONDICOES_VOCAB = [
   { id: 'escabiose', nome: 'Escabiose e pediculose', area: 'Infecções e Parasitoses', a: ['escabiose', 'sarna', 'pediculose', 'piolho'] },
   { id: 'ist', nome: 'IST (sífilis, gonorreia, clamídia...)', area: 'Infecções e Parasitoses', a: ['sifilis', 'gonorreia', 'clamidia', '\\bist\\b', 'uretrite', 'herpes genital', 'cervicite'] },
   { id: 'herpes', nome: 'Herpes simples e zoster', area: 'Infecções e Parasitoses', a: ['herpes', 'zoster'] },
-  { id: 'vaginose', nome: 'Vaginoses e vulvovaginites', area: 'Saúde da Mulher e Urologia', a: ['vaginose', 'tricomoniase', 'vaginite', 'vulvovaginite', 'candidiase vaginal', 'colpite'] },
   { id: 'tuberculose', nome: 'Tuberculose', area: 'Infecções e Parasitoses', a: ['tuberculose', '\\biltb\\b', 'tb-mdr', 'rhze'] },
   { id: 'hanseniase', nome: 'Hanseníase', area: 'Infecções e Parasitoses', a: ['hansenia', 'eritema nodoso hansenico', '\\benh\\b'] },
   { id: 'hiv', nome: 'HIV/Aids, PrEP e PEP', area: 'Infecções e Parasitoses', a: ['\\bhiv\\b', '\\baids\\b', '\\bprep\\b', '\\bpep\\b', 'antirretroviral', 'pneumocystis'] },
@@ -77,6 +77,8 @@ export const CONDICOES_VOCAB = [
   { id: 'toxoplasmose', nome: 'Toxoplasmose', area: 'Infecções e Parasitoses', a: ['toxoplasmose'] },
   { id: 'infeccao-anaerobica', nome: 'Infecções anaeróbicas', area: 'Infecções e Parasitoses', a: ['anaerobi'] },
   { id: 'micoses-sistemicas', nome: 'Micoses sistêmicas', area: 'Infecções e Parasitoses', a: ['micoses sistemicas', 'criptococose', 'aspergilose'] },
+  { id: 'otite-externa', nome: 'Otite externa aguda', area: 'Infecções e Parasitoses', a: ['otite externa', 'ouvido de nadador', 'dor de ouvido'] },
+  { id: 'sinusite-bacteriana', nome: 'Rinossinusite bacteriana aguda', area: 'Infecções e Parasitoses', a: ['sinusite bacteriana', 'rinossinusite bacteriana', 'sinusite aguda'] },
 
   // ---------------- Gastrointestinal ----------------
   { id: 'drge-ulcera', nome: 'DRGE, gastrite e úlcera péptica', area: 'Gastrointestinal', a: ['drge', 'refluxo', 'ulcera', 'gastrite', 'dispepsia', 'pylori', 'lesao de mucosa', 'pirose', 'azia'] },
@@ -87,6 +89,8 @@ export const CONDICOES_VOCAB = [
   { id: 'sii-colica', nome: 'Síndrome do intestino irritável e cólicas', area: 'Gastrointestinal', a: ['intestino irritavel', 'colica', 'flatulencia', 'antiespasmodic'] },
   { id: 'nausea-vomito', nome: 'Náuseas e vômitos', area: 'Gastrointestinal', a: ['nausea', 'vomito', 'emese', 'antiemetic', 'cinetose'] },
   { id: 'hepatite-autoimune', nome: 'Hepatite autoimune e colangite biliar', area: 'Gastrointestinal', a: ['hepatite autoimune', 'colangite biliar'] },
+  { id: 'esteatose-hepatica', nome: 'Doença hepática esteatótica (MASLD)', area: 'Gastrointestinal', a: ['esteatose', 'figado gorduroso', 'masld', 'nash', 'esteatoepatite'] },
+  { id: 'hemorroidas', nome: 'Doença hemorroidária e fissura anal', area: 'Gastrointestinal', a: ['hemorroida', 'fissura anal', 'plicoma', 'trombose hemorroidaria'] },
 
   // ---------------- Saúde Mental ----------------
   { id: 'depressao', nome: 'Depressão', area: 'Saúde Mental', a: ['depress'] },
@@ -108,6 +112,8 @@ export const CONDICOES_VOCAB = [
   { id: 'esclerose-multipla', nome: 'Esclerose múltipla e doenças neurodegenerativas', area: 'Neurologia', a: ['esclerose multipla', 'esclerose lateral', '\\bela\\b', 'miastenia', 'atrofia muscular espinhal'] },
   { id: 'tremor', nome: 'Tremor essencial e tiques', area: 'Neurologia', a: ['tremor', 'tourette', 'tique'] },
   { id: 'vertigem', nome: 'Vertigem e labirintopatias', area: 'Neurologia', a: ['vertigem', 'labirint', 'tontura'] },
+  { id: 'cefaleia-tensional', nome: 'Cefaleia tensional', area: 'Neurologia', a: ['cefaleia tensional', 'dor de cabeca tensional', 'cefaleia em aperto'] },
+  { id: 'herpes-zoster-neuralgia', nome: 'Neuralgia pós-herpética', area: 'Neurologia', a: ['neuralgia pos-herpetica', 'dor pos-zoster', 'dor do zoster'] },
 
   // ---------------- Dor e Osteomuscular ----------------
   { id: 'dor-febre', nome: 'Dor e febre', area: 'Dor e Osteomuscular', a: ['analgesi', 'febre', 'antipiretic', 'antitermic', 'algic', 'dor leve', 'dor aguda', 'dor moderada', 'dores ', 'dor e febre', 'dor de cabeca', 'alivio da dor', 'dor pos-operatoria', 'colicas'] },
@@ -123,19 +129,24 @@ export const CONDICOES_VOCAB = [
   { id: 'doencas-autoimunes-outras', nome: 'Outras doenças autoimunes (miopatias, esclerose sistêmica...)', area: 'Reumatologia e Imunologia', a: ['miopatia', 'dermatomiosite', 'esclerose sistemica', 'vasculite', 'sjogren', 'uveite'] },
 
   // ---------------- Saúde da Mulher e Urologia ----------------
+  { id: 'vaginose', nome: 'Vaginoses e vulvovaginites', area: 'Saúde da Mulher e Urologia', a: ['vaginose', 'tricomoniase', 'vaginite', 'vulvovaginite', 'candidiase vaginal', 'colpite'] },
   { id: 'gestacao', nome: 'Gestação e pré-natal', area: 'Saúde da Mulher e Urologia', a: ['gestacao', 'gestante', 'pre-natal', 'prenatal', 'pre-eclampsia', 'preeclampsia', 'eclampsia', 'defeitos do tubo neural', 'puerperio'] },
   { id: 'contracepcao', nome: 'Contracepção e planejamento familiar', area: 'Saúde da Mulher e Urologia', a: ['contracep', 'planejamento familiar', 'anticoncepcional'] },
   { id: 'climaterio', nome: 'Climatério e menopausa', area: 'Saúde da Mulher e Urologia', a: ['climaterio', 'menopausa', 'fogachos', 'sintomas vasomotores', 'terapia hormonal'] },
   { id: 'sangramento-uterino', nome: 'Sangramento uterino e alterações menstruais', area: 'Saúde da Mulher e Urologia', a: ['sangramento uterino', 'menorragia', 'amenorreia', 'endometriose', 'dismenorreia', 'hemorragia pos-parto', 'hemorragia puerperal'] },
   { id: 'hpb', nome: 'Hiperplasia prostática benigna', area: 'Saúde da Mulher e Urologia', a: ['prostatica', '\\bhpb\\b', 'prostatite'] },
   { id: 'disfuncao-eretil', nome: 'Disfunção erétil / hipertensão pulmonar', area: 'Saúde da Mulher e Urologia', a: ['disfuncao eretil'] },
-  { id: 'hap', nome: 'Hipertensão arterial pulmonar', area: 'Cardiovascular', a: ['hipertensao arterial pulmonar', 'hipertensao pulmonar'] },
   { id: 'incontinencia', nome: 'Bexiga hiperativa e incontinência', area: 'Saúde da Mulher e Urologia', a: ['bexiga hiperativa', 'incontinencia urinaria', 'enurese'] },
+  { id: 'mastite', nome: 'Mastite puerperal e abscesso mamário', area: 'Saúde da Mulher e Urologia', a: ['mastite', 'abscesso mamario', 'ingurgitamento mamario', 'fissura mamilar'] },
+  { id: 'dismenorreia', nome: 'Dismenorreia e cólica menstrual', area: 'Saúde da Mulher e Urologia', a: ['dismenorreia', 'colica menstrual', 'dor pelvica catamenial'] },
+  { id: 'prostatite', nome: 'Prostatite aguda e crônica', area: 'Saúde da Mulher e Urologia', a: ['prostatite', 'dor prostatica', 'prostatodinia'] },
 
   // ---------------- Renal, Sangue e Transplante ----------------
+  { id: 'anemia', nome: 'Anemia', area: 'Renal, Sangue e Transplante', a: ['anemia'] },
   { id: 'drc', nome: 'Doença renal crônica', area: 'Renal, Sangue e Transplante', a: ['doenca renal cronica', '\\bdrc\\b', 'nefropatia', 'sindrome nefrotica', 'dmo-drc', 'hiperfosfatemia', 'hiperparatireoidismo'] },
   { id: 'transplante', nome: 'Transplante e imunossupressão', area: 'Renal, Sangue e Transplante', a: ['transplante', 'rejeicao'] },
   { id: 'hematologia-outras', nome: 'Doenças hematológicas (PTI, aplasia, hemofilia...)', area: 'Renal, Sangue e Transplante', a: ['\\bpti\\b', 'falencia medular', 'anemia aplastica', 'hemofilia', 'anemia falciforme', 'talassemia', 'neutropenia'] },
+  { id: 'litiase-urinaria', nome: 'Nefrolitíase e cólica nefrética', area: 'Renal, Sangue e Transplante', a: ['litiase', 'calculo renal', 'colica nefretica', 'nefrolitiase', 'calculo ureteral'] },
 
   // ---------------- Pele e Olhos ----------------
   { id: 'dermatite', nome: 'Dermatites e eczemas', area: 'Pele e Olhos', a: ['dermatite', 'eczema', 'dermatoses', 'dermatose'] },
@@ -143,5 +154,6 @@ export const CONDICOES_VOCAB = [
   { id: 'queimaduras-feridas', nome: 'Queimaduras, feridas e antissepsia', area: 'Pele e Olhos', a: ['queimadura', 'cicatriz', 'ferida', 'antissepsia', 'antisseptico', 'curativo', 'ulceras de pressao'] },
   { id: 'glaucoma', nome: 'Glaucoma e hipertensão ocular', area: 'Pele e Olhos', a: ['glaucoma', 'hipertensao ocular'] },
   { id: 'conjuntivite', nome: 'Conjuntivite e olho seco', area: 'Pele e Olhos', a: ['conjuntivite', 'olho seco', 'ceratoconjuntivite'] },
-  { id: 'dermatoses-graves', nome: 'Dermatoses graves (psoríase, vitiligo, pênfigo...)', area: 'Pele e Olhos', a: ['vitiligo', 'penfigo', 'hidradenite', 'dermatite atopica grave', 'ictiose'] }
+  { id: 'dermatoses-graves', nome: 'Dermatoses graves (psoríase, vitiligo, pênfigo...)', area: 'Pele e Olhos', a: ['vitiligo', 'penfigo', 'hidradenite', 'dermatite atopica grave', 'ictiose'] },
+  { id: 'dermatite-seborreica', nome: 'Dermatite seborreica', area: 'Pele e Olhos', a: ['dermatite seborreica', 'caspa', 'crosta lactea'] }
 ];

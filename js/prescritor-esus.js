@@ -4,7 +4,7 @@
  */
 
 import { BULARIO_COMPLETO } from '../data/bulario-completo.js';
-import { analisarInteracoesPrescricao } from './interacoes-stabilis.js';
+import { analisarInteracoesPrescricao, PERFIS_PACIENTE } from './interacoes-stabilis.js';
 
 const STORAGE_KEY_ITENS = 'guia_ubs_prescricao_itens_v25';
 const STORAGE_KEY_CTX = 'guia_ubs_prescricao_ctx_v25';
@@ -68,13 +68,7 @@ export class PrescritorEsus {
   }
 
   #carregarContextoSalvo() {
-    const padrao = {
-      gestante: false,
-      idoso: false,
-      clCrMenor30: false,
-      alergiaPenicilina: false,
-      alergiaAine: false
-    };
+    const padrao = Object.fromEntries(PERFIS_PACIENTE.map((p) => [p.key, false]));
     try {
       const raw = sessionStorage.getItem(STORAGE_KEY_CTX);
       return raw ? { ...padrao, ...JSON.parse(raw) } : padrao;
@@ -134,7 +128,7 @@ export class PrescritorEsus {
         opcoes.orientacoesCustom ||
         payload.orientacoes ||
         (Array.isArray(med?.orientacoesPaciente) ? med.orientacoesPaciente.join(' ') : ''),
-      fonte: opcoes.origem || payload.fonte || med?.lista || 'REMUME Tubarão',
+      fonte: opcoes.origem || payload.fonte || med?.lista || 'Lista oficial',
       remumeN: payload.remumeN ?? med?.remumeN ?? null,
       portaria344: Boolean(payload.portaria344 ?? med?.portaria344),
       farmaciaPopular: Boolean(payload.farmaciaPopular ?? med?.farmaciaPopular)
@@ -151,7 +145,7 @@ export class PrescritorEsus {
       for (const sub of esquema.itens) {
         this.adicionarMedicamento({
           ...sub,
-          fonte: sub.fonte || doencaTitulo || 'Protocolo Clínico UBS'
+          fonte: sub.fonte || doencaTitulo || 'Esquema terapêutico'
         });
       }
       return;
@@ -163,7 +157,7 @@ export class PrescritorEsus {
         posologia: esquema.posologiaSugerida || esquema.posologia,
         duracao: esquema.duracao,
         quantidade: esquema.quantidade,
-        fonte: doencaTitulo || 'Protocolo Clínico UBS'
+        fonte: doencaTitulo || 'Esquema terapêutico'
       });
     }
   }
@@ -237,36 +231,38 @@ export class PrescritorEsus {
   }
 
   #renderPainelContexto() {
-    const flags = [
-      { key: 'gestante', label: 'Gestante' },
-      { key: 'idoso', label: 'Idoso (>= 65a / Beers)' },
-      { key: 'clCrMenor30', label: 'DRC (ClCr < 30 mL/min)' },
-      { key: 'alergiaPenicilina', label: 'Alergia Penicilina' },
-      { key: 'alergiaAine', label: 'Alergia AINE / AAS' }
-    ];
+    const grupos = [...new Set(PERFIS_PACIENTE.map((p) => p.grupo))];
+    const ativos = PERFIS_PACIENTE.filter((p) => this.contexto[p.key]).length;
 
     return `
       <div class="rx-context-bar" role="group" aria-label="Perfil clínico do paciente para auditoria em tempo real">
-        <span class="rx-context-bar__label">Perfil do Paciente:</span>
-        <div class="rx-context-bar__chips">
-          ${flags
-            .map(
-              (f) => `
-                <label class="rx-ctx-chip ${this.contexto[f.key] ? 'is-checked' : ''}">
-                  <input
-                    type="checkbox"
-                    data-rx-ctx="${escapeHtml(f.key)}"
-                    ${this.contexto[f.key] ? 'checked' : ''}
-                  />
-                  <span>${escapeHtml(f.label)}</span>
-                </label>
-              `
-            )
-            .join('')}
+        <div class="rx-context-bar__topo">
+          <span class="rx-context-bar__label">Perfil do paciente <small>(os alertas se ajustam a ele)</small></span>
+          <span class="rx-context-bar__ativos">${ativos ? `${ativos} perfil(is) ativo(s)` : 'nenhum perfil marcado'}</span>
         </div>
+        ${grupos
+          .map(
+            (g) => `
+          <div class="rx-context-grupo">
+            <span class="rx-context-grupo__nome">${escapeHtml(g)}</span>
+            <div class="rx-context-bar__chips">
+              ${PERFIS_PACIENTE.filter((f) => f.grupo === g)
+                .map(
+                  (f) => `
+                <label class="rx-ctx-chip ${this.contexto[f.key] ? 'is-checked' : ''}">
+                  <input type="checkbox" data-rx-ctx="${escapeHtml(f.key)}" ${this.contexto[f.key] ? 'checked' : ''} />
+                  <span>${escapeHtml(f.label)}</span>
+                </label>`
+                )
+                .join('')}
+            </div>
+          </div>`
+          )
+          .join('')}
       </div>
     `;
   }
+
 
   #renderPainelAuditoria(auditoria) {
     const { alertas, resumo } = auditoria;
@@ -274,7 +270,7 @@ export class PrescritorEsus {
     if (resumo.totalItens === 0) {
       return `
         <div class="rx-audit rx-audit--empty">
-          Adicione medicamentos a partir das abas <strong>Protocolos Clínicos</strong>, <strong>Bulário UBS</strong>, <strong>Listas Oficiais SUS</strong> ou <strong>Calculadoras</strong> para auditoria automática de interações, duplicidades e segurança.
+          Adicione medicamentos a partir das abas <strong>Esquemas APS</strong>, <strong>Bulário</strong>, <strong>Listas oficiais</strong>, <strong>Farmacoterapia</strong> ou <strong>Calculadoras</strong> para auditoria automática de interações, duplicidades e segurança.
         </div>
       `;
     }
@@ -292,7 +288,7 @@ export class PrescritorEsus {
     }
     if (resumo.itensForaRemume.length > 0) {
       badgesRegulatorios.push(
-        `<span class="ubs-badge ubs-badge--cat">Atenção REMUME: ${escapeHtml(resumo.itensForaRemume.join(', '))} sem vínculo REMUME Tubarão</span>`
+        `<span class="ubs-badge ubs-badge--cat">Atenção REMUME: ${escapeHtml(resumo.itensForaRemume.join(', '))} sem vínculo com a REMUME municipal</span>`
       );
     }
 
@@ -393,7 +389,7 @@ export class PrescritorEsus {
 
                 <div class="rx-item-grid">
                   <label class="rx-field">
-                    <span>Posologia (e-SUS)</span>
+                    <span>Posologia</span>
                     <input
                       type="text"
                       class="input"
@@ -445,14 +441,14 @@ export class PrescritorEsus {
         <div class="card rx-header-card">
           <div class="rx-header-top">
             <div>
-              <h2 class="rx-title">Prescritor e-SUS PEC & Auditoria Clínica em Tempo Real</h2>
+              <h2 class="rx-title">Simulador de prescrição com auditoria clínica</h2>
               <p class="rx-sub">
                 Verificação automática de interações (Stabilis), duplicidades, Critérios de Beers, gestação, função renal e Portaria 344/98.
               </p>
             </div>
             <div class="rx-header-actions">
               <button type="button" class="btn btn--primary" data-rx-copy-all ${this.itens.length ? '' : 'disabled'}>
-                Copiar Prescrição p/ e-SUS
+                Copiar prescrição
               </button>
               <button type="button" class="btn btn--outline" data-rx-clear ${this.itens.length ? '' : 'disabled'}>
                 Limpar Tudo
@@ -471,7 +467,7 @@ export class PrescritorEsus {
             ? `
               <div class="card rx-preview-card">
                 <div class="rx-preview-head">
-                  <strong>Pré-visualização para Colagem no e-SUS PEC</strong>
+                  <strong>Pré-visualização da prescrição (texto simples, pronto para colar)</strong>
                   <label class="rx-toggle-orient">
                     <input type="checkbox" id="rx-toggle-orientacoes" ${this.incluirOrientacoesNaCopia ? 'checked' : ''} />
                     <span>Incluir orientações ao paciente no texto copiado</span>

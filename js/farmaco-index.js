@@ -1,10 +1,10 @@
 /**
  * js/farmaco-index.js
  * Constrói, em memória, o grafo bidirecional DOENÇA <-> MEDICAMENTO a partir de todas as
- * fontes do projeto (REMUME, RENAME, CEAF, bulário e os 4 guias). Não depende do DOM
+ * fontes do projeto (REMUME, RENAME, CEAF, bulário, extras e os 4 guias). Não depende do DOM
  * (pode ser testado em Node).
  *
- * Conceitos
+ * Conceitos:
  *  - Entidade ("ativo"): um registro por princípio ativo, identificado por uma chave
  *    (ex.: "enalapril"). Reúne todas as apresentações nas listas e os textos dos guias.
  *  - Condição: item do vocabulário (data/condicoes-vocab.js) + cartões do Guia Bidirecional.
@@ -12,7 +12,7 @@
  */
 
 import { REMUME_TUBARAO } from '../data/remume-tubarao.js';
-import { RENAME_2024 } from '../data/rename-2024.js';
+import { RENAME_LIMPO } from '../data/rename-limpo.js';
 import { REME_CEAF_SC } from '../data/reme-ceaf-sc.js';
 import { BULARIO_COMPLETO } from '../data/bulario-completo.js';
 import { normalizarMedicamento } from '../data/schema-ubs.js';
@@ -27,6 +27,9 @@ import {
 } from '../data/farmacoterapia-bidirecional.js';
 import { GUIA_RENAME, GUIA_CEAF, FITOTERAPICOS_RENAME } from '../data/guias-texto.js';
 import { CONDICOES_VOCAB, AREAS_ORDEM } from '../data/condicoes-vocab.js';
+import { CLASSES_FARMACOLOGICAS } from '../data/farmaco-classes.js';
+import { COMPENDIO_DOENCAS, RESTRICOES_CLASSE_DOENCA } from '../data/doencas-compendio.js';
+import { FARMACOS_EXTRAS } from '../data/farmacos-extras.js';
 
 /* ------------------------------------------------------------------ */
 /* normalização e chaves                                               */
@@ -52,7 +55,7 @@ const STOP = new Set(
     'calcico calcica calcio magnesico magnesio acetato fosfato sulfato nitrato brometo bromidrato mesilato valerato ' +
     'dipropionato propionato furoato fumarato hemifumarato citrato trometamol monoidratado monoidratada monoidratato ' +
     'anidro acido dicloridrato digliconato tribasico monobasico dibasico bissulfato embonato pamoato difosfato isetionato ' +
-    'dinitrato mononitrato olamina propanodiol hidratada hidratado dihidratado ' +
+    'dinitrato mononitrato olamina propanodiol hidratada hidratado dihidratado xinafoato metilsulfato lactato ' +
     // formas e apresentações
     'comprimido comprimidos capsula capsulas solucao suspensao injetavel injetaveis oral orais xarope gotas gota ' +
     'creme pomada gel colirio aerossol inalatorio inalante inalacao nasal oftalmico oftalmica topico vaginal retal ' +
@@ -223,9 +226,13 @@ function construir() {
         matrizRename: [],
         ceafGuia: [],
         fitoterapico: null,
+        fora_das_listas: false,
+        observacaoExtra: '',
         // arestas para condições: Map(condicaoId -> Set(fontes))
         condicoes: new Map(),
         condicoesFluxo1: new Set(),
+        classes: [],
+        papeis: [],
         _nomesBrutos: []
       });
     }
@@ -239,13 +246,15 @@ function construir() {
     e.remume.push(r);
     e._nomesBrutos.push(r.d);
   }
-  for (const r of RENAME_2024) {
+
+  for (const r of RENAME_LIMPO) {
     const k = chaveDoNome(r.d || '');
     if (!k || k.length < 5) continue;
     const e = obter(k);
     e.rename.push(r);
     e._nomesBrutos.push(r.d);
   }
+
   for (const r of REME_CEAF_SC) {
     const k = chaveDoNome(r.d || '');
     if (!k || k.length < 5) continue;
@@ -253,6 +262,7 @@ function construir() {
     e.ceaf.push(r);
     e._nomesBrutos.push(r.d);
   }
+
   const bulario = enriquecerBulario(BULARIO_COMPLETO.map(normalizarMedicamento), REMUME_TUBARAO);
   for (const m of bulario) {
     const k = chaveDoNome(m.nome);
@@ -261,12 +271,22 @@ function construir() {
     e.bulario.push(m);
     e._nomesBrutos.unshift(m.nome);
   }
+
   for (const f of FITOTERAPICOS_RENAME) {
     const k = `fito-${norm(f.nome).replace(/[^a-z]+/g, '-')}`;
     const e = obter(k, 'fitoterapico');
     e.tipo = 'fitoterapico';
     e.nome = `${f.nome} (fitoterápico)`;
     e.fitoterapico = f;
+  }
+
+  // Fármacos fora das listas SUS (hospitalares e especialidades)
+  for (const extra of FARMACOS_EXTRAS) {
+    const e = obter(extra.chave);
+    e.fora_das_listas = true;
+    if (!e.nome) e.nome = extra.nome;
+    e.observacaoExtra = extra.observacao || '';
+    e.classeId = extra.classeId;
   }
 
   const chavesConhecidas = new Set(entidades.keys());
@@ -306,12 +326,22 @@ function construir() {
       medicamentos: new Map() // chave -> Set(fontes)
     });
   }
+
+  // compêndio de doenças: anexa a ficha de estudo e cria condições novas
+  for (const doenca of COMPENDIO_DOENCAS) {
+    if (!vocab.has(doenca.id)) {
+      vocab.set(doenca.id, { id: doenca.id, nome: doenca.nome, area: doenca.area, regex: [], cartoes: [], medicamentos: new Map() });
+    }
+    vocab.get(doenca.id).comp = doenca;
+  }
+
   const etiquetar = (texto = '') => {
     const n = norm(texto);
     const ids = [];
     for (const c of vocab.values()) if (c.regex.some((re) => re.test(n))) ids.push(c.id);
     return ids;
   };
+
   const ligar = (chave, condId, fonte) => {
     const e = entidades.get(chave);
     const c = vocab.get(condId);
@@ -408,6 +438,7 @@ function construir() {
   for (const mon of MONITORAMENTO) {
     for (const k of chavesNoTexto(mon.alvo)) entidades.get(k)?.monitoramento.push(mon);
   }
+
   // alvos por classe ("IECA / BRA") não citam o princípio ativo: associa por classe
   const porClasse = [
     [/ieca|bra\b/, ['enalapril', 'captopril', 'losartana']],
@@ -473,6 +504,7 @@ function construir() {
     const ids = etiquetar(`${e.fitoterapico.indicacao} ${e.fitoterapico.nome}`);
     for (const id of ids) ligar(e.chave, id, 'rename');
   }
+
   // Garra-do-diabo e salgueiro também aparecem no Fluxo 1 (dor osteomuscular)
   for (const cartao of cartoes) {
     const n = norm(cartao.blocos.flatMap((b) => b.itens.map((i) => i.texto)).join(' '));
@@ -486,8 +518,41 @@ function construir() {
     }
   }
 
+  /* ---------- classes farmacológicas e papel em cada doença ---------- */
+  const classes = new Map(CLASSES_FARMACOLOGICAS.map((cl) => [cl.id, { ...cl, farmacos: [...cl.farmacos], doencas: [] }]));
+
+  // Registra fármacos extras nas suas classes correspondentes
+  for (const extra of FARMACOS_EXTRAS) {
+    if (extra.classeId && classes.has(extra.classeId)) {
+      const cl = classes.get(extra.classeId);
+      if (!cl.farmacos.includes(extra.chave)) {
+        cl.farmacos.push(extra.chave);
+      }
+    }
+  }
+
+  for (const cl of classes.values()) {
+    for (const k of cl.farmacos) entidades.get(k)?.classes.push(cl.id);
+  }
+
+  for (const doenca of COMPENDIO_DOENCAS) {
+    for (const [classeId, papel] of doenca.tto) {
+      const cl = classes.get(classeId);
+      if (!cl) continue;
+      const restricao = RESTRICOES_CLASSE_DOENCA[`${classeId}|${doenca.id}`];
+      const chaves = restricao ?? cl.farmacos;
+      cl.doencas.push({ doencaId: doenca.id, papel, farmacos: chaves });
+      for (const k of chaves) {
+        const e = entidades.get(k);
+        if (!e) continue;
+        ligar(k, doenca.id, 'classe');
+        e.papeis.push({ doencaId: doenca.id, classeId, papel });
+      }
+    }
+  }
+
   /* ---------- interface de consulta ---------- */
-  const condicoes = [...vocab.values()].filter((c) => c.medicamentos.size || c.cartoes.length);
+  const condicoes = [...vocab.values()].filter((c) => c.medicamentos.size || c.cartoes.length || c.comp);
 
   const buscarEntidades = (consulta = '', { somenteLista = '' } = {}) => {
     const q = norm(consulta).trim();
@@ -497,9 +562,12 @@ function construir() {
       if (somenteLista === 'ceaf' && !e.ceaf.length) return false;
       if (somenteLista === 'rename' && !e.rename.length) return false;
       if (somenteLista === 'fito' && e.tipo !== 'fitoterapico') return false;
+      if (somenteLista === 'extras' && !e.fora_das_listas) return false;
       return true;
     });
+
     if (!q) return lista.sort((a, b) => a.nome.localeCompare(b.nome, 'pt-BR'));
+
     const termos = q.split(/\s+/);
     const pontuar = (e) => {
       const nome = norm(e.nome);
@@ -513,15 +581,20 @@ function construir() {
           e.mapeamento.map((m) => `${m.indicacoes} ${m.fluxoInverso}`).join(' '),
           e.bulario.map((m) => `${m.classe} ${(m.indicacoes || []).join?.(' ') || ''}`).join(' '),
           e.rename.map((r) => `${r.d} ${r.g}`).join(' '),
-          e.fitoterapico ? `${e.fitoterapico.cientifico} ${e.fitoterapico.indicacao}` : ''
+          e.fitoterapico ? `${e.fitoterapico.cientifico} ${e.fitoterapico.indicacao}` : '',
+          e.observacaoExtra || '',
+          e.classes.map((id) => classes.get(id)?.nome || '').join(' ')
         ].join(' ')
       );
       if (termos.every((t) => corpus.includes(t))) s += 15;
+      // fármacos cuja CLASSE bate com a busca vêm primeiro (ex.: "IECA" -> enalapril, captopril)
+      if (e.classes.some((id) => termos.every((t) => norm(classes.get(id)?.nome || '').includes(t)))) s += 30;
       for (const id of e.condicoes.keys()) {
         if (termos.every((t) => norm(vocab.get(id)?.nome || '').includes(t))) s += 10;
       }
       return s;
     };
+
     return lista
       .map((e) => [e, pontuar(e)])
       .filter(([, s]) => s > 0)
@@ -555,10 +628,12 @@ function construir() {
     buscarEntidades,
     diagnosticosDaSacola,
     bulario,
+    classes,
     areasOrdem: AREAS_ORDEM,
     criterios: CRITERIOS_INTEGRACAO_CEAF,
     armadilhas: ARMADILHAS_PRESCRICAO,
     guiaRename: GUIA_RENAME,
-    guiaCeaf: GUIA_CEAF
+    guiaCeaf: GUIA_CEAF,
+    farmacosExtras: FARMACOS_EXTRAS
   };
 }

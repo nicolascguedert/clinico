@@ -381,6 +381,118 @@ const AINES_ALERGIA_SET = new Set([
   'acido acetilsalicilico'
 ]);
 
+
+/* ------------------------------------------------------------------ */
+/* Perfis adicionais do paciente (v3.0)                                */
+/* Cada item: ativo -> [gravidade, descrição, conduta]                 */
+/* Material de estudo: confirmar na bula e nas diretrizes.             */
+/* ------------------------------------------------------------------ */
+
+export const PERFIS_PACIENTE = [
+  { key: 'gestante', label: 'Gestante', grupo: 'Fase da vida' },
+  { key: 'lactante', label: 'Lactante', grupo: 'Fase da vida' },
+  { key: 'crianca', label: 'Criança (< 12 anos)', grupo: 'Fase da vida' },
+  { key: 'idoso', label: 'Idoso (≥ 65 a / Beers)', grupo: 'Fase da vida' },
+  { key: 'clCrMenor30', label: 'DRC (ClCr < 30 mL/min)', grupo: 'Comorbidades' },
+  { key: 'hepatopatia', label: 'Hepatopatia / cirrose', grupo: 'Comorbidades' },
+  { key: 'icc', label: 'Insuficiência cardíaca', grupo: 'Comorbidades' },
+  { key: 'asmaDpoc', label: 'Asma / DPOC', grupo: 'Comorbidades' },
+  { key: 'glaucoma', label: 'Glaucoma de ângulo fechado', grupo: 'Comorbidades' },
+  { key: 'qtLongo', label: 'QT longo / arritmia', grupo: 'Comorbidades' },
+  { key: 'alergiaPenicilina', label: 'Alergia a penicilina', grupo: 'Alergias' },
+  { key: 'alergiaAine', label: 'Alergia a AINE / AAS', grupo: 'Alergias' },
+  { key: 'alergiaSulfa', label: 'Alergia a sulfa', grupo: 'Alergias' }
+];
+
+function itensPara(lista, regra) {
+  return Object.fromEntries(lista.map((a) => [a, regra]));
+}
+
+const AINES_LISTA = ['ibuprofeno', 'diclofenaco', 'naproxeno', 'cetoprofeno', 'meloxicam', 'nimesulida', 'piroxicam', 'celecoxibe'];
+
+const PERFIS_EXTRAS = {
+  lactante: {
+    titulo: 'Lactação',
+    itens: {
+      ...itensPara(['metotrexato', 'ciclofosfamida', 'isotretinoina', 'ergotamina', 'leflunomida'], ['contraindicada', 'Excretado no leite com risco de toxicidade grave para o lactente.', 'Contraindicado na amamentação: suspender o fármaco ou a lactação, conforme a indicação.']),
+      ...itensPara(['amiodarona'], ['grave', 'Excretada no leite com iodo e metabólito ativo; risco de disfunção tireoidiana no lactente.', 'Evitar; buscar alternativa antiarrítmica compatível.']),
+      ...itensPara(['litio', 'carbonato litio'], ['grave', 'Nível sérico do lactente chega a 30–50% do materno; risco de toxicidade e desidratação.', 'Evitar ou manter com monitorização da litemia do lactente e acompanhamento pediátrico.']),
+      ...itensPara(['codeina', 'tramadol'], ['grave', 'Pró-droga/opioide: em mães metabolizadoras ultrarrápidas (CYP2D6) pode causar sedação e depressão respiratória no lactente.', 'Evitar; preferir paracetamol, dipirona ou ibuprofeno.']),
+      ...itensPara(['diazepam', 'clonazepam', 'fenobarbital'], ['moderada', 'Sedação e dificuldade de sucção do lactente (principalmente com meia-vida longa).', 'Usar a menor dose pelo menor tempo; observar sonolência do lactente.']),
+      ...itensPara(['etinilestradiol', 'estradiol'], ['moderada', 'Estrogênios podem reduzir a produção de leite.', 'Preferir método apenas com progestágeno durante a amamentação.'])
+    }
+  },
+  crianca: {
+    titulo: 'Pediatria',
+    itens: {
+      ...itensPara(['acido acetilsalicilico', 'aas'], ['grave', 'Associação com síndrome de Reye em infecção viral (varicela, influenza).', 'Evitar para dor/febre; usar paracetamol ou dipirona (exceção: Kawasaki e indicações específicas).']),
+      ...itensPara(['codeina', 'tramadol'], ['contraindicada', 'Contraindicado em < 12 anos: risco de depressão respiratória (variação genética do CYP2D6).', 'Usar analgésico não opioide; discutir opioide alternativo com pediatra.']),
+      ...itensPara(['doxiciclina', 'tetraciclina'], ['grave', 'Em < 8 anos: manchas permanentes nos dentes e alteração do crescimento ósseo (exceto indicações específicas, como riquétsia).', 'Escolher outro antimicrobiano.']),
+      ...itensPara(['ciprofloxacino', 'levofloxacino', 'norfloxacino'], ['moderada', 'Risco de artropatia/tendinopatia em crianças; uso restrito a situações sem alternativa.', 'Reservar para infecções multirresistentes com avaliação do especialista.']),
+      ...itensPara(['metoclopramida'], ['grave', 'Maior risco de reações extrapiramidais (distonia aguda) em crianças.', 'Evitar; preferir ondansetrona quando houver indicação de antiemético.']),
+      ...itensPara(['prometazina'], ['contraindicada', 'Contraindicada em < 2 anos (depressão respiratória fatal).', 'Evitar em crianças pequenas; usar alternativa.']),
+      ...itensPara(['loperamida'], ['contraindicada', 'Contraindicada em < 2 anos e na diarreia com sangue/febre (íleo paralítico, megacólon).', 'Tratar com reidratação oral e zinco.']),
+      ...itensPara(['dipirona'], ['moderada', 'Evitar em < 3 meses ou < 5 kg e em suspeita de agranulocitose prévia.', 'Considerar paracetamol.']),
+      ...itensPara(['ivermectina'], ['moderada', 'Segurança não estabelecida em < 5 anos ou < 15 kg.', 'Usar alternativa para escabiose (permetrina) ou discutir caso a caso.'])
+    }
+  },
+  hepatopatia: {
+    titulo: 'Hepatopatia',
+    itens: {
+      ...itensPara(['paracetamol'], ['moderada', 'Hepatotóxico em altas doses; reservas de glutationa reduzidas na hepatopatia/etilismo.', 'Limitar a ≤ 2 g/dia (cirrose/etilista) e evitar associações com paracetamol.']),
+      ...itensPara(AINES_LISTA.filter((a) => a !== 'nimesulida'), ['grave', 'Na cirrose: risco de hemorragia digestiva (varizes/gastropatia), retenção de sódio/ascite e lesão renal aguda (síndrome hepatorrenal).', 'Evitar AINEs; usar paracetamol em dose reduzida.']),
+      ...itensPara(['nimesulida'], ['contraindicada', 'Hepatotoxicidade grave descrita.', 'Contraindicada: usar outro analgésico.']),
+      ...itensPara(['sinvastatina', 'atorvastatina', 'rosuvastatina', 'pravastatina'], ['moderada', 'Contraindicadas em doença hepática ativa/descompensada (elevação de transaminases).', 'Em esteatose estável, usar com monitoramento de TGO/TGP.']),
+      ...itensPara(['acido valproico', 'valproato'], ['contraindicada', 'Hepatotoxicidade potencialmente fatal; contraindicado em hepatopatia grave.', 'Escolher outro anticonvulsivante.']),
+      ...itensPara(['metotrexato', 'amiodarona', 'cetoconazol'], ['contraindicada', 'Hepatotoxicidade; contraindicados/evitar em hepatopatia significativa.', 'Substituir por alternativa.']),
+      ...itensPara(['isoniazida', 'rifampicina', 'pirazinamida'], ['grave', 'Tuberculostáticos hepatotóxicos: risco de hepatite medicamentosa.', 'Monitorar TGO/TGP; se hepatopatia grave, usar esquema especial com o serviço de referência.']),
+      ...itensPara(['fluconazol', 'amoxicilina clavulanato', 'clavulanato'], ['moderada', 'Pode causar hepatotoxicidade (colestática, no caso do clavulanato).', 'Usar com cautela e monitorar enzimas hepáticas.']),
+      ...itensPara(['metformina'], ['moderada', 'Risco de acidose lática na insuficiência hepática grave.', 'Evitar na hepatopatia descompensada.']),
+      ...itensPara(['diazepam', 'clonazepam', 'morfina', 'codeina', 'tramadol'], ['moderada', 'Sedativos/opioides podem precipitar encefalopatia hepática e têm clearance reduzido.', 'Evitar ou usar doses mínimas, com vigilância do nível de consciência.'])
+    }
+  },
+  icc: {
+    titulo: 'Insuficiência cardíaca',
+    itens: {
+      ...itensPara(AINES_LISTA, ['grave', 'Retenção de sódio e água, piora da função renal e descompensação da IC.', 'Evitar AINEs; usar paracetamol ou dipirona.']),
+      ...itensPara(['verapamil', 'diltiazem'], ['contraindicada', 'Inotropismo negativo: piora da IC com fração de ejeção reduzida.', 'Evitar na ICFEr; usar betabloqueador/IECA conforme diretriz.']),
+      ...itensPara(['pioglitazona'], ['contraindicada', 'Retenção hídrica e piora da IC.', 'Usar outro antidiabético (preferir iSGLT2, com benefício em IC).']),
+      ...itensPara(['cilostazol', 'flecainida', 'propafenona'], ['contraindicada', 'Aumento de mortalidade/arritmia em cardiopatia estrutural.', 'Evitar.']),
+      ...itensPara(['prednisona', 'prednisolona', 'dexametasona', 'hidrocortisona'], ['moderada', 'Corticoides causam retenção de sódio e água.', 'Usar o menor tempo possível e monitorar peso e edema.']),
+      ...itensPara(['doxazosina'], ['moderada', 'Associada a maior incidência de IC em estudos (ALLHAT).', 'Evitar como anti-hipertensivo de 1ª linha em IC.'])
+    }
+  },
+  asmaDpoc: {
+    titulo: 'Asma / DPOC',
+    itens: {
+      ...itensPara(['propranolol', 'timolol', 'nadolol'], ['contraindicada', 'Betabloqueador não seletivo: broncoespasmo (inclusive colírio de timolol).', 'Evitar; se necessário, usar cardiosseletivo com cautela.']),
+      ...itensPara(['carvedilol', 'atenolol', 'metoprolol', 'bisoprolol'], ['moderada', 'Betabloqueadores podem piorar broncoespasmo; os cardiosseletivos são mais seguros.', 'Preferir bisoprolol/metoprolol, iniciar em dose baixa e vigiar sintomas.']),
+      ...itensPara([...AINES_LISTA.filter((a) => a !== 'celecoxibe'), 'acido acetilsalicilico', 'aas'], ['moderada', 'Em asma com sensibilidade a AINEs (doença respiratória exacerbada por AAS): broncoespasmo grave.', 'Perguntar sobre reação prévia a AAS/AINEs; usar paracetamol.'])
+    }
+  },
+  glaucoma: {
+    titulo: 'Glaucoma de ângulo fechado',
+    itens: {
+      ...itensPara(['amitriptilina', 'nortriptilina', 'biperideno', 'oxibutinina', 'atropina', 'escopolamina', 'hioscina', 'prometazina', 'dexclorfeniramina', 'clorpromazina'], ['grave', 'Efeito anticolinérgico/midriático pode precipitar crise de fechamento angular.', 'Evitar; consultar o oftalmologista.']),
+      ...itensPara(['topiramato'], ['grave', 'Pode causar glaucoma agudo de ângulo fechado (miopia aguda).', 'Suspender se dor ocular ou baixa visual súbita e encaminhar de urgência.'])
+    }
+  },
+  qtLongo: {
+    titulo: 'QT longo / arritmia',
+    itens: itensPara(
+      ['azitromicina', 'claritromicina', 'eritromicina', 'ciprofloxacino', 'levofloxacino', 'moxifloxacino', 'haloperidol', 'amiodarona', 'sotalol', 'ondansetrona', 'citalopram', 'escitalopram', 'fluconazol', 'metadona', 'clorpromazina', 'cloroquina', 'hidroxicloroquina', 'domperidona'],
+      ['grave', 'Fármaco que prolonga o intervalo QT: risco de torsades de pointes.', 'Evitar ou usar com ECG e dosagem de K+/Mg++; evitar associar a outros fármacos que prolongam o QT.']
+    )
+  },
+  alergiaSulfa: {
+    titulo: 'Alergia a sulfonamida',
+    itens: {
+      ...itensPara(['sulfametoxazol', 'sulfadiazina', 'sulfassalazina', 'trimetoprima'], ['contraindicada', 'Sulfonamida antimicrobiana: reação alérgica prévia contraindica o uso.', 'Escolher antimicrobiano de outra classe.']),
+      ...itensPara(['furosemida', 'hidroclorotiazida', 'clortalidona', 'acetazolamida', 'glibenclamida', 'gliclazida', 'celecoxibe'], ['leve', 'Sulfonamidas não antibióticas: reatividade cruzada improvável, mas há cautela se a reação prévia foi grave (Stevens-Johnson, anafilaxia).', 'Em reação grave prévia, evitar ou usar sob supervisão.'])
+    }
+  }
+};
+
 export function extrairAtivosItem(item = {}) {
   const bruto = item.ativo || item.nome || '';
   const partes = String(bruto)
@@ -573,6 +685,25 @@ export function analisarInteracoesPrescricao(itensPrescricao = [], contexto = {}
           medicamentos: [entry.nomeExibicao],
           descricao: 'Risco de reação cruzada (urticária, angioedema ou broncoespasmo induzido por AINE).',
           conduta: 'Suspender e utilizar paracetamol ou dipirona (se tolerada).'
+        });
+      }
+    }
+
+    // Perfis adicionais (lactante, criança, hepatopatia, IC, asma/DPOC, glaucoma, QT longo, alergia a sulfa)
+    for (const [chaveCtx, cfg] of Object.entries(PERFIS_EXTRAS)) {
+      if (!contexto[chaveCtx]) continue;
+      for (const at of entry.ativos) {
+        const hit = cfg.itens[at];
+        if (!hit) continue;
+        const [gravidade, descricao, conduta] = hit;
+        registrarAlerta({
+          chave: `ctx-${chaveCtx}::${entry.nomeExibicao}`,
+          tipo: 'contexto-paciente',
+          gravidade,
+          titulo: `${cfg.titulo}: ${entry.nomeExibicao}`,
+          medicamentos: [entry.nomeExibicao],
+          descricao,
+          conduta
         });
       }
     }

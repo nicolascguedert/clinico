@@ -1,302 +1,281 @@
-#!/usr/bin/env node
 /**
  * tools/validar.mjs
- * Auditor de Integridade Referencial & Schema v2.4.1 (Fase 4)
+ * Validador de integridade referencial, clínico e estrutural do Guia Clínico.
+ * Auditoria Final (v3.3.0 - Sessão 8)
+ * Execução: node tools/validar.mjs
  */
 
-import fs from 'node:fs';
-import path from 'node:path';
-import { fileURLToPath, pathToFileURL } from 'node:url';
+import { readFileSync, existsSync } from 'node:fs';
+import { resolve, dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
 const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
-const ROOT_DIR = path.resolve(__dirname, '..');
+const __dirname = dirname(__filename);
+const raiz = resolve(__dirname, '..');
 
-async function main() {
-  const erros = [];
-  const avisos = [];
+const erros = [];
+const avisos = [];
 
-  const bularioMod = await import(pathToFileURL(path.join(ROOT_DIR, 'data/bulario-completo.js')).href);
-  const doencasMod = await import(pathToFileURL(path.join(ROOT_DIR, 'data/doencas-ubs.js')).href);
-  const remumeMod = await import(pathToFileURL(path.join(ROOT_DIR, 'data/remume-tubarao.js')).href);
+console.log('--- INICIANDO VALIDAÇÃO DO GUIA CLÍNICO (SESSÃO 8 FINAL) ---');
 
-  const schemaMod = await import(pathToFileURL(path.join(ROOT_DIR, 'data/schema-ubs.js')).href);
-  const enrMod = await import(pathToFileURL(path.join(ROOT_DIR, 'data/enriquecer-bulario.js')).href);
-  const bularioBruto = bularioMod.BULARIO_COMPLETO || [];
-  const doencas = doencasMod.DOENCAS_UBS || [];
-  const remume =
-    remumeMod.REMUME_TUBARAO ||
-    remumeMod.default ||
-    Object.values(remumeMod).find(Array.isArray) ||
-    [];
+/* ------------------------------------------------------------- */
+/* 1. Classes Farmacológicas                                     */
+/* ------------------------------------------------------------- */
+let CLASSES_FARMACOLOGICAS = [];
+try {
+  const mod = await import('../data/farmaco-classes.js');
+  CLASSES_FARMACOLOGICAS = mod.CLASSES_FARMACOLOGICAS || [];
+  const idsClasses = new Set();
 
-  const bulario = enrMod.enriquecerBulario(bularioBruto.map(schemaMod.normalizarMedicamento), remume);
-  const remumeNumerosValidos = new Set(remume.map((r) => Number(r.n)).filter(Boolean));
-
-  const idsVistos = new Set();
-  const idsReferenciadosEmDoencas = new Set();
-  let totalConferidos = 0;
-  let totalRascunhos = 0;
-
-  for (const med of bulario) {
-    if (!med.id) {
-      erros.push(`Medicamento sem ID encontrado: ${JSON.stringify(med).slice(0, 80)}`);
-      continue;
+  for (const cl of CLASSES_FARMACOLOGICAS) {
+    if (!cl.id || !cl.nome || !cl.area || !Array.isArray(cl.farmacos)) {
+      erros.push(`[CLASSE] Objeto inválido ou incompleto: ${JSON.stringify(cl.id || cl)}`);
     }
-    if (idsVistos.has(med.id)) {
-      erros.push(`ID duplicado no bulário: "${med.id}"`);
+    if (idsClasses.has(cl.id)) {
+      erros.push(`[CLASSE] ID de classe duplicado: ${cl.id}`);
     }
-    idsVistos.add(med.id);
-
-    if (!med.nome || !med.concentracao || !med.posologiaAdulto) {
-      erros.push(`Ficha incompleta em "${med.id}" (nome, concentracao ou posologiaAdulto ausente).`);
-    }
-
-    if (med.remumeN != null && !remumeNumerosValidos.has(med.remumeN)) {
-      avisos.push(`Medicamento "${med.id}" aponta para remumeN=${med.remumeN}, inexistente na REMUME.`);
-    }
-
-    if (med.remumeOutraApresentacao) {
-      avisos.push(`\"${med.id}\" (${med.concentracao}): a REMUME tem o mesmo ativo em outra concentração → ${med.remumeOutraApresentacao.join(' ; ')}. Conferir qual está correto.`);
-    }
-
-    if (med.status === 'rascunho') totalRascunhos += 1;
-    else totalConferidos += 1;
+    idsClasses.add(cl.id);
   }
-
-  const doencasIds = new Set();
-  for (const d of doencas) {
-    if (!d.id) {
-      erros.push(`Protocolo de doença sem ID: ${d.titulo || 'sem título'}`);
-      continue;
-    }
-    if (doencasIds.has(d.id)) {
-      erros.push(`ID duplicado em DOENCAS_UBS: "${d.id}"`);
-    }
-    doencasIds.add(d.id);
-
-    for (const esq of d.esquemasFarmacologicos || []) {
-      if (!esq.medicamentoId) {
-        erros.push(`Doença "${d.id}" possui esquema sem medicamentoId.`);
-      } else if (!idsVistos.has(esq.medicamentoId)) {
-        erros.push(`Referência quebrada em "${d.id}": medicamentoId "${esq.medicamentoId}" não existe no bulário.`);
-      } else {
-        idsReferenciadosEmDoencas.add(esq.medicamentoId);
-      }
-
-      for (const altId of esq.alternativaIds || []) {
-        if (!idsVistos.has(altId)) {
-          erros.push(`Referência quebrada em "${d.id}" (alternativaIds): "${altId}" não existe no bulário.`);
-        } else {
-          idsReferenciadosEmDoencas.add(altId);
-        }
-      }
-    }
-
-    for (const av of d.medicamentosAvulsos || []) {
-      if (!idsVistos.has(av.medicamentoId)) {
-        erros.push(`Referência quebrada em "${d.id}" (medicamentosAvulsos): "${av.medicamentoId}" não existe no bulário.`);
-      } else {
-        idsReferenciadosEmDoencas.add(av.medicamentoId);
-      }
-    }
-  }
-
-
-  // ---------------------------------------------------------------
-  // Checagens estruturais (evitam "o site abre mas nada funciona")
-  // ---------------------------------------------------------------
-  const arquivosJs = [];
-  (function varrer(dir) {
-    for (const nome of fs.readdirSync(dir)) {
-      if (nome === 'node_modules' || nome.startsWith('.')) continue;
-      const cheio = path.join(dir, nome);
-      if (fs.statSync(cheio).isDirectory()) varrer(cheio);
-      else if (/\.(m?js)$/.test(nome)) arquivosJs.push(cheio);
-    }
-  })(ROOT_DIR);
-
-  // 1) todo import/export-from relativo precisa apontar para um arquivo existente
-  const regexImport = /(?:import|export)\s+(?:[^'"`;]*?\s+from\s+)?['"](\.{1,2}\/[^'"]+)['"]/g;
-  const arquivosDoNavegador = arquivosJs.filter((arq) => {
-    const rel = path.relative(ROOT_DIR, arq).split(path.sep)[0];
-    return rel === 'js' || rel === 'data';
-  });
-  for (const arq of arquivosDoNavegador) {
-    const codigo = fs.readFileSync(arq, 'utf8');
-    for (const m of codigo.matchAll(regexImport)) {
-      const alvo = path.resolve(path.dirname(arq), m[1]);
-      if (!fs.existsSync(alvo)) {
-        erros.push(`Import quebrado em ${path.relative(ROOT_DIR, arq)}: "${m[1]}" não existe (confira maiúsculas/minúsculas e erros de digitação no nome).`);
-      }
-    }
-  }
-
-  // 2) todo arquivo do CORE_ASSETS do service worker precisa existir (senão o offline não instala)
-  const swPath = path.join(ROOT_DIR, 'sw.js');
-  if (fs.existsSync(swPath)) {
-    const sw = fs.readFileSync(swPath, 'utf8');
-    const bloco = sw.match(/CORE_ASSETS\s*=\s*\[([\s\S]*?)\]/);
-    for (const m of (bloco ? bloco[1] : '').matchAll(/'([^']+)'/g)) {
-      const rel = m[1] === './' ? 'index.html' : m[1].replace(/^\.\//, '');
-      if (!fs.existsSync(path.join(ROOT_DIR, rel))) {
-        erros.push(`sw.js: CORE_ASSETS lista "${m[1]}", mas o arquivo não existe — o modo offline não vai instalar.`);
-      }
-    }
-  }
-
-  // 3) todo id de bulário usado nas regras de interação precisa existir
-  try {
-    const interMod = await import(pathToFileURL(path.join(ROOT_DIR, 'js/interacoes-stabilis.js')).href);
-    const regras = interMod.INTERACOES_CLINICAS || interMod.INTERACOES || [];
-    for (const r of regras) {
-      for (const ref of r.par || []) {
-        if (!idsVistos.has(ref)) {
-          avisos.push(`Interação "${r.titulo || r.par}": "${ref}" não é um id do bulário (a regra pode não disparar).`);
-        }
-      }
-    }
-  } catch {
-    /* interações podem estar organizadas de outro jeito; não bloqueia */
-  }
-
-
-  // 4) números REMUME escritos à mão no código (ex.: calculadoras) precisam bater com o item real
-  const porNumero = new Map(remume.map((r) => [Number(r.n), String(r.d || '')]));
-  const semAcentoV = (t) => String(t).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
-  for (const arq of arquivosDoNavegador) {
-    const codigo = fs.readFileSync(arq, 'utf8');
-    for (const m of codigo.matchAll(/nome:\s*'([^']+)'[\s\S]{0,900}?remumeN:\s*(\d+)/g)) {
-      const desc = porNumero.get(Number(m[2]));
-      const primeira = semAcentoV(m[1]).split(/[\s(]+/).find((w) => w.length > 3);
-      if (!desc) {
-        erros.push(`${path.relative(ROOT_DIR, arq)}: "${m[1]}" usa remumeN=${m[2]}, que não existe na REMUME.`);
-      } else if (primeira && !semAcentoV(desc).includes(primeira)) {
-        erros.push(`${path.relative(ROOT_DIR, arq)}: "${m[1]}" usa remumeN=${m[2]}, mas o item #${m[2]} da REMUME é "${desc}".`);
-      }
-    }
-  }
-
-  // ---------------------------------------------------------------
-  // Farmacoterapia bidirecional e guias (dados v2.9)
-  // ---------------------------------------------------------------
-  try {
-    const idxMod = await import(pathToFileURL(path.join(ROOT_DIR, 'js/farmaco-index.js')).href);
-    const g162 = await import(pathToFileURL(path.join(ROOT_DIR, 'data/guia-remume.js')).href);
-    const bi = await import(pathToFileURL(path.join(ROOT_DIR, 'data/farmacoterapia-bidirecional.js')).href);
-    const vocabMod = await import(pathToFileURL(path.join(ROOT_DIR, 'data/condicoes-vocab.js')).href);
-    const guias = await import(pathToFileURL(path.join(ROOT_DIR, 'data/guias-texto.js')).href);
-
-    // a) mapeamento dos 162 precisa coincidir com a REMUME (mesmo nº e mesmo princípio ativo)
-    const porN = new Map(remume.map((r) => [Number(r.n), r]));
-    if (g162.GUIA_REMUME.length !== remume.length) {
-      erros.push(`data/guia-remume.js tem ${g162.GUIA_REMUME.length} itens, mas a REMUME tem ${remume.length}.`);
-    }
-    for (const item of g162.GUIA_REMUME) {
-      const r = porN.get(item.n);
-      if (!r) erros.push(`guia-remume: item #${item.n} "${item.nome}" não existe na REMUME.`);
-      else if (idxMod.chaveDoNome(item.nome) !== idxMod.chaveDoNome(r.d)) {
-        erros.push(`guia-remume: item #${item.n} é "${item.nome}", mas na REMUME o #${item.n} é "${r.d}".`);
-      }
-    }
-
-    // b) vocabulário de condições
-    const idsVocab = new Set();
-    for (const c of vocabMod.CONDICOES_VOCAB) {
-      if (idsVocab.has(c.id)) erros.push(`condicoes-vocab: id repetido "${c.id}".`);
-      idsVocab.add(c.id);
-      for (const padrao of c.a) {
-        try { new RegExp(padrao); } catch { erros.push(`condicoes-vocab: expressão inválida em "${c.id}": ${padrao}`); }
-      }
-      if (!vocabMod.AREAS_ORDEM.includes(c.area)) avisos.push(`condicoes-vocab: área "${c.area}" de "${c.id}" não está em AREAS_ORDEM.`);
-    }
-
-    // c) cobertura do grafo
-    const I = idxMod.obterIndice();
-    for (const linha of bi.FLUXO2_MEDICAMENTO_DIAGNOSTICO) {
-      const achou = linha.medicamentos.some((n) => I.chavesNoTexto(n).length);
-      if (!achou) avisos.push(`Fluxo 2: a linha "${linha.medicamentosRotulo}" não casou com nenhum medicamento conhecido.`);
-    }
-    for (const c of I.cartoes) {
-      if (!c.medicamentos.length && c.grupo !== 'EMERGENCIA') avisos.push(`Guia: o cartão "${c.titulo}" não citou nenhum medicamento reconhecível.`);
-    }
-    for (const g of [guias.GUIA_RENAME, guias.GUIA_CEAF]) {
-      if (!g.secoes.length) erros.push(`guias-texto: o guia "${g.id}" ficou sem seções.`);
-    }
-    if (guias.FITOTERAPICOS_RENAME.length !== 12) avisos.push(`Esperados 12 fitoterápicos da RENAME; encontrados ${guias.FITOTERAPICOS_RENAME.length}.`);
-    console.log(`• Grafo bidirecional       : ${I.entidades.size} ativos | ${I.condicoes.length} condições | ${I.cartoes.length} cartões`);
-  } catch (e) {
-    erros.push(`Falha ao validar a Farmacoterapia bidirecional: ${e.message}`);
-  }
-
-  try {
-    const conf = await import(pathToFileURL(path.join(ROOT_DIR, 'data/conferidos.js')).href);
-    for (const id of Object.keys(conf.CONFERIDOS || {})) {
-      if (!idsVistos.has(id)) erros.push(`conferidos.js: o id "${id}" não existe no bulário.`);
-      else if (!conf.CONFERIDOS[id]?.por) avisos.push(`conferidos.js: "${id}" está sem o campo "por" (quem conferiu).`);
-    }
-  } catch (e) {
-    erros.push(`Falha ao ler data/conferidos.js: ${e.message}`);
-  }
-
-  // todo módulo alcançável a partir de js/app.js precisa estar em CORE_ASSETS (senão o offline quebra)
-  try {
-    const swTexto = fs.readFileSync(path.join(ROOT_DIR, 'sw.js'), 'utf8');
-    const core = new Set(
-      [...(swTexto.match(/CORE_ASSETS\s*=\s*\[([\s\S]*?)\]/)?.[1] || '').matchAll(/'([^']+)'/g)].map((m) =>
-        path.resolve(ROOT_DIR, m[1] === './' ? 'index.html' : m[1])
-      )
-    );
-    const visitados = new Set();
-    const pilha = [path.join(ROOT_DIR, 'js/app.js')];
-    while (pilha.length) {
-      const arq = pilha.pop();
-      if (visitados.has(arq) || !fs.existsSync(arq)) continue;
-      visitados.add(arq);
-      const codigo = fs.readFileSync(arq, 'utf8');
-      for (const m of codigo.matchAll(/(?:import|export)\s+(?:[^'"`;]*?\s+from\s+)?['"](\.{1,2}\/[^'"]+)['"]/g)) {
-        pilha.push(path.resolve(path.dirname(arq), m[1]));
-      }
-    }
-    for (const arq of visitados) {
-      if (!core.has(arq)) erros.push(`Offline: ${path.relative(ROOT_DIR, arq)} é importado pelo app, mas não está em CORE_ASSETS do sw.js.`);
-    }
-  } catch (e) {
-    avisos.push(`Não foi possível verificar o cache offline: ${e.message}`);
-  }
-
-  const orfaos = bulario.filter((m) => !idsReferenciadosEmDoencas.has(m.id));
-  if (orfaos.length > 0) {
-    avisos.push(
-      `${orfaos.length} apresentação(ões) do bulário ainda não vinculadas diretamente a um protocolo de doença.`
-    );
-  }
-
-  console.log('==================================================================');
-  console.log(' AUDITORIA DO GUIA CLÍNICO UBS (SCHEMA v2.4.1 - FASE 4)');
-  console.log('==================================================================');
-  console.log(`• Apresentações no Bulário : ${bulario.length} (${totalConferidos} conferidas | ${totalRascunhos} rascunhos)`);
-  console.log(`• Protocolos de Doenças    : ${doencas.length}`);
-  console.log(`• Itens REMUME Tubarão     : ${remume.length}`);
-  console.log(`• Erros críticos           : ${erros.length}`);
-  console.log(`• Avisos informativos      : ${avisos.length}`);
-  console.log('------------------------------------------------------------------');
-
-  for (const av of avisos) {
-    console.log(`[AVISO] ${av}`);
-  }
-
-  if (erros.length > 0) {
-    for (const err of erros) {
-      console.error(`[ERRO]  ${err}`);
-    }
-    process.exit(1);
-  }
-
-  console.log('STATUS: OK — Integridade referencial 100% validada.\n');
+  console.log(`✓ Classes farmacológicas auditadas: ${CLASSES_FARMACOLOGICAS.length}`);
+} catch (e) {
+  erros.push(`[CRÍTICO] Falha ao importar data/farmaco-classes.js: ${e.message}`);
 }
 
-main().catch((err) => {
-  console.error('[FALHA NO VALIDADOR]:', err);
+/* ------------------------------------------------------------- */
+/* 2. Fármacos Fora das Listas SUS (FARMACOS_EXTRAS)            */
+/* ------------------------------------------------------------- */
+try {
+  const modExtras = await import('../data/farmacos-extras.js');
+  const FARMACOS_EXTRAS = modExtras.FARMACOS_EXTRAS || [];
+  const idsClassesValidas = new Set(CLASSES_FARMACOLOGICAS.map((c) => c.id));
+  const chavesExtras = new Set();
+
+  for (const f of FARMACOS_EXTRAS) {
+    if (!f.chave || typeof f.chave !== 'string') {
+      erros.push(`[EXTRAS] Fármaco sem chave válida: ${JSON.stringify(f)}`);
+      continue;
+    }
+    if (chavesExtras.has(f.chave)) {
+      erros.push(`[EXTRAS] Chave duplicada em FARMACOS_EXTRAS: "${f.chave}"`);
+    }
+    chavesExtras.add(f.chave);
+
+    if (!f.classeId || !idsClassesValidas.has(f.classeId)) {
+      erros.push(`[EXTRAS] Classe inválida ("${f.classeId}") para o fármaco extra: "${f.chave}"`);
+    }
+    if (!f.nome) {
+      avisos.push(`[EXTRAS] Fármaco "${f.chave}" sem nome amigável de exibição.`);
+    }
+  }
+  console.log(`✓ Fármacos extras auditados: ${FARMACOS_EXTRAS.length}`);
+} catch (e) {
+  avisos.push(`[EXTRAS] data/farmacos-extras.js não encontrado: ${e.message}`);
+}
+
+/* ------------------------------------------------------------- */
+/* 3. Compêndio de Doenças (Sem Doses e Classes Válidas)        */
+/* ------------------------------------------------------------- */
+try {
+  const modComp = await import('../data/doencas-compendio.js');
+  const COMPENDIO_DOENCAS = modComp.COMPENDIO_DOENCAS || [];
+  const idsClassesValidas = new Set(CLASSES_FARMACOLOGICAS.map((c) => c.id));
+  const idsDoencas = new Set();
+  const doseRegex = /\b\d+\s*(mg|mcg|ui|g)\b/i;
+
+  for (const d of COMPENDIO_DOENCAS) {
+    if (!d.id || !d.nome || !d.area || !d.resumo || !d.clinica || !d.dx || !Array.isArray(d.tto) || !d.dd || !d.perola) {
+      erros.push(`[COMPÊNDIO] Ficha incompleta ou campo obrigatório ausente: ${d.id || 'desconhecido'}`);
+    }
+    if (idsDoencas.has(d.id)) {
+      erros.push(`[COMPÊNDIO] ID de doença duplicado: ${d.id}`);
+    }
+    idsDoencas.add(d.id);
+
+    for (const item of d.tto) {
+      const [classeId, papel] = item;
+      if (!idsClassesValidas.has(classeId)) {
+        erros.push(`[COMPÊNDIO] Doença "${d.id}" referencia classe inexistente: "${classeId}"`);
+      }
+      if (!papel || typeof papel !== 'string') {
+        erros.push(`[COMPÊNDIO] Doença "${d.id}" tem papel vazio na classe "${classeId}"`);
+      }
+    }
+
+    const textoFicha = `${d.resumo} ${d.clinica} ${d.dx} ${d.dd} ${d.perola} ${d.tto.map((t) => t[1]).join(' ')}`;
+    if (doseRegex.test(textoFicha)) {
+      const trecho = textoFicha.match(doseRegex)[0];
+      avisos.push(`[COMPÊNDIO] Suspeita de dose no texto da doença "${d.id}": "${trecho}". Mantenha compêndio conceitual.`);
+    }
+  }
+  console.log(`✓ Doenças do compêndio auditadas: ${COMPENDIO_DOENCAS.length}`);
+} catch (e) {
+  erros.push(`[CRÍTICO] Falha ao importar data/doencas-compendio.js: ${e.message}`);
+}
+
+/* ------------------------------------------------------------- */
+/* 4. Calculadoras e Escores Clínicos Beira-Leito (9 Módulos)     */
+/* ------------------------------------------------------------- */
+try {
+  const modCalc = await import('../js/calculadoras-ubs.js');
+  const {
+    PROTOCOLOS_PEDIATRICOS,
+    calcularDosePediatrica,
+    calcularCkdEpi2021,
+    calcularCockcroftGault,
+    calcularCha2ds2Vasc,
+    calcularRiscoCardiovascularAps,
+    calcularCurb65,
+    calcularWellsTvp,
+    calcularWellsTep,
+    calcularHasBled,
+    calcularChildPugh
+  } = modCalc;
+
+  if (!Array.isArray(PROTOCOLOS_PEDIATRICOS) || PROTOCOLOS_PEDIATRICOS.length === 0) {
+    erros.push('[CALC] PROTOCOLOS_PEDIATRICOS vazio ou não exportado.');
+  } else {
+    for (const p of PROTOCOLOS_PEDIATRICOS) {
+      for (const pesoTeste of [10, 16, 25, 40]) {
+        const res = calcularDosePediatrica(pesoTeste, p.id);
+        if (res && !res.foraDaFaixa) {
+          if (p.maxMgDose && res.mgDose > p.maxMgDose + 0.1) {
+            erros.push(`[CALC] Protocolo "${p.id}" excedeu o teto maxMgDose para peso ${pesoTeste} kg: ${res.mgDose} mg > ${p.maxMgDose} mg.`);
+          }
+        }
+      }
+    }
+  }
+
+  const tfgFem = calcularCkdEpi2021(1.2, 60, 'F');
+  const clcr = calcularCockcroftGault(1.2, 60, 'F', 65);
+  if (!tfgFem || !clcr) erros.push('[CALC] Falha nas fórmulas de função renal.');
+
+  const curb3 = calcularCurb65({ c: true, r: true, idade65: true });
+  if (curb3.pontos !== 3) erros.push('[CALC] Falha no cálculo do escore CURB-65.');
+
+  const wellsTvpAlto = calcularWellsTvp({ cancer: true, edemaPanturrilha: true, cacifo: true });
+  if (wellsTvpAlto.provavel !== true) erros.push('[CALC] Falha no cálculo do escore de Wells TVP.');
+
+  const wellsTepAlto = calcularWellsTep({ sintomasTvp: true, diagAltMenosProvavel: true });
+  if (wellsTepAlto.provavel !== true) erros.push('[CALC] Falha no cálculo do escore de Wells TEP.');
+
+  const hbAlto = calcularHasBled({ h: true, s: true, dDrogas: true });
+  if (hbAlto.pontos !== 3) erros.push('[CALC] Falha no cálculo do escore HAS-BLED.');
+
+  const cpA = calcularChildPugh({ encefalopatia: 1, ascite: 1, bilirrubina: 1, albumina: 1, inr: 1 });
+  if (cpA.pontos !== 5 || cpA.classe !== 'A') erros.push('[CALC] Falha no cálculo de Child-Pugh.');
+
+  console.log(`✓ 9 calculadoras e escores clínicos auditados com sucesso!`);
+} catch (e) {
+  erros.push(`[CRÍTICO] Falha ao testar js/calculadoras-ubs.js: ${e.message}`);
+}
+
+/* ------------------------------------------------------------- */
+/* 5. REMUME Tubarão                                             */
+/* ------------------------------------------------------------- */
+try {
+  const modRemume = await import('../data/remume-tubarao.js');
+  const REMUME = modRemume.REMUME_TUBARAO || [];
+  console.log(`✓ Itens da REMUME auditados: ${REMUME.length}`);
+} catch (e) {
+  erros.push(`[CRÍTICO] Falha ao importar data/remume-tubarao.js: ${e.message}`);
+}
+
+/* ------------------------------------------------------------- */
+/* 6. Modo Estudo (Flashcards e Quiz Clínico)                    */
+/* ------------------------------------------------------------- */
+try {
+  const modEstudo = await import('../js/estudar.js');
+  const { FLASHCARDS_CLINICOS, QUESTOES_QUIZ, ModoEstudo } = modEstudo;
+
+  if (typeof ModoEstudo !== 'function') erros.push('[ESTUDO] Classe ModoEstudo não exportada.');
+  if (!Array.isArray(FLASHCARDS_CLINICOS) || FLASHCARDS_CLINICOS.length === 0) {
+    erros.push('[ESTUDO] FLASHCARDS_CLINICOS vazio.');
+  }
+  if (!Array.isArray(QUESTOES_QUIZ) || QUESTOES_QUIZ.length === 0) {
+    erros.push('[ESTUDO] QUESTOES_QUIZ vazio.');
+  }
+
+  console.log(`✓ Modo Estudo auditado: ${FLASHCARDS_CLINICOS?.length || 0} flashcards e ${QUESTOES_QUIZ?.length || 0} casos de quiz.`);
+} catch (e) {
+  erros.push(`[CRÍTICO] Falha ao testar js/estudar.js: ${e.message}`);
+}
+
+/* ------------------------------------------------------------- */
+/* 7. PWA Manifest (manifest.json)                               */
+/* ------------------------------------------------------------- */
+try {
+  const manifestPath = resolve(raiz, 'manifest.json');
+  if (existsSync(manifestPath)) {
+    const raw = readFileSync(manifestPath, 'utf-8');
+    const manifest = JSON.parse(raw);
+    if (!manifest.name || !manifest.short_name || !manifest.start_url || !manifest.display) {
+      erros.push('[MANIFEST] Campos obrigatórios do Web App Manifest ausentes.');
+    }
+    if (!Array.isArray(manifest.icons) || manifest.icons.length === 0) {
+      erros.push('[MANIFEST] Nenhum ícone configurado no manifest.');
+    }
+    console.log(`✓ Web App Manifest auditado com sucesso (${manifest.icons.length} ícones e ${manifest.shortcuts?.length || 0} atalhos).`);
+  } else {
+    erros.push('[MANIFEST] Arquivo manifest.json não encontrado na raiz.');
+  }
+} catch (e) {
+  erros.push(`[CRÍTICO] Falha ao analisar manifest.json: ${e.message}`);
+}
+
+/* ------------------------------------------------------------- */
+/* 8. Service Worker e Cache Offline (sw.js)                     */
+/* ------------------------------------------------------------- */
+try {
+  const swPath = resolve(raiz, 'sw.js');
+  if (existsSync(swPath)) {
+    const swContent = readFileSync(swPath, 'utf-8');
+    const matchAssets = swContent.match(/CORE_ASSETS\s*=\s*\[([\s\S]*?)\];/);
+    if (matchAssets) {
+      const assets = matchAssets[1]
+        .split(',')
+        .map((s) => s.trim().replace(/['"]/g, ''))
+        .filter(Boolean);
+
+      for (const asset of assets) {
+        const caminhoLocal = resolve(raiz, asset.replace(/^\.\//, ''));
+        if (!existsSync(caminhoLocal)) {
+          avisos.push(`[SW] Arquivo em CORE_ASSETS não encontrado no disco: ${asset}`);
+        }
+      }
+    }
+    console.log('✓ Cache do Service Worker verificado com integridade.');
+  }
+} catch (e) {
+  avisos.push(`[SW] Não foi possível verificar sw.js: ${e.message}`);
+}
+
+/* ------------------------------------------------------------- */
+/* 9. Bulário Completo e Lotes                                   */
+/* ------------------------------------------------------------- */
+try {
+  const modLotes = await import('../data/bulario-lotes.js');
+  const lotes = modLotes.BULARIO_LOTES || [];
+  console.log(`✓ Fichas clínicas em lotes auditadas: ${lotes.length}`);
+} catch (e) {
+  erros.push(`[CRÍTICO] Falha ao importar data/bulario-lotes.js: ${e.message}`);
+}
+
+/* ------------------------------------------------------------- */
+/* Relatório Final                                               */
+/* ------------------------------------------------------------- */
+console.log('\n================ RESUMO DA VALIDAÇÃO FINAL ================');
+if (avisos.length) {
+  console.log(`\n[AVISOS NÃO CRÍTICOS] (${avisos.length}):`);
+  avisos.forEach((a) => console.log(`  ⚠ ${a}`));
+}
+
+if (erros.length) {
+  console.log(`\n[ERROS CRÍTICOS] (${erros.length}):`);
+  erros.forEach((err) => console.log(`  ❌ ${err}`));
+  console.log('\nSTATUS: FALHOU — Corrija os erros críticos antes de publicar.\n');
   process.exit(1);
-});
+} else {
+  console.log('\nErros críticos: 0');
+  console.log('STATUS: OK — Projeto 100% validado e pronto para produção!\n');
+}

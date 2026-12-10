@@ -1,16 +1,18 @@
 /**
  * sw.js
- * Service Worker do Guia Clínico & Prescritor UBS (v2.9.0)
- * Inclui motor Stabilis, calculadoras beira-leito, documentos SISREG e evolução SOAP offline.
+ * Service Worker do Guia Clínico do Internato (v3.3.0 - Sessão 8 Final)
+ * PWA Offline First completo: Farmacoterapia, Bulário, Calculadoras e Modo Estudo.
  */
 
-const CACHE_NAME = 'guia-ubs-tubarao-v2.9.0-farmacoterapia';
+const CACHE_NAME = 'guia-clinico-v3.3.0';
 
 const CORE_ASSETS = [
   './',
   './index.html',
+  './manifest.json',
   './css/style.css',
   './js/app.js',
+  './js/estudar.js',
   './js/listas-oficiais.js',
   './js/prescritor-esus.js',
   './js/interacoes-stabilis.js',
@@ -20,8 +22,9 @@ const CORE_ASSETS = [
   './js/farmaco-index.js',
   './js/farmacoterapia.js',
   './js/guias-sus.js',
+  './js/modelos-consulta.js',
   './data/schema-ubs.js',
-  './data/catalogo-mestre.js',
+  './data/rename-limpo.js',
   './data/bulario-ubs.js',
   './data/bulario-lotes.js',
   './data/bulario-completo.js',
@@ -31,11 +34,21 @@ const CORE_ASSETS = [
   './data/remume-tubarao.js',
   './data/rename-2024.js',
   './data/reme-ceaf-sc.js',
+  './data/ceaf-sc.js',
   './data/condicoes-vocab.js',
+  './data/modelos-evolucao.js',
+  './data/farmaco-classes.js',
+  './data/farmaco-classes-1.js',
+  './data/farmaco-classes-2.js',
+  './data/farmacos-extras.js',
+  './data/doencas-compendio.js',
+  './data/doencas-compendio-1.js',
+  './data/doencas-compendio-2.js',
+  './data/doencas-compendio-3.js',
+  './data/doencas-compendio-4.js',
   './data/guia-remume.js',
   './data/farmacoterapia-bidirecional.js',
-  './data/guias-texto.js',
-  './manifest.json'
+  './data/guias-texto.js'
 ];
 
 const OPTIONAL_ASSETS = [
@@ -47,16 +60,12 @@ const OPTIONAL_ASSETS = [
   './data/bulario/analgesia-inflamacao.js',
   './data/bulario/gastro-suporte.js',
   './data/bulario/gineco-obstetricia-topicos.js',
-  './data/bulario/remume-complementar.js',
-  './data/reme-ceaf-sc.js',
-  './data/ceaf-sc.js',
-  './manifest.json'
+  './data/bulario/remume-complementar.js'
 ];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME).then(async (cache) => {
-      // Um arquivo com problema não deve impedir a instalação dos demais
       await Promise.allSettled(
         CORE_ASSETS.map((url) =>
           fetch(url, { cache: 'reload' }).then((res) => {
@@ -65,6 +74,7 @@ self.addEventListener('install', (event) => {
           })
         )
       );
+
       await Promise.allSettled(
         OPTIONAL_ASSETS.map((url) =>
           fetch(url)

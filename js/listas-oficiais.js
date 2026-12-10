@@ -1,541 +1,255 @@
 /**
  * js/listas-oficiais.js
- * Módulo de Consulta Unificada às Listas Oficiais SUS (Schema v2.4 - Fase 3)
- * Consome data/catalogo-mestre.js cruzando:
- *   - REMUME Tubarão/SC
- *   - RENAME 2024
- *   - REME / CEAF-SC (Componente Especializado / Alto Custo + PCDT + CID-10)
- *   - Bulário Clínico UBS (prescrição direta no e-SUS PEC)
+ * Aba "Listas": consulta aos elencos oficiais, UMA entrada por princípio ativo.
+ *
+ *  - RENAME 2024 (nacional) é a lista de referência.
+ *  - REMUME municipal (exemplo: Tubarão/SC) e CEAF/SC (alto custo estadual) são listas locais, opcionais.
+ *  - Sub-vista "Guias de leitura": RENAME (CBAF, CESAF, fitoterápicos...) e CEAF/SC.
  */
 
-import {
-  CATALOGO_MESTRE,
-  CATALOGO_MESTRE_META,
-  CATALOGO_POR_ID,
-  buscarNoCatalogoMestre
-} from '../data/catalogo-mestre.js';
+import { obterIndice, norm } from './farmaco-index.js';
+import { GuiasSus } from './guias-sus.js';
 
-const PAGE_SIZE = 50;
+const PAGINA = 80;
 
-const state = {
-  container: null,
-  onAddToRx: null,
-  termo: '',
-  fonte: 'todos', // 'todos' | 'remume' | 'rename' | 'ceaf' | 'bulario' | 'fp' | '344'
-  componente: '',
-  cid: '',
-  limite: PAGE_SIZE,
-  resultadosAtuais: []
-};
-
-function escapeHtml(texto = '') {
-  return String(texto)
-    .replaceAll('&', '&amp;')
-    .replaceAll('<', '&lt;')
-    .replaceAll('>', '&gt;')
-    .replaceAll('"', '&quot;')
-    .replaceAll("'", '&#039;');
+function esc(t = '') {
+  return String(t).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 }
 
-function copiarTextoSimples(texto) {
-  if (navigator.clipboard?.writeText) {
-    navigator.clipboard.writeText(texto).catch(() => {});
-  } else {
-    const ta = document.createElement('textarea');
-    ta.value = texto;
-    ta.style.position = 'fixed';
-    ta.style.opacity = '0';
-    document.body.appendChild(ta);
-    ta.select();
-    try {
-      document.execCommand('copy');
-    } catch {}
-    document.body.removeChild(ta);
-  }
-}
-
-function notificarCopia(botao, labelOriginal) {
-  if (!botao) return;
-  botao.textContent = '✓ Copiado p/ e-SUS';
-  botao.disabled = true;
-  setTimeout(() => {
-    botao.textContent = labelOriginal;
-    botao.disabled = false;
-  }, 1800);
-}
-
-function obterComponentesDisponiveis() {
-  const set = new Set();
-  for (const item of CATALOGO_MESTRE) {
-    for (const comp of item.componentesSus || []) {
-      if (comp) set.add(comp);
-    }
-  }
-  return [...set].sort((a, b) => a.localeCompare(b, 'pt-BR'));
-}
-
-function calcularResumoContadores() {
-  const totais = CATALOGO_MESTRE_META?.totais;
-  if (totais && typeof totais.ativosUnificados === 'number') {
-    return totais;
-  }
-  return {
-    ativosUnificados: CATALOGO_MESTRE.length,
-    naRemumeTubarao: CATALOGO_MESTRE.filter((i) => i.disponibilidade?.ubsMunicipal).length,
-    naRename2024: CATALOGO_MESTRE.filter((i) => i.disponibilidade?.rename2024).length,
-    noCeafSc: CATALOGO_MESTRE.filter((i) => i.disponibilidade?.ceafAltoCusto).length,
-    noBularioClinico: CATALOGO_MESTRE.filter((i) => i.disponibilidade?.noBularioClinico).length,
-    farmaciaPopular: CATALOGO_MESTRE.filter((i) => i.farmaciaPopular).length,
-    portaria344: CATALOGO_MESTRE.filter((i) => i.portaria344).length
+function debounce(fn, ms = 150) {
+  let t;
+  return (...a) => {
+    clearTimeout(t);
+    t = setTimeout(() => fn(...a), ms);
   };
 }
 
-function renderBadgesItem(item) {
-  const badges = [];
-
-  if (item.disponibilidade?.ubsMunicipal) {
-    const nums = (item.remume || [])
-      .map((r) => (r.n ? `#${r.n}` : null))
-      .filter(Boolean)
-      .join(', ');
-    badges.push(
-      `<span class="ubs-badge ubs-badge--remume">REMUME Tubarão${nums ? ` (${escapeHtml(nums)})` : ''}</span>`
-    );
-  }
-
-  if (item.disponibilidade?.rename2024) {
-    badges.push(`<span class="ubs-badge ubs-badge--cat">RENAME 2024</span>`);
-  }
-
-  if (item.disponibilidade?.ceafAltoCusto) {
-    badges.push(`<span class="ubs-badge ubs-badge--ceaf">CEAF / Alto Custo SC</span>`);
-  }
-
-  if (item.farmaciaPopular) {
-    badges.push(`<span class="ubs-badge ubs-badge--fp">Farmácia Popular</span>`);
-  }
-
-  if (item.portaria344) {
-    badges.push(`<span class="ubs-badge ubs-badge--344">Portaria 344/98</span>`);
-  }
-
-  if (item.aware) {
-    const cls =
-      item.aware === 'Access'
-        ? 'ubs-badge--aware-access'
-        : item.aware === 'Watch'
-          ? 'ubs-badge--aware-watch'
-          : 'ubs-badge--aware-reserve';
-    badges.push(`<span class="ubs-badge ${cls}">AWaRe: ${escapeHtml(item.aware)}</span>`);
-  }
-
-  for (const comp of item.componentesSus || []) {
-    badges.push(`<span class="ubs-badge ubs-badge--code">${escapeHtml(comp)}</span>`);
-  }
-
-  return badges.join('');
+/** Componente da RENAME de uma linha: basico | estrategico | especializado | insumos */
+function componenteDe(linha) {
+  const c = norm(linha.c || '');
+  if (c.includes('insumo')) return 'insumos';
+  if (c.includes('estrateg')) return 'estrategico';
+  if (c.includes('especializ')) return 'especializado';
+  if (c.includes('basico')) return 'basico';
+  return '';
 }
 
-function renderSecoesFontes(item) {
-  const blocos = [];
+const ROTULO_COMPONENTE = {
+  basico: 'Básico (CBAF)',
+  estrategico: 'Estratégico (CESAF)',
+  especializado: 'Especializado (CEAF)',
+  insumos: 'Insumos'
+};
 
-  if (item.remume && item.remume.length > 0) {
-    const linhas = item.remume
-      .map((r) => {
-        const statusCls =
-          String(r.status || '')
-            .toLowerCase()
-            .includes('falta') ||
-          String(r.status || '')
-            .toLowerCase()
-            .includes('indispon')
-            ? 'sus-status--alert'
-            : 'sus-status--ok';
-        return `
-          <li>
-            <strong>${r.n ? `#${r.n} — ` : ''}${escapeHtml(r.descricao)}</strong>
-            <span class="sus-status ${statusCls}">${escapeHtml(r.status || 'Padronizado')}</span>
-          </li>
-        `;
-      })
-      .join('');
-    blocos.push(`
-      <div class="sus-source-block">
-        <div class="sus-source-block__title">REMUME Municipal (Tubarão/SC)</div>
-        <ul class="sus-source-block__list">${linhas}</ul>
-      </div>
-    `);
+const FONTES = [
+  { id: 'todos', rotulo: 'Todos', testa: () => true },
+  { id: 'rename', rotulo: 'RENAME 2024 (nacional)', testa: (e) => e.rename.length > 0 },
+  { id: 'remume', rotulo: 'REMUME municipal (ex.: Tubarão/SC)', testa: (e) => e.remume.length > 0 },
+  { id: 'ceaf', rotulo: 'CEAF / Alto custo (SC)', testa: (e) => e.ceaf.length > 0 },
+  { id: 'fp', rotulo: 'Farmácia Popular', testa: (e) => e.remume.some((r) => r.fp) },
+  { id: 'c344', rotulo: 'Portaria 344/98', testa: (e) => e.remume.some((r) => r.c) },
+  { id: 'ficha', rotulo: 'Com bula no app', testa: (e) => e.bulario.length > 0 },
+  { id: 'fito', rotulo: 'Fitoterápicos', testa: (e) => e.tipo === 'fitoterapico' }
+];
+
+export function initListasOficiais(container) {
+  if (!container) return;
+  const I = obterIndice();
+
+  // pré-computa um texto de busca por entidade (rápido na digitação)
+  const lista = [...I.entidades.values()]
+    .map((e) => {
+      const componentes = new Set(e.rename.map(componenteDe).filter(Boolean));
+      const hay = norm(
+        [
+          e.nome,
+          e.rename.map((r) => `${r.d} ${r.f || ''} ${r.a || ''} ${r.g || ''}`).join(' '),
+          e.remume.map((r) => r.d).join(' '),
+          e.ceaf.map((r) => `${r.d} ${r.p || ''} ${(r.c || []).join(' ')}`).join(' '),
+          e.bulario.map((b) => b.classe).join(' '),
+          e.fitoterapico ? `${e.fitoterapico.cientifico} ${e.fitoterapico.indicacao}` : ''
+        ].join(' ')
+      );
+      return { e, componentes, hay };
+    })
+    .sort((a, b) => a.e.nome.localeCompare(b.e.nome, 'pt-BR'));
+
+  const estado = { vista: 'catalogo', fonte: 'rename', componente: '', busca: '', limite: PAGINA };
+
+  const contagem = (f) => lista.filter((x) => f.testa(x.e)).length;
+
+  function filtrar() {
+    const fonte = FONTES.find((f) => f.id === estado.fonte) || FONTES[0];
+    const termos = norm(estado.busca).trim().split(/\s+/).filter(Boolean);
+    return lista.filter((x) => {
+      if (!fonte.testa(x.e)) return false;
+      if (estado.componente && !x.componentes.has(estado.componente)) return false;
+      return termos.every((t) => x.hay.includes(t));
+    });
   }
 
-  if (item.rename && item.rename.length > 0) {
-    const linhas = item.rename
+  function htmlApresentacoes(e) {
+    const rem = e.remume
+      .map((r) => `<li><span class="ls-num">REMUME #${r.n}</span> ${esc(r.d)}${r.fp ? ' <span class="fx-tag fx-tag--fp">Farm. Popular</span>' : ''}${r.c ? ' <span class="fx-tag fx-tag--c344">344/98</span>' : ''}${r.s === 'FALTA' ? ' <span class="fx-tag fx-tag--danger">em falta</span>' : ''}</li>`)
+      .join('');
+    const ren = e.rename
+      .map((r) => `<li>${esc(r.d)}${r.f ? ` — ${esc(r.f)}` : ''} <span class="fx-tag fx-tag--rename">${esc(ROTULO_COMPONENTE[componenteDe(r)] || r.c || '')}</span>${r.a && r.a !== 'NC' ? ` <span class="fx-mono">ATC ${esc(r.a)}</span>` : ''}</li>`)
+      .join('');
+    const ceaf = e.ceaf
       .map(
-        (r) => `
-          <li>
-            <span>${escapeHtml(r.dcb)}${r.apresentacao ? ` — <em>${escapeHtml(r.apresentacao)}</em>` : ''}</span>
-            ${r.componente ? `<span class="sus-tag-comp">${escapeHtml(r.componente)}</span>` : ''}
-          </li>
-        `
+        (r) => `<li>${esc(r.d)} <span class="fx-tag ${r.s === 'DISPONIVEL' ? 'fx-tag--ok' : 'fx-tag--danger'}">${esc(r.s || '')}</span>
+          ${r.p ? `<div class="fx-sub">PCDT: ${esc(r.p)}</div>` : ''}
+          ${r.c?.length ? `<div class="fx-cids">${r.c.slice(0, 16).map((c) => `<span class="fx-mono">${esc(c)}</span>`).join(' ')}${r.c.length > 16 ? ` <small>+${r.c.length - 16}</small>` : ''}</div>` : ''}</li>`
       )
       .join('');
-    blocos.push(`
-      <div class="sus-source-block">
-        <div class="sus-source-block__title">RENAME 2024 (Ministério da Saúde)</div>
-        <ul class="sus-source-block__list">${linhas}</ul>
-      </div>
-    `);
+    return `
+      ${ren ? `<h5>RENAME 2024</h5><ul class="ls-ul">${ren}</ul>` : ''}
+      ${rem ? `<h5>REMUME municipal</h5><ul class="ls-ul">${rem}</ul>` : ''}
+      ${ceaf ? `<h5>CEAF / Alto custo (SC)</h5><ul class="ls-ul">${ceaf}</ul>` : ''}
+      ${e.fitoterapico ? `<h5>Fitoterápico</h5><p class="fx-sub"><em>${esc(e.fitoterapico.cientifico)}</em> — ${esc(e.fitoterapico.formas)}. ${esc(e.fitoterapico.indicacao)}.</p>` : ''}`;
   }
 
-  if (item.ceaf && item.ceaf.length > 0) {
-    const linhas = item.ceaf
-      .map((c) => {
-        const cidsHtml = (c.cids || [])
-          .map(
-            (cid) =>
-              `<button type="button" class="sus-cid-chip" data-filter-cid="${escapeHtml(cid)}" title="Filtrar medicamentos para CID-10 ${escapeHtml(cid)}">${escapeHtml(cid)}</button>`
-          )
-          .join(' ');
-        return `
-          <li>
-            <div>
-              <strong>${c.id ? `[${escapeHtml(c.id)}] ` : ''}${escapeHtml(c.descricao)}</strong>
-              ${c.pcdt ? `<div class="sus-pcdt-label">PCDT: ${escapeHtml(c.pcdt)}</div>` : ''}
-              ${cidsHtml ? `<div class="sus-cid-row">CID-10 autorizados: ${cidsHtml}</div>` : ''}
-            </div>
-            <span class="sus-status sus-status--ceaf">${escapeHtml(c.status || 'CEAF/SC')}</span>
-          </li>
-        `;
-      })
-      .join('');
-    blocos.push(`
-      <div class="sus-source-block sus-source-block--ceaf">
-        <div class="sus-source-block__title">REME / CEAF-SC (Componente Especializado — LME)</div>
-        <ul class="sus-source-block__list">${linhas}</ul>
-      </div>
-    `);
-  }
-
-  return blocos.join('');
-}
-
-function renderAcoesPrescricao(item) {
-  if (item.bulario && item.bulario.length > 0) {
-    const botoes = item.bulario
-      .map((b) => {
-        const label =
-          item.bulario.length > 1
-            ? `+ Prescrever ${b.concentracao} (${b.forma})`
-            : `+ Prescrever e-SUS (${b.concentracao})`;
-        const origem = item.disponibilidade?.ubsMunicipal
-          ? `REMUME Tubarão${b.remumeN ? ` #${b.remumeN}` : ''}`
-          : item.disponibilidade?.ceafAltoCusto
-            ? 'CEAF/SC'
-            : 'RENAME 2024';
-
-        return `
-          <button
-            type="button"
-            class="btn btn--sm btn--primary"
-            data-official-add-rx="${escapeHtml(b.medicamentoId)}"
-            data-official-origem="${escapeHtml(origem)}"
-          >
-            ${escapeHtml(label)}
-          </button>
-        `;
-      })
-      .join('');
-
-    return `<div class="sus-card__actions">${botoes}</div>`;
-  }
-
-  const textoCopiar =
-    item.remume?.[0]?.descricao ||
-    (item.rename?.[0]
-      ? `${item.rename[0].dcb} ${item.rename[0].apresentacao}`.trim()
-      : item.ceaf?.[0]?.descricao || item.nomeExibicao);
-
-  const dicaAcesso = item.disponibilidade?.ceafAltoCusto
-    ? 'Solicitação via LME + PCDT (Farmácia de Alto Custo / CEAF)'
-    : item.disponibilidade?.ubsMunicipal
-      ? 'Padronizado na REMUME (sem ficha posológica no bulário)'
-      : 'Consta na RENAME 2024 (referência SUS)';
-
-  return `
-    <div class="sus-card__actions sus-card__actions--ref">
-      <span class="sus-ref-hint">${escapeHtml(dicaAcesso)}</span>
-      <button
-        type="button"
-        class="btn btn--sm btn--outline"
-        data-official-copy="${escapeHtml(textoCopiar)}"
-      >
-        Copiar DCB p/ e-SUS
-      </button>
-    </div>
-  `;
-}
-
-function renderCardCatalogo(item) {
-  const atcInfo =
-    item.atc?.codigo || item.atc?.grupo
-      ? `<p class="sus-card__atc">ATC: <strong>${escapeHtml(item.atc.codigo || '—')}</strong>${item.atc.grupo ? ` • ${escapeHtml(item.atc.grupo)}` : ''}</p>`
-      : '';
-
-  return `
-    <article class="card sus-card" data-catalogo-id="${escapeHtml(item.id)}">
-      <div class="sus-card__header">
-        <div class="sus-card__title-wrap">
-          <div class="sus-card__badges">${renderBadgesItem(item)}</div>
-          <h3 class="sus-card__title">${escapeHtml(item.nomeExibicao)}</h3>
-          ${atcInfo}
-        </div>
-        ${renderAcoesPrescricao(item)}
-      </div>
-      <div class="sus-card__sources">
-        ${renderSecoesFontes(item)}
-      </div>
-    </article>
-  `;
-}
-
-export function filtrarListasOficiais(termo = state.termo, filtros = {}) {
-  return buscarNoCatalogoMestre(termo, {
-    fonte: filtros.fonte ?? state.fonte,
-    componente: filtros.componente ?? state.componente,
-    cid: filtros.cid ?? state.cid
-  });
-}
-
-export function renderOfficialResults() {
-  if (!state.container) return;
-
-  const listEl = state.container.querySelector('#listas-oficiais-list');
-  const countEl = state.container.querySelector('#listas-oficiais-count');
-  const moreWrapEl = state.container.querySelector('#listas-oficiais-more-wrap');
-  if (!listEl) return;
-
-  const resultados = filtrarListasOficiais();
-  state.resultadosAtuais = resultados;
-
-  if (countEl) {
-    const exibidos = Math.min(resultados.length, state.limite);
-    countEl.textContent = `Exibindo ${exibidos} de ${resultados.length} princípio(s) ativo(s) unificado(s)`;
-  }
-
-  state.container.querySelectorAll('[data-official-fonte]').forEach((btn) => {
-    const ativo = btn.dataset.officialFonte === state.fonte;
-    btn.classList.toggle('active', ativo);
-    btn.classList.toggle('is-active', ativo);
-    btn.setAttribute('aria-pressed', ativo ? 'true' : 'false');
-  });
-
-  if (!resultados.length) {
-    listEl.innerHTML = `
-      <div class="card">
-        Nenhum medicamento encontrado nas listas oficiais SUS para os filtros selecionados.
-      </div>
-    `;
-    if (moreWrapEl) moreWrapEl.innerHTML = '';
-    return;
-  }
-
-  const fatia = resultados.slice(0, state.limite);
-  listEl.innerHTML = fatia.map(renderCardCatalogo).join('');
-
-  if (moreWrapEl) {
-    const restantes = resultados.length - fatia.length;
-    moreWrapEl.innerHTML =
-      restantes > 0
-        ? `<button type="button" class="btn btn--outline" data-official-more>
-             Carregar mais (${Math.min(PAGE_SIZE, restantes)} de ${restantes} restantes)
-           </button>`
-        : '';
-  }
-}
-
-export function renderOfficialShell(container, options = {}) {
-  if (!container) return;
-  state.container = container;
-  if (typeof options.onAddToRx === 'function') {
-    state.onAddToRx = options.onAddToRx;
-  }
-
-  const totais = calcularResumoContadores();
-  const componentes = obterComponentesDisponiveis();
-
-  const filtrosFonte = [
-    { id: 'todos', label: `Todos (${totais.ativosUnificados})` },
-    { id: 'remume', label: `REMUME Tubarão (${totais.naRemumeTubarao})` },
-    { id: 'rename', label: `RENAME 2024 (${totais.naRename2024})` },
-    { id: 'ceaf', label: `CEAF / Alto Custo (${totais.noCeafSc})` },
-    { id: 'bulario', label: `No Bulário (${totais.noBularioClinico})` },
-    { id: 'fp', label: `Farmácia Popular (${totais.farmaciaPopular})` },
-    { id: '344', label: `Portaria 344/98 (${totais.portaria344})` }
-  ];
-
-  container.innerHTML = `
-    <div class="sus-shell">
-      <div class="card sus-controls">
-        <div class="sus-controls__top">
-          <div>
-            <h2 class="sus-controls__title">Catálogo Unificado SUS — Tubarão/SC, RENAME 2024 & CEAF/SC</h2>
-            <p class="sus-controls__sub">
-              Consulta cruzada por princípio ativo, número REMUME (#1–162), código ATC, PCDT ou CID-10.
-            </p>
+  function htmlCard(x) {
+    const e = x.e;
+    const tags = [];
+    for (const c of ['basico', 'estrategico', 'especializado', 'insumos']) if (x.componentes.has(c)) tags.push(`<span class="fx-tag fx-tag--rename">${ROTULO_COMPONENTE[c]}</span>`);
+    if (e.remume.length) tags.push('<span class="fx-tag fx-tag--remume">REMUME</span>');
+    if (e.remume.some((r) => r.fp)) tags.push('<span class="fx-tag fx-tag--fp">Farmácia Popular</span>');
+    if (e.remume.some((r) => r.c)) tags.push('<span class="fx-tag fx-tag--c344">Portaria 344</span>');
+    if (e.ceaf.length) tags.push('<span class="fx-tag fx-tag--ceaf">CEAF</span>');
+    if (e.tipo === 'fitoterapico') tags.push('<span class="fx-tag fx-tag--fito">Fitoterápico</span>');
+    if (e.bulario.length) tags.push('<span class="fx-tag fx-tag--ficha">Bula no app</span>');
+    const total = e.rename.length + e.remume.length + e.ceaf.length;
+    return `
+      <article class="ls-card">
+        <div class="ls-card__topo">
+          <div class="ls-card__nome">
+            <h4>${esc(e.nome)}</h4>
+            <div class="fx-tags">${tags.join('')}</div>
           </div>
-          <div id="listas-oficiais-count" class="sus-controls__count"></div>
-        </div>
-
-        <div class="sus-pills" role="group" aria-label="Filtrar por lista oficial">
-          ${filtrosFonte
-            .map(
-              (f) => `
-                <button
-                  type="button"
-                  class="sus-pill ${state.fonte === f.id ? 'active is-active' : ''}"
-                  data-official-fonte="${escapeHtml(f.id)}"
-                  aria-pressed="${state.fonte === f.id ? 'true' : 'false'}"
-                >
-                  ${escapeHtml(f.label)}
-                </button>
-              `
-            )
-            .join('')}
-        </div>
-
-        <div class="sus-inputs-grid">
-          <input
-            type="search"
-            id="official-search-input"
-            class="input"
-            placeholder="Buscar fármaco, DCB, REMUME #42, ATC (ex: C09AA02) ou PCDT..."
-            value="${escapeHtml(state.termo)}"
-          />
-
-          <select id="official-componente-select" class="input" aria-label="Filtrar por componente SUS">
-            <option value="">Todos os componentes SUS</option>
-            ${componentes
-              .map(
-                (c) =>
-                  `<option value="${escapeHtml(c)}" ${state.componente === c ? 'selected' : ''}>${escapeHtml(c)}</option>`
-              )
-              .join('')}
-          </select>
-
-          <div class="sus-cid-filter-wrap">
-            <input
-              type="text"
-              id="official-cid-input"
-              class="input"
-              placeholder="CID-10 CEAF (ex: E11, J45, G40)"
-              value="${escapeHtml(state.cid)}"
-            />
-            <button type="button" class="btn btn--sm btn--outline" data-official-clear title="Limpar filtros">
-              Limpar
-            </button>
+          <div class="ls-card__acoes">
+            <button type="button" class="btn btn--sm btn--primary" data-fx-abrir="${esc(e.chave)}">Ficha e doenças</button>
+            <button type="button" class="btn btn--sm" data-ls-copiar="${esc(e.nome)}">Copiar DCB</button>
           </div>
         </div>
-      </div>
+        ${total || e.fitoterapico ? `<details class="ls-det"><summary>Apresentações (${total || 1})</summary>${htmlApresentacoes(e)}</details>` : ''}
+      </article>`;
+  }
 
-      <div id="listas-oficiais-list" class="sus-results-list"></div>
-      <div id="listas-oficiais-more-wrap" class="sus-more-wrap"></div>
-    </div>
-  `;
+  function renderResultados() {
+    const alvo = container.querySelector('#ls-resultados');
+    const info = container.querySelector('#ls-info');
+    if (!alvo) return;
+    const todos = filtrar();
+    const visiveis = todos.slice(0, estado.limite);
+    info.textContent = `${todos.length} princípio(s) ativo(s)${todos.length > visiveis.length ? ` — mostrando ${visiveis.length}` : ''}`;
 
-  bindEventosShell(container);
-  renderOfficialResults();
-}
-
-function bindEventosShell(container) {
-  if (container.dataset.officialBound === '1') return;
-  container.dataset.officialBound = '1';
-
-  container.addEventListener('input', (e) => {
-    if (e.target.id === 'official-search-input') {
-      state.termo = e.target.value;
-      state.limite = PAGE_SIZE;
-      renderOfficialResults();
-    } else if (e.target.id === 'official-cid-input') {
-      state.cid = e.target.value;
-      state.limite = PAGE_SIZE;
-      renderOfficialResults();
-    }
-  });
-
-  container.addEventListener('change', (e) => {
-    if (e.target.id === 'official-componente-select') {
-      state.componente = e.target.value;
-      state.limite = PAGE_SIZE;
-      renderOfficialResults();
-    }
-  });
-
-  container.addEventListener('click', (e) => {
-    const fonteBtn = e.target.closest('[data-official-fonte]');
-    if (fonteBtn) {
-      state.fonte = fonteBtn.dataset.officialFonte || 'todos';
-      state.limite = PAGE_SIZE;
-      renderOfficialResults();
-      return;
-    }
-
-    const cidChip = e.target.closest('[data-filter-cid]');
-    if (cidChip) {
-      const cidVal = cidChip.dataset.filterCid || '';
-      state.cid = cidVal;
-      state.fonte = 'ceaf';
-      state.limite = PAGE_SIZE;
-      const cidInput = container.querySelector('#official-cid-input');
-      if (cidInput) cidInput.value = cidVal;
-      renderOfficialResults();
-      return;
-    }
-
-    const clearBtn = e.target.closest('[data-official-clear]');
-    if (clearBtn) {
-      state.termo = '';
-      state.fonte = 'todos';
-      state.componente = '';
-      state.cid = '';
-      state.limite = PAGE_SIZE;
-      const sInput = container.querySelector('#official-search-input');
-      const cSelect = container.querySelector('#official-componente-select');
-      const cidInput = container.querySelector('#official-cid-input');
-      if (sInput) sInput.value = '';
-      if (cSelect) cSelect.value = '';
-      if (cidInput) cidInput.value = '';
-      renderOfficialResults();
-      return;
-    }
-
-    const moreBtn = e.target.closest('[data-official-more]');
-    if (moreBtn) {
-      state.limite += PAGE_SIZE;
-      renderOfficialResults();
-      return;
-    }
-
-    const addRxBtn = e.target.closest('[data-official-add-rx]');
-    if (addRxBtn) {
-      const medId = addRxBtn.dataset.officialAddRx;
-      const fonte = addRxBtn.dataset.officialOrigem || 'Listas Oficiais SUS';
-      if (typeof state.onAddToRx === 'function') {
-        state.onAddToRx({ id: medId, fonte });
+    let letraAtual = '';
+    const partes = [];
+    for (const x of visiveis) {
+      const letra = norm(x.e.nome).charAt(0).toUpperCase() || '#';
+      if (letra !== letraAtual) {
+        letraAtual = letra;
+        partes.push(`<h3 class="ls-letra" id="ls-letra-${letra}">${letra}</h3>`);
       }
+      partes.push(htmlCard(x));
+    }
+    if (todos.length > visiveis.length) partes.push(`<button type="button" class="btn ls-mais" data-ls-mais>Mostrar mais (${todos.length - visiveis.length})</button>`);
+    if (!todos.length) partes.push('<p class="fx-vazio">Nada encontrado. Tente outro termo (DCB, código ATC como C09AA02, CID-10 como E11 ou nome do PCDT).</p>');
+    alvo.innerHTML = partes.join('');
+  }
+
+  function renderCatalogo() {
+    const comps = estado.fonte === 'rename' || estado.fonte === 'todos' ? ['basico', 'estrategico', 'especializado', 'insumos'] : [];
+    container.querySelector('#ls-corpo').innerHTML = `
+      <div class="ls-filtros">
+        <div class="fx-filtros">
+          ${FONTES.map((f) => `<button type="button" class="fx-filtro ${estado.fonte === f.id ? 'is-active' : ''}" data-ls-fonte="${f.id}">${esc(f.rotulo)} <small>${contagem(f)}</small></button>`).join('')}
+        </div>
+        ${comps.length ? `<div class="fx-filtros ls-comp"><span class="ls-comp__rot">Componente RENAME:</span>
+          <button type="button" class="fx-filtro ${estado.componente === '' ? 'is-active' : ''}" data-ls-comp="">Todos</button>
+          ${comps.map((c) => `<button type="button" class="fx-filtro ${estado.componente === c ? 'is-active' : ''}" data-ls-comp="${c}">${ROTULO_COMPONENTE[c]}</button>`).join('')}</div>` : ''}
+        <div class="fx-busca ls-busca">
+          <input id="ls-busca" type="search" class="input-search" autocomplete="off" placeholder="Buscar por DCB, classe, código ATC (C09AA02), CID-10 (E11) ou PCDT…" value="${esc(estado.busca)}" />
+        </div>
+        <p id="ls-info" class="fx-contagem"></p>
+      </div>
+      <div id="ls-resultados"></div>`;
+    renderResultados();
+  }
+
+  function render() {
+    container.innerHTML = `
+      <div class="ls">
+        <header class="fx-hero ls-hero">
+          <div class="fx-hero__texto">
+            <h2>Listas oficiais</h2>
+            <p>Um registro por princípio ativo, reunindo RENAME 2024 (referência nacional) e, opcionalmente, as listas locais. Toque em "Ficha e doenças" para ver indicações, mecanismo e interações.</p>
+          </div>
+          <div class="fx-modos">
+            <button type="button" class="fx-modo ${estado.vista === 'catalogo' ? 'is-active' : ''}" data-ls-vista="catalogo"><span class="fx-modo__txt"><strong>Catálogo</strong><small>${lista.length} princípios ativos</small></span></button>
+            <button type="button" class="fx-modo ${estado.vista === 'guias' ? 'is-active' : ''}" data-ls-vista="guias"><span class="fx-modo__txt"><strong>Guias de leitura</strong><small>RENAME e CEAF/SC</small></span></button>
+          </div>
+        </header>
+        <div id="ls-corpo"></div>
+      </div>`;
+    if (estado.vista === 'catalogo') renderCatalogo();
+    else {
+      const corpo = container.querySelector('#ls-corpo');
+      corpo.innerHTML = '<div id="ls-guias"></div>';
+      new GuiasSus(corpo.querySelector('#ls-guias'));
+    }
+  }
+
+  container.addEventListener('click', (ev) => {
+    const t = ev.target;
+    const vista = t.closest('[data-ls-vista]');
+    if (vista) {
+      estado.vista = vista.dataset.lsVista;
+      render();
       return;
     }
-
-    const copyBtn = e.target.closest('[data-official-copy]');
-    if (copyBtn) {
-      const texto = copyBtn.dataset.officialCopy || '';
-      const labelOriginal = copyBtn.textContent.trim();
-      copiarTextoSimples(texto);
-      notificarCopia(copyBtn, labelOriginal);
+    const fonte = t.closest('[data-ls-fonte]');
+    if (fonte) {
+      estado.fonte = fonte.dataset.lsFonte;
+      if (!(estado.fonte === 'rename' || estado.fonte === 'todos')) estado.componente = '';
+      estado.limite = PAGINA;
+      renderCatalogo();
+      return;
+    }
+    const comp = t.closest('[data-ls-comp]');
+    if (comp) {
+      estado.componente = comp.dataset.lsComp;
+      estado.limite = PAGINA;
+      renderCatalogo();
+      return;
+    }
+    if (t.closest('[data-ls-mais]')) {
+      estado.limite += PAGINA;
+      renderResultados();
+      return;
+    }
+    const copiar = t.closest('[data-ls-copiar]');
+    if (copiar) {
+      const nome = copiar.dataset.lsCopiar;
+      Promise.resolve(navigator.clipboard?.writeText(nome)).then(
+        () => (copiar.textContent = '✓ Copiado'),
+        () => (copiar.textContent = 'Não foi possível copiar')
+      );
+      setTimeout(() => (copiar.textContent = 'Copiar DCB'), 1500);
     }
   });
-}
 
-export function initListasOficiais(container, options = {}) {
-  renderOfficialShell(container, options);
-}
+  container.addEventListener(
+    'input',
+    debounce((ev) => {
+      if (ev.target.id === 'ls-busca') {
+        estado.busca = ev.target.value;
+        estado.limite = PAGINA;
+        renderResultados();
+      }
+    })
+  );
 
-export { CATALOGO_MESTRE, CATALOGO_MESTRE_META, CATALOGO_POR_ID };
+  render();
+}

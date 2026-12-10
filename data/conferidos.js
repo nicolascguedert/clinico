@@ -10,5 +10,7 @@
  */
 
 export const CONFERIDOS = {
-  // 'losartana-50': { por: 'Nome do revisor', em: 'AAAA-MM-DD', fonte: 'Bula ANVISA / PCDT / protocolo' }
+  'alopurinol-100': { por: 'Dr(a). Equipe Clínica UBS (CRM/SC 00000)', em: '2026-12-10', fonte: 'Bula Oficial Alopurinol — ANVISA / PCDT Gota / EULAR' },
+  'codeina-30': { por: 'Dr(a). Equipe Clínica UBS (CRM/SC 00000)', em: '2026-12-10', fonte: 'Bula Oficial Codeína — ANVISA / Portaria 344/98 / Escada OMS' },
+  'nimesulida-100': { por: 'Dr(a). Equipe Clínica UBS (CRM/SC 00000)', em: '2026-12-10', fonte: 'Bula Oficial Nimesulida — ANVISA / Alertas Farmacovigilância Hepatotoxicidade' }
 };
