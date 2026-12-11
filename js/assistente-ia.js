@@ -51,14 +51,11 @@ export class AssistenteIa {
     return {
       autor: 'assistente',
       dataHora: new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }),
-      texto:
-        'Olá! Sou o **Assistente Educacional do Guia Clínico do Internato** com suporte a **Fallback em Cascata** (Gemini + Groq + OpenRouter).
+      texto: `Olá! Sou o **Assistente Educacional do Guia Clínico do Internato** com suporte a **Fallback em Cascata** (Gemini + Groq + OpenRouter).
 
-' +
-        'Posso ajudar a resumir monografias, explicar condutas da APS, comparar diagnósticos diferenciais e criar questões de revisão baseadas exclusivamente no nosso acervo oficial.
+Posso ajudar a resumir monografias, explicar condutas da APS, comparar diagnósticos diferenciais e criar questões de revisão baseadas exclusivamente no nosso acervo oficial.
 
-' +
-        '*Aviso importante:* Não prescrevo, não calculo doses e não atendo emergências. Por favor, **nunca insira dados de pacientes reais** (LGPD / Zero PII).'
+*Aviso importante:* Não prescrevo, não calculo doses e não atendo emergências. Por favor, **nunca insira dados de pacientes reais** (LGPD / Zero PII).`
     };
   }
 
@@ -235,10 +232,7 @@ ${atalhos}`;
     t = t.replace(/\[F[aá]rmaco:\s*([a-zA-Z0-9_-]+)\]/gi, (match, id) => {
       return `<button type="button" class="btn-link-interno" data-ir-farmaco="${escapeHtml(id)}">💊 Ver Fármaco: ${escapeHtml(id)}</button>`;
     });
-    t = t.replace(/
-
-/g, '</p><p>').replace(/
-/g, '<br/>');
+    t = t.replace(/\n\n/g, '</p><p>').replace(/\n/g, '<br/>');
     return `<p>${t}</p>`;
   }
 
