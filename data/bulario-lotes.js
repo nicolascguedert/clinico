@@ -66,7 +66,7 @@ export const BULARIO_LOTES = [
         'Depressão medular: leucopenia grave, trombocitopenia e agranulocitose',
         'Vasculite necrotizante e hepatite colestática fulminante'
       ]
-    ],
+    }, // <--- CORRIGIDO AQUI
     efeitosEsperadosMonitoramento: [
       'Mobilização dos cristais teciduais de urato no início da terapia com alopurinol pode precipitar crises gotosas autolimitadas (manter profilaxia anti-inflamatória concomitante)'
     ],
