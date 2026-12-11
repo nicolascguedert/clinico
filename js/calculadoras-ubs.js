@@ -1,17 +1,25 @@
 /**
  * js/calculadoras-ubs.js
- * Calculadoras Clínicas Beira-Leito & Integração com Prescritor e-SUS (v3.0.0 - Sessão 5)
- * Escores implementados:
- * 1. CKD-EPI 2021 & Cockcroft-Gault (Função Renal)
- * 2. Calculadora de Dose Pediátrica por Peso
- * 3. CURB-65 (Gravidade de PAC)
- * 4. CHA₂DS₂-VASc (Risco Tromboembólico na FA)
- * 5. HAS-BLED (Risco Hemorrágico na FA)
- * 6. Estratificação de Risco Cardiovascular APS (SBC / HEARTS)
- * 7. Escore de Wells (Trombose Venosa Profunda - TVP)
- * 8. Escore de Wells (Tromboembolismo Pulmonar - TEP)
+ * Calculadoras Clínicas Beira-Leito & Apoio à Decisão Médica (v3.10.0 - Sessão 22)
+ *
+ * Módulos integrados:
+ * 1. TFG Estimada: CKD-EPI 2021 (sem raça) e Cockcroft-Gault
+ * 2. Calculadora de Dose Pediátrica por Peso e Idade com Motor de Segurança
+ * 3. Escore CURB-65 (Pneumonia Adquirida na Comunidade)
+ * 4. Escore CHA₂DS₂-VASc (Risco Tromboembólico na Fibrilação Atrial)
+ * 5. Escore HAS-BLED (Risco Hemorrágico em Anticoagulação)
+ * 6. Estratificação de Risco Cardiovascular APS (SBC 2017/2020) & Classificação da PA (SBH 2020)
+ * 7. Escore de Wells para TVP
+ * 8. Escore de Wells para TEP
  * 9. Escore de Child-Pugh (Cirrose Hepática)
  */
+
+import { PROTOCOLOS_DOSES_PEDIATRICAS } from '../data/protocolos-doses-pediatricas.js';
+import { obterIndice } from './farmaco-index.js';
+import { normalizarAtivo } from '../data/schema-ubs.js';
+
+export const PROTOCOLOS_PEDIATRICOS = PROTOCOLOS_DOSES_PEDIATRICAS;
+export const PROTOCOLOS_PEDIATRICOS_UBS = PROTOCOLOS_DOSES_PEDIATRICAS;
 
 function escapeHtml(texto = '') {
   return String(texto)
@@ -22,9 +30,39 @@ function escapeHtml(texto = '') {
     .replaceAll("'", '&#039;');
 }
 
+function copiarTexto(texto) {
+  if (navigator.clipboard?.writeText) {
+    return navigator.clipboard.writeText(texto).catch(() => {});
+  }
+  const ta = document.createElement('textarea');
+  ta.value = texto;
+  ta.style.position = 'fixed';
+  ta.style.opacity = '0';
+  document.body.appendChild(ta);
+  ta.select();
+  try {
+    document.execCommand('copy');
+  } catch {}
+  document.body.removeChild(ta);
+  return Promise.resolve();
+}
+
+const fmtNum = (n) => String(n).replace('.', ',');
+
+const SUB_ABA_ALIASES = {
+  'ckd-epi': 'renal',
+  'tfg': 'renal',
+  'wells-tvp': 'wellsTvp',
+  'wells-tep': 'wellsTep',
+  'cha2ds2-vasc': 'cha2',
+  'has-bled': 'hasbled',
+  'child-pugh': 'childPugh',
+  'risco-cv': 'rcv'
+};
+
 /* ======================================================================
    1. FUNÇÃO RENAL (CKD-EPI 2021 & COCKCROFT-GAULT)
-   ====================================================================== */
+====================================================================== */
 export function calcularCkdEpi2021(creatinina, idade, sexo = 'F') {
   const cr = Number(creatinina);
   const id = Number(idade);
@@ -123,263 +161,275 @@ export function calcularCockcroftGault(creatinina, idade, sexo = 'F', pesoKg = n
 }
 
 /* ======================================================================
-   2. PEDIATRIA (DOSES POR PESO)
-   ====================================================================== */
-export const PROTOCOLOS_PEDIATRICOS = [
-  {
-    id: 'amoxicilina-padrao', medicamentoId: 'amoxicilina-susp', grupo: 'Antimicrobianos',
-    nome: 'Amoxicilina 250 mg/5 mL', ativo: 'amoxicilina', concentracao: '250 mg/5 mL (50 mg/mL)', forma: 'Suspensão oral', via: 'Oral',
-    mgPorMl: 50, tipo: 'dia', doseMgKgDia: 50, tomadasDia: 3, maxMgDia: 1500,
-    intervaloTexto: 'de 8 em 8 horas', duracaoPadrao: '7 dias', quantidadePadrao: '01 a 02 frascos (150 mL)',
-    indicacao: 'Faringoamigdalite estreptocócica, OMA leve, sinusite, pneumonia comunitária leve.',
-    orientacao: 'Agitar bem antes de usar. Conservar em geladeira após reconstituição e descartar sobras após 14 dias. Em OMA grave ou risco de pneumococo resistente, considerar esquema de dose dobrada (90 mg/kg/dia).', remumeN: 15
-  },
-  {
-    id: 'amoxicilina-dobrada', medicamentoId: 'amoxicilina-susp', grupo: 'Antimicrobianos',
-    nome: 'Amoxicilina 250 mg/5 mL (Dose Dobrada — OMA/PAC)', ativo: 'amoxicilina', concentracao: '250 mg/5 mL (50 mg/mL)', forma: 'Suspensão oral', via: 'Oral',
-    mgPorMl: 50, tipo: 'dia', doseMgKgDia: 90, tomadasDia: 2, maxMgDia: 3000,
-    intervaloTexto: 'de 12 em 12 horas', duracaoPadrao: '7 a 10 dias', quantidadePadrao: '02 frascos (150 mL)',
-    indicacao: 'Otite média aguda e pneumonia comunitária (alta dose, cobertura de pneumococo de sensibilidade reduzida).',
-    orientacao: 'Esquema de alta dose (80–90 mg/kg/dia) preconizado pela SBP para OMA e PAC comunitária. Agitar bem antes de cada administração.', remumeN: 15
-  },
-  {
-    id: 'amox-clav', medicamentoId: 'amoxicilina-clavulanato-susp', grupo: 'Antimicrobianos',
-    nome: 'Amoxicilina + Clavulanato 250 + 62,5 mg/5 mL (dose pela amoxicilina)', ativo: 'amoxicilina + clavulanato', concentracao: '250 + 62,5 mg/5 mL', forma: 'Suspensão oral', via: 'Oral',
-    mgPorMl: 50, tipo: 'dia', doseMgKgDia: 45, tomadasDia: 2, maxMgDia: 1750,
-    intervaloTexto: 'de 12 em 12 horas', duracaoPadrao: '7 a 10 dias', quantidadePadrao: '01 a 02 frascos',
-    indicacao: 'Sinusite/OMA após falha de amoxicilina isolada, mordeduras, infecção de partes moles com anaeróbios.',
-    orientacao: 'A dose em mg/kg refere-se estritamente à base de AMOXICILINA (relação 4:1). Administrar imediatamente antes das refeições para diminuir náuseas e diarreia.', remumeN: 14
-  },
-  {
-    id: 'azitromicina-ped', medicamentoId: 'azitromicina-susp', grupo: 'Antimicrobianos',
-    nome: 'Azitromicina 200 mg/5 mL (40 mg/mL)', ativo: 'azitromicina', concentracao: '200 mg/5 mL', forma: 'Suspensão oral', via: 'Oral',
-    mgPorMl: 40, tipo: 'dia', doseMgKgDia: 10, tomadasDia: 1, maxMgDia: 500,
-    intervaloTexto: '1 vez ao dia', duracaoPadrao: '3 a 5 dias', quantidadePadrao: '01 frasco',
-    indicacao: 'Alternativa em alergia a beta-lactâmico; coqueluche; pneumonia atípica (Mycoplasma/Chlamydia).',
-    orientacao: 'Tomar 1 vez ao dia (máx. 500 mg/dia = 12,5 mL). Administrar 1h antes ou 2h após refeição para melhor absorção.', remumeN: 21
-  },
-  {
-    id: 'claritromicina-ped', medicamentoId: 'claritromicina-susp', grupo: 'Antimicrobianos',
-    nome: 'Claritromicina 250 mg/5 mL (50 mg/mL)', ativo: 'claritromicina', concentracao: '250 mg/5 mL', forma: 'Suspensão oral', via: 'Oral',
-    mgPorMl: 50, tipo: 'dia', doseMgKgDia: 15, tomadasDia: 2, maxMgDia: 1000,
-    intervaloTexto: 'de 12 em 12 horas', duracaoPadrao: '7 a 10 dias', quantidadePadrao: '01 frasco',
-    indicacao: 'Coqueluche, pneumonia atípica, faringoamigdalite em alérgicos a penicilina.',
-    orientacao: 'Dose máxima de 500 mg/dose (1.000 mg/dia). Inibe CYP3A4 com múltiplas interações; atenção ao risco de prolongamento do intervalo QT.'
-  },
-  {
-    id: 'cefalexina-ped', medicamentoId: 'cefalexina-susp', grupo: 'Antimicrobianos',
-    nome: 'Cefalexina 250 mg/5 mL (50 mg/mL)', ativo: 'cefalexina', concentracao: '250 mg/5 mL', forma: 'Suspensão oral', via: 'Oral',
-    mgPorMl: 50, tipo: 'dia', doseMgKgDia: 50, tomadasDia: 4, maxMgDia: 2000,
-    intervaloTexto: 'de 6 em 6 horas', duracaoPadrao: '7 dias', quantidadePadrao: '01 a 02 frascos',
-    indicacao: 'Impetigo, celulite, furunculose, ITU baixa não complicada.',
-    orientacao: 'Faixa usual de 25 a 50 mg/kg/dia dividida de 6/6h. Agitar bem antes de cada tomada e manter sob refrigeração.', remumeN: 30
-  },
-  {
-    id: 'cefadroxila-ped', medicamentoId: 'cefadroxila-susp', grupo: 'Antimicrobianos',
-    nome: 'Cefadroxila 250 mg/5 mL (50 mg/mL)', ativo: 'cefadroxila', concentracao: '250 mg/5 mL', forma: 'Suspensão oral', via: 'Oral',
-    mgPorMl: 50, tipo: 'dia', doseMgKgDia: 30, tomadasDia: 2, maxMgDia: 2000,
-    intervaloTexto: 'de 12 em 12 horas', duracaoPadrao: '7 a 10 dias', quantidadePadrao: '01 frasco',
-    indicacao: 'Infecção de pele e partes moles, faringoamigdalite estreptocócica, ITU não complicada.',
-    orientacao: 'Cefalosporina de 1ª geração com comodidade posológica de 12/12h. Ajustar posologia se disfunção renal.'
-  },
-  {
-    id: 'smx-tmp-ped', medicamentoId: 'sulfametoxazol-trimetoprima-susp', grupo: 'Antimicrobianos',
-    nome: 'Sulfametoxazol + Trimetoprima 200 + 40 mg/5 mL (dose pelo sulfametoxazol)', ativo: 'sulfametoxazol + trimetoprima', concentracao: '200 + 40 mg/5 mL', forma: 'Suspensão oral', via: 'Oral',
-    mgPorMl: 40, tipo: 'dia', doseMgKgDia: 40, tomadasDia: 2, maxMgDia: 1600,
-    intervaloTexto: 'de 12 em 12 horas', duracaoPadrao: '5 a 7 dias', quantidadePadrao: '01 frasco (100 mL)',
-    indicacao: 'ITU não complicada, infecção por MRSA comunitário, diarreia bacteriana suscetível.',
-    orientacao: 'Dose baseada em 40 mg/kg/dia de sulfametoxazol (8 mg/kg/dia de trimetoprima). Contraindicado em menores de 6 semanas a 2 meses pelo risco de kernicterus. Assegurar hidratação copiosa.', remumeN: 123
-  },
-  {
-    id: 'aciclovir-ped', medicamentoId: 'aciclovir-susp', grupo: 'Antimicrobianos',
-    nome: 'Aciclovir 200 mg/5 mL (40 mg/mL) — varicela', ativo: 'aciclovir', concentracao: '200 mg/5 mL', forma: 'Suspensão oral', via: 'Oral',
-    mgPorMl: 40, tipo: 'dose', doseMgKgDose: 20, maxMgDose: 800, dosesDia: 4,
-    intervaloTexto: '4 vezes ao dia (de 6 em 6 horas)', duracaoPadrao: '5 dias', quantidadePadrao: '01 frasco (100 mL)',
-    indicacao: 'Varicela em crianças com risco de complicações (doença cutânea crônica, corticoterapia); gengivoestomatite herpética.',
-    orientacao: 'Iniciar preferencialmente nas primeiras 24–48h do exantema. Máximo de 800 mg por dose. Manter boa hidratação para evitar cristalúria.'
-  },
-  {
-    id: 'oseltamivir-ped', medicamentoId: 'oseltamivir-susp', grupo: 'Antimicrobianos',
-    nome: 'Oseltamivir 6 mg/mL (suspensão) — influenza', ativo: 'oseltamivir', concentracao: '6 mg/mL', forma: 'Suspensão oral', via: 'Oral',
-    tipo: 'faixas', pesoMinKg: 8,
-    faixas: [
-      { ateKg: 15, dose: '30 mg (5 mL)' },
-      { ateKg: 23, dose: '45 mg (7,5 mL)' },
-      { ateKg: 40, dose: '60 mg (10 mL)' },
-      { ateKg: Infinity, dose: '75 mg (12,5 mL)' }
-    ],
-    intervaloTexto: 'de 12 em 12 horas', duracaoPadrao: '5 dias', quantidadePadrao: '01 frasco',
-    indicacao: 'Tratamento de Síndrome Gripal com risco ou Síndrome Respiratória Aguda Grave (SRAG) por Influenza conforme protocolo MS.',
-    orientacao: 'Iniciar o mais precocemente possível (idealmente nas primeiras 48h). Em lactentes < 1 ano utilizar dose por kg (3 mg/kg/dose 12/12h).'
-  },
-  {
-    id: 'penicilina-benzatina-ped', medicamentoId: 'penicilina-benzatina', grupo: 'Antimicrobianos',
-    nome: 'Penicilina G Benzatina IM (faringoamigdalite / febre reumática)', ativo: 'penicilina', concentracao: '600.000 ou 1.200.000 UI', forma: 'Pó para suspensão injetável', via: 'Intramuscular',
-    tipo: 'faixas', pesoMinKg: 5,
-    faixas: [
-      { ateKg: 27, dose: '600.000 UI IM' },
-      { ateKg: Infinity, dose: '1.200.000 UI IM' }
-    ],
-    intervaloTexto: 'em dose única', duracaoPadrao: 'dose única', quantidadePadrao: '01 frasco-ampola',
-    indicacao: 'Faringotonsilite estreptocócica aguda (dose única); profilaxia secundária de febre reumática (a cada 21 dias).',
-    orientacao: 'Aplicação exclusiva intramuscular profunda (glútea), nunca intravenosa. Certificar ausência de alergia a beta-lactâmicos.'
-  },
-  {
-    id: 'albendazol-ped', medicamentoId: 'albendazol-susp', grupo: 'Antiparasitários',
-    nome: 'Albendazol 40 mg/mL (suspensão 400 mg/10 mL)', ativo: 'albendazol', concentracao: '40 mg/mL', forma: 'Suspensão oral', via: 'Oral',
-    tipo: 'faixas', pesoMinKg: 8,
-    faixas: [{ ateKg: Infinity, dose: '400 mg (10 mL)' }],
-    intervaloTexto: 'em dose única', duracaoPadrao: 'dose única', quantidadePadrao: '01 frasco (10 mL)',
-    indicacao: 'Ascaridíase, ancilostomíase, tricuríase, enterobíase (repetir em 14 dias). Giardíase: tomar 400 mg/dia por 5 dias.',
-    orientacao: 'Dose fixa para crianças a partir de 2 anos (400 mg). Entre 1 e 2 anos preconiza-se 200 mg (5 mL). Contraindicado em menores de 1 ano.', remumeN: 8
-  },
-  {
-    id: 'ivermectina-ped', medicamentoId: 'ivermectina-6mg', grupo: 'Antiparasitários',
-    nome: 'Ivermectina 6 mg (comprimido) — estrongiloidíase, escabiose', ativo: 'ivermectina', concentracao: '6 mg', forma: 'Comprimido', via: 'Oral',
-    tipo: 'faixas', pesoMinKg: 15,
-    faixas: [
-      { ateKg: 24, dose: '3 mg (½ comprimido)' },
-      { ateKg: 35, dose: '6 mg (1 comprimido)' },
-      { ateKg: 50, dose: '9 mg (1½ comprimido)' },
-      { ateKg: 65, dose: '12 mg (2 comprimidos)' },
-      { ateKg: 79, dose: '15 mg (2½ comprimidos)' },
-      { ateKg: Infinity, dose: '200 mcg/kg (calcular individualmente)' }
-    ],
-    intervaloTexto: 'em dose única, em jejum', duracaoPadrao: 'dose única (escabiose: repetir em 7–14 dias)', quantidadePadrao: '01 a 02 comprimidos',
-    indicacao: 'Estrongiloidíase, escabiose, pediculose resistente. Equivale a 200 mcg/kg.',
-    orientacao: 'Contraindicado em crianças com menos de 15 kg ou menores de 5 anos de idade. Para escabiose em < 15 kg ou lactentes, usar Permetrina loção tópica.'
-  },
-  {
-    id: 'dipirona-gotas', medicamentoId: 'dipirona-gotas', grupo: 'Analgésicos e Antitérmicos',
-    nome: 'Dipirona Sódica 500 mg/mL (Gotas)', ativo: 'dipirona', concentracao: '500 mg/mL', forma: 'Solução oral (gotas)', via: 'Oral',
-    isGotas: true, gotasPorMl: 20, mgPorMl: 500, tipo: 'dose', doseMgKgDose: 15, maxMgDose: 1000, dosesDia: 4,
-    intervaloTexto: 'até de 6 em 6 horas se dor ou febre >= 37,8 °C', duracaoPadrao: 'Se necessário (até 3 dias)', quantidadePadrao: '01 frasco (10 mL)',
-    indicacao: 'Tratamento de dor e controle térmico.',
-    orientacao: '1 gota a cada 2 kg por tomada (10–15 mg/kg/dose; máx. 40 gotas ou 1.000 mg por dose). Contraindicada em menores de 3 meses ou peso inferior a 5 kg.', remumeN: 44
-  },
-  {
-    id: 'paracetamol-gotas', medicamentoId: 'paracetamol-gotas', grupo: 'Analgésicos e Antitérmicos',
-    nome: 'Paracetamol 200 mg/mL (Gotas)', ativo: 'paracetamol', concentracao: '200 mg/mL', forma: 'Solução oral (gotas)', via: 'Oral',
-    isGotas: true, gotasPorMl: 20, mgPorMl: 200, tipo: 'dose', doseMgKgDose: 12.5, maxMgDose: 750, dosesDia: 5,
-    intervaloTexto: 'de 6 em 6 horas se dor ou febre (máx. 5 doses/dia)', duracaoPadrao: 'Se necessário', quantidadePadrao: '01 frasco (15 mL)',
-    indicacao: 'Dor e febre. Analgésico e antitérmico preferido em suspeita de dengue ou arboviroses.',
-    orientacao: 'Posologia prática: 1 gota por kg de peso por tomada (10–15 mg/kg/dose; máx. 35–40 gotas). Respeitar intervalo mínimo de 4–6 horas para prevenir hepatotoxicidade.', remumeN: 108
-  },
-  {
-    id: 'ibuprofeno-gotas', medicamentoId: 'ibuprofeno-gotas', grupo: 'Analgésicos e Antitérmicos',
-    nome: 'Ibuprofeno 50 mg/mL (Gotas)', ativo: 'ibuprofeno', concentracao: '50 mg/mL', forma: 'Suspensão oral (gotas)', via: 'Oral',
-    isGotas: true, gotasPorMl: 20, mgPorMl: 50, tipo: 'dose', doseMgKgDose: 7.5, maxMgDose: 400, dosesDia: 3,
-    intervaloTexto: 'de 8 em 8 horas se dor ou febre', duracaoPadrao: 'Até 3 dias', quantidadePadrao: '01 frasco (30 mL)',
-    indicacao: 'Dor e febre com componente inflamatório associado.',
-    orientacao: 'Frasco 50 mg/mL (1 gota = 2,5 mg): a dose usual de 5 a 10 mg/kg corresponde a 2 a 4 gotas/kg/dose (aqui calculada a 3 gotas/kg = 7,5 mg/kg; teto de 200 mg em < 30 kg e 400 mg em maiores). Contraindicado em menores de 6 meses e na suspeita de dengue.', remumeN: 59
-  },
-  {
-    id: 'prednisolona-sol', medicamentoId: 'prednisolona-sol', grupo: 'Respiratório e Alergia',
-    nome: 'Prednisolona 3 mg/mL (Solução Oral)', ativo: 'prednisolona', concentracao: '3 mg/mL', forma: 'Solução oral', via: 'Oral',
-    mgPorMl: 3, tipo: 'dia', doseMgKgDia: 1.5, tomadasDia: 1, maxMgDia: 60,
-    intervaloTexto: '1 vez ao dia (pela manhã)', duracaoPadrao: '3 a 5 dias', quantidadePadrao: '01 frasco (60 mL)',
-    indicacao: 'Crise de asma/broncoespasmo (1–2 mg/kg/dia), crupe moderado, reações alérgicas graves.',
-    orientacao: 'Administrar preferencialmente pela manhã em dose única com alimento. Cursos curtos de até 5 dias não exigem redução gradual.', remumeN: 113
-  },
-  {
-    id: 'dexametasona-crupe', medicamentoId: 'dexametasona-ampola', grupo: 'Respiratório e Alergia',
-    nome: 'Dexametasona 4 mg/mL (ampola) — crupe viral', ativo: 'dexametasona', concentracao: '4 mg/mL (ampola de 2,5 mL)', forma: 'Solução injetável (uso oral, IM ou IV)', via: 'Oral / IM / IV',
-    mgPorMl: 4, tipo: 'dose', doseMgKgDose: 0.15, maxMgDose: 10, dosesDia: 1,
-    intervaloTexto: 'em dose única', duracaoPadrao: 'dose única', quantidadePadrao: '01 frasco',
-    indicacao: 'Crupe (laringotraqueíte viral) leve a moderado. Casos moderados/graves: associar nebulização com adrenalina.',
-    orientacao: 'Dose padrão de 0,15 mg/kg em tomada única oral ou parenteral (máx. 10 mg). A solução injetável é bem tolerada por via oral e evita grandes volumes.'
-  },
-  {
-    id: 'dexametasona-asma', medicamentoId: 'dexametasona-ampola', grupo: 'Respiratório e Alergia',
-    nome: 'Dexametasona 4 mg/mL (ampola) — exacerbação de asma', ativo: 'dexametasona', concentracao: '4 mg/mL (ampola de 2,5 mL)', forma: 'Solução injetável (uso oral, IM ou IV)', via: 'Oral / IM / IV',
-    mgPorMl: 4, tipo: 'dose', doseMgKgDose: 0.6, maxMgDose: 16, dosesDia: 1,
-    intervaloTexto: 'em 1 a 2 doses (24 h de intervalo)', duracaoPadrao: '1 a 2 dias', quantidadePadrao: '01 frasco',
-    indicacao: 'Exacerbação aguda de asma (alternativa à prednisolona oral diária por 3 a 5 dias).',
-    orientacao: 'Administrar 0,6 mg/kg (máx. 16 mg). Sempre associar beta-2 agonista inalatório por espaçador. Reavaliar o paciente em 24h.'
-  },
-  {
-    id: 'loratadina-ped', medicamentoId: 'loratadina-xarope', grupo: 'Respiratório e Alergia',
-    nome: 'Loratadina 1 mg/mL (xarope)', ativo: 'loratadina', concentracao: '1 mg/mL', forma: 'Xarope', via: 'Oral',
-    tipo: 'faixas', pesoMinKg: 10,
-    faixas: [
-      { ateKg: 30, dose: '5 mg (5 mL)' },
-      { ateKg: Infinity, dose: '10 mg (10 mL)' }
-    ],
-    intervaloTexto: '1 vez ao dia', duracaoPadrao: 'conforme sintomas', quantidadePadrao: '01 frasco (100 mL)',
-    indicacao: 'Rinite alérgica persistente e urticária aguda/crônica.',
-    orientacao: 'Indicada exclusivamente a partir de 2 anos de idade (contraindicada em < 2 anos). Anti-histamínico de 2ª geração de baixa sedação.'
-  },
-  {
-    id: 'ondansetrona-ped', medicamentoId: 'ondansetrona-sol', grupo: 'Gastrointestinal',
-    nome: 'Ondansetrona 4 mg/5 mL (0,8 mg/mL)', ativo: 'ondansetrona', concentracao: '4 mg/5 mL', forma: 'Solução oral', via: 'Oral',
-    mgPorMl: 0.8, tipo: 'dose', doseMgKgDose: 0.15, maxMgDose: 8, dosesDia: 3,
-    intervaloTexto: 'dose única ou a cada 8 horas se necessário', duracaoPadrao: '1 dia', quantidadePadrao: '01 frasco',
-    indicacao: 'Vômitos incoercíveis na gastroenterite aguda pediátrica para possibilitar a terapia de reidratação oral (TRO).',
-    orientacao: 'Dose de 0,15 mg/kg/dose (máx. 4 mg em < 12 anos e 8 mg em maiores). Contraindicada em < 6 meses. Não substitui os sais de reidratação.'
-  },
-  {
-    id: 'ferro-profilaxia', medicamentoId: 'sulfato-ferroso-gotas', grupo: 'Suplementos',
-    nome: 'Sulfato Ferroso 25 mg Fe/mL (gotas) — profilaxia', ativo: 'sulfato ferroso', concentracao: '25 mg de Fe elementar/mL', forma: 'Solução oral (gotas)', via: 'Oral',
-    isGotas: true, gotasPorMl: 20, mgPorMl: 25, tipo: 'dia', doseMgKgDia: 1, tomadasDia: 1, maxMgDia: 30,
-    intervaloTexto: '1 vez ao dia, longe das refeições lácteas', duracaoPadrao: 'conforme programa (6 a 24 meses)', quantidadePadrao: '01 frasco',
-    indicacao: 'Profilaxia de anemia ferropriva na infância (SBP/MS: 1 mg/kg/dia de ferro elementar).',
-    orientacao: 'A dosagem refere-se ao FERRO ELEMENTAR (1 gota ≈ 1,25 mg Fe). Administrar com água ou suco cítrico longe do leite materno/fórmula.'
-  },
-  {
-    id: 'ferro-tratamento', medicamentoId: 'sulfato-ferroso-gotas', grupo: 'Suplementos',
-    nome: 'Sulfato Ferroso 25 mg Fe/mL (gotas) — tratamento', ativo: 'sulfato ferroso', concentracao: '25 mg de Fe elementar/mL', forma: 'Solução oral (gotas)', via: 'Oral',
-    isGotas: true, gotasPorMl: 20, mgPorMl: 25, tipo: 'dia', doseMgKgDia: 3, tomadasDia: 1, maxMgDia: 60,
-    intervaloTexto: '1 vez ao dia (ou dividido em 2 tomadas), longe das refeições lácteas', duracaoPadrao: '3 meses (manter após normalizar a Hb)', quantidadePadrao: '01 a 02 frascos',
-    indicacao: 'Tratamento da anemia ferropriva (3 a 5 mg/kg/dia de ferro elementar; cálculo fixado em 3 mg/kg/dia).',
-    orientacao: 'Dose referente a FERRO ELEMENTAR. Manter terapêutica por 3 meses após correção da anemia para reconstituição dos estoques de ferritina.'
-  }
-];
+   2. PEDIATRIA (MOTOR DETERMINÍSTICO E SEGURO COM AUDITORIA)
+====================================================================== */
+export function buscarProtocoloPediatrico(protocoloId) {
+  return PROTOCOLOS_DOSES_PEDIATRICAS.find((p) => p.id === protocoloId) || null;
+}
 
-export const PROTOCOLOS_PEDIATRICOS_UBS = PROTOCOLOS_PEDIATRICOS;
-
-const fmtNum = (n) => String(n).replace('.', ',');
-
-export function calcularDosePediatrica(pesoKg, protocoloId) {
+export function calcularDosePediatrica(pesoKg, protocoloId, opcoes = {}) {
   const peso = Number(pesoKg);
-  const proto = PROTOCOLOS_PEDIATRICOS.find((p) => p.id === protocoloId);
-  if (!proto || !Number.isFinite(peso) || peso <= 0 || peso > 120) return null;
+
+  if (typeof protocoloId === 'string' && protocoloId.startsWith('sem-proto:')) {
+    const chave = protocoloId.replace('sem-proto:', '');
+    let nomeExibicao = chave;
+    try {
+      const idx = obterIndice();
+      const ent = idx.obterEntidade(chave);
+      if (ent?.nome) nomeExibicao = ent.nome;
+    } catch {}
+
+    return {
+      semProtocolo: true,
+      foraDaFaixa: true,
+      nomeMedicamento: nomeExibicao,
+      aviso: `O fármaco "${nomeExibicao}" consta no catálogo farmacológico, porém NÃO possui protocolo de dose pediátrica por peso validado cadastrado. O cálculo automatizado foi bloqueado para segurança da criança. Nenhuma dose aproximada deve ser deduzida sem protocolo clínico e apresentação pediátrica específica.`
+    };
+  }
+
+  const proto = buscarProtocoloPediatrico(protocoloId);
+  if (!proto) {
+    return {
+      semProtocolo: true,
+      foraDaFaixa: true,
+      aviso: 'Medicamento selecionado não possui protocolo pediátrico validado cadastrado. Cálculo automatizado bloqueado para segurança do paciente.'
+    };
+  }
+
+  if (!Number.isFinite(peso) || peso <= 0 || peso > 150) {
+    return null;
+  }
 
   if (proto.pesoMinKg && peso < proto.pesoMinKg) {
-    return { proto, peso, foraDaFaixa: true, aviso: `Abaixo do peso mínimo para esta apresentação (${proto.pesoMinKg} kg). Consulte o protocolo/bula.` };
+    return {
+      proto,
+      peso,
+      foraDaFaixa: true,
+      motivo: 'abaixo_peso_minimo',
+      aviso: `Peso informado (${fmtNum(peso)} kg) está abaixo do peso mínimo seguro para este protocolo (${fmtNum(proto.pesoMinKg)} kg). ${proto.contraindicacaoEtaria || proto.orientacao}`
+    };
   }
 
-  if (proto.tipo === 'faixas') {
-    const faixa = proto.faixas.find((f) => peso <= f.ateKg) || proto.faixas[proto.faixas.length - 1];
+  if (proto.pesoMaxKg && peso > proto.pesoMaxKg) {
+    return {
+      proto,
+      peso,
+      foraDaFaixa: true,
+      motivo: 'acima_peso_maximo',
+      aviso: `Peso informado (${fmtNum(peso)} kg) excede o limite pediátrico recomendado para este protocolo (${fmtNum(proto.pesoMaxKg)} kg). Transicione para a apresentação/posologia de adulto.`
+    };
+  }
+
+  const alertasSeguranca = [];
+  const idadeValor = Number(opcoes.idadeValor);
+  let idadeMeses = null;
+  if (Number.isFinite(idadeValor) && idadeValor > 0) {
+    idadeMeses = opcoes.idadeUnidade === 'anos' ? idadeValor * 12 : idadeValor;
+  }
+
+  if (idadeMeses !== null) {
+    if (proto.id === 'dipirona-gotas' && (idadeMeses < 3 || peso < 5)) {
+      alertasSeguranca.push({
+        gravidade: 'contraindicada',
+        titulo: 'CONTRAINDICAÇÃO ETÁRIA: Menores de 3 meses ou < 5 kg',
+        descricao: 'Dipirona é contraindicada em lactentes jovens devido à imaturidade metabólica e risco de hipotensão e agranulocitose.',
+        conduta: 'Utilizar Paracetamol gotas como alternativa analgésica/antitérmica de escolha.'
+      });
+    }
+    if (proto.id === 'ibuprofeno-gotas' && idadeMeses < 6) {
+      alertasSeguranca.push({
+        gravidade: 'contraindicada',
+        titulo: 'CONTRAINDICAÇÃO ETÁRIA: Menores de 6 meses',
+        descricao: 'Ibuprofeno não possui segurança estabelecida em lactentes menores de 6 meses devido a riscos de lesão renal e gastrointestinal.',
+        conduta: 'Substituir por Paracetamol gotas (10 a 15 mg/kg/dose).'
+      });
+    }
+    if (proto.id === 'smx-tmp-ped' && idadeMeses < 2) {
+      alertasSeguranca.push({
+        gravidade: 'contraindicada',
+        titulo: 'CONTRAINDICAÇÃO CRÍTICA: Risco de Kernicterus em < 2 meses',
+        descricao: 'Sulfametoxazol desloca a bilirrubina ligada à albumina sérica, predispondo à encefalopatia bilirrubínica (kernicterus) grave no período neonatal.',
+        conduta: 'Uso formalmente contraindicado. Encaminhar para esquema hospitalar com beta-lactâmico.'
+      });
+    }
+    if (proto.id === 'ivermectina-ped' && (idadeMeses < 60 || peso < 15)) {
+      alertasSeguranca.push({
+        gravidade: 'contraindicada',
+        titulo: 'CONTRAINDICAÇÃO CRÍTICA: Menores de 15 kg ou < 5 anos',
+        descricao: 'Ivermectina ultrapassa a barreira hematoencefálica imatura de lactentes jovens, podendo causar neurotoxicidade grave.',
+        conduta: 'Utilizar Permetrina 5% tópica como tratamento de 1ª linha para escabiose.'
+      });
+    }
+    if (proto.id === 'loratadina-ped' && idadeMeses < 24) {
+      alertasSeguranca.push({
+        gravidade: 'contraindicada',
+        titulo: 'CONTRAINDICAÇÃO ETÁRIA: Menores de 2 anos',
+        descricao: 'Loratadina não é aprovada para crianças com menos de 2 anos na APS.',
+        conduta: 'Priorizar medidas de higiene ambiental e lavagem nasal com soro fisiológico.'
+      });
+    }
+    if (proto.id === 'albendazol-ped' && idadeMeses < 12) {
+      alertasSeguranca.push({
+        gravidade: 'contraindicada',
+        titulo: 'CONTRAINDICAÇÃO ETÁRIA: Menores de 1 ano',
+        descricao: 'Albendazol é contraindicado em lactentes menores de 1 ano de vida.',
+        conduta: 'Avaliar individualmente com pediatra ou adotar medidas higiênicas até completar 12 meses.'
+      });
+    }
+    if (proto.id === 'ondansetrona-ped' && idadeMeses < 6) {
+      alertasSeguranca.push({
+        gravidade: 'contraindicada',
+        titulo: 'CONTRAINDICAÇÃO ETÁRIA: Menores de 6 meses',
+        descricao: 'Ondansetrona não é recomendada na atenção primária em menores de 6 meses.',
+        conduta: 'Focar exclusivamente na Terapia de Reidratação Oral (TRO) fracionada colher a colher.'
+      });
+    }
+  }
+
+  const ctx = opcoes.contexto || {};
+  if (ctx.suspeitaDengue && (proto.chaveAtivo === 'ibuprofeno' || proto.grupo === 'AINEs')) {
+    alertasSeguranca.push({
+      gravidade: 'contraindicada',
+      titulo: 'CONTRAINDICAÇÃO CRÍTICA: Suspeita de Dengue / Arbovirose',
+      descricao: 'AINEs interferem na função plaquetária e elevam drasticamente o risco de hemorragias graves e choque na dengue.',
+      conduta: 'SUSPENDER AINE. Utilizar exclusivamente Dipirona ou Paracetamol com hidratação oral vigorosa.'
+    });
+  }
+  if (ctx.alergiaPenicilina && (proto.chaveAtivo === 'amoxicilina' || proto.chaveAtivo === 'penicilina' || proto.id === 'amox-clav')) {
+    alertasSeguranca.push({
+      gravidade: 'contraindicada',
+      titulo: 'CONTRAINDICAÇÃO CRÍTICA: Alergia a Penicilinas / Beta-lactâmicos',
+      descricao: 'Risco de anafilaxia ou reação alérgica mediada por IgE com derivados da penicilina.',
+      conduta: 'Substituir por Macrolídeo (Azitromicina ou Claritromicina) ou avaliar histórico de reação.'
+    });
+  }
+  if (ctx.insuficienciaRenal && proto.tipoCalculo === 'mg_kg_dia') {
+    alertasSeguranca.push({
+      gravidade: 'moderada',
+      titulo: 'Precaução de Nefropatia: Ajuste de Intervalo',
+      descricao: 'Fármacos de depuração renal exigem ampliação de intervalos ou redução da dose diária.',
+      conduta: 'Avaliar TFG estimada pelo método de Schwartz pediátrico antes da administração contínua.'
+    });
+  }
+
+  const passosCalculo = [];
+
+  if (proto.tipoCalculo === 'faixas') {
+    const faixa = proto.faixas.find((f) => peso <= f.ateKg);
+    if (!faixa) {
+      return {
+        proto,
+        peso,
+        foraDaFaixa: true,
+        motivo: 'fora_das_faixas',
+        aviso: `Peso informado (${fmtNum(peso)} kg) ultrapassa a maior faixa de peso cadastrada para esta apresentação. Calcule individualmente ou utilize apresentação de adulto.`
+      };
+    }
+
+    passosCalculo.push({
+      passo: 1,
+      titulo: 'Enquadramento na faixa de peso',
+      detalhe: `Peso informado (${fmtNum(peso)} kg) enquadra-se na faixa: até ${fmtNum(faixa.ateKg)} kg.`
+    });
+    passosCalculo.push({
+      passo: 2,
+      titulo: 'Dose protocolada da faixa',
+      detalhe: `Dose estabelecida em diretriz: ${faixa.dose}.`
+    });
+
     return {
       proto,
       peso,
       tipoSaida: 'texto',
       doseLabel: faixa.dose,
-      doseDetalhe: '',
+      doseDetalhe: `Faixa de peso: até ${fmtNum(faixa.ateKg)} kg`,
       limitadoTeto: false,
-      posologiaFormatada: `Administrar ${faixa.dose} por via ${String(proto.via).toLowerCase()}, ${proto.intervaloTexto}${proto.duracaoPadrao && !/dose [uú]nica/i.test(proto.duracaoPadrao) ? `, por ${proto.duracaoPadrao}` : ''}.`
+      posologiaFormatada: `Administrar ${faixa.dose} por via ${String(proto.via).toLowerCase()}, ${proto.intervaloTexto}${proto.duracaoPadrao && !/dose [uú]nica/i.test(proto.duracaoPadrao) ? `, por ${proto.duracaoPadrao}` : ''}.`,
+      passosCalculo,
+      alertasSeguranca,
+      idadeMeses
     };
   }
 
   let mgDose;
   let limitadoTeto = false;
-  let tomadas = proto.tomadasDia || proto.dosesDia || 1;
-  if (proto.tipo === 'dose') {
-    mgDose = peso * proto.doseMgKgDose;
+  let motivoTeto = '';
+  const tomadas = proto.tomadasDia || 1;
+
+  if (proto.tipoCalculo === 'mg_kg_dose') {
+    const mgDoseBruta = peso * proto.doseMgKgDose;
+    passosCalculo.push({
+      passo: 1,
+      titulo: 'Cálculo da dose teórica por tomada',
+      detalhe: `${fmtNum(peso)} kg × ${fmtNum(proto.doseMgKgDose)} mg/kg/dose = ${fmtNum(Math.round(mgDoseBruta * 10) / 10)} mg por tomada.`
+    });
+
+    if (proto.maxMgDose && mgDoseBruta > proto.maxMgDose) {
+      mgDose = proto.maxMgDose;
+      limitadoTeto = true;
+      motivoTeto = `Dose teórica (${fmtNum(Math.round(mgDoseBruta))} mg) ultrapassou o teto por tomada (${fmtNum(proto.maxMgDose)} mg).`;
+      passosCalculo.push({
+        passo: 2,
+        titulo: 'Aplicação de teto de segurança por tomada',
+        detalhe: `${motivoTeto} Dose limitada a ${fmtNum(proto.maxMgDose)} mg.`
+      });
+    } else {
+      mgDose = mgDoseBruta;
+      passosCalculo.push({
+        passo: 2,
+        titulo: 'Conferência de teto por tomada',
+        detalhe: `Dose calculada (${fmtNum(Math.round(mgDose * 10) / 10)} mg) está dentro do teto seguro (máx. ${fmtNum(proto.maxMgDose)} mg).`
+      });
+    }
+
+    if (proto.maxMgDia && mgDose * tomadas > proto.maxMgDia) {
+      mgDose = proto.maxMgDia / tomadas;
+      limitadoTeto = true;
+      motivoTeto = `Dose diária acumulada ultrapassaria o teto de ${fmtNum(proto.maxMgDia)} mg/dia.`;
+      passosCalculo.push({
+        passo: 3,
+        titulo: 'Aplicação de teto diário acumulado',
+        detalhe: `${motivoTeto} Fracionado em ${tomadas} tomadas de ${fmtNum(Math.round(mgDose * 10) / 10)} mg.`
+      });
+    }
+  } else {
+    const mgDiaBruta = peso * proto.doseMgKgDia;
+    passosCalculo.push({
+      passo: 1,
+      titulo: 'Cálculo da dose teórica diária total',
+      detalhe: `${fmtNum(peso)} kg × ${fmtNum(proto.doseMgKgDia)} mg/kg/dia = ${fmtNum(Math.round(mgDiaBruta * 10) / 10)} mg/dia.`
+    });
+
+    let mgDiaFinal = mgDiaBruta;
+    if (proto.maxMgDia && mgDiaBruta > proto.maxMgDia) {
+      mgDiaFinal = proto.maxMgDia;
+      limitadoTeto = true;
+      motivoTeto = `Dose diária calculada (${fmtNum(Math.round(mgDiaBruta))} mg/dia) excedeu o teto adulto de ${fmtNum(proto.maxMgDia)} mg/dia.`;
+      passosCalculo.push({
+        passo: 2,
+        titulo: 'Aplicação de teto diário de segurança',
+        detalhe: `${motivoTeto} Dose diária fixada em ${fmtNum(proto.maxMgDia)} mg/dia.`
+      });
+    } else {
+      passosCalculo.push({
+        passo: 2,
+        titulo: 'Conferência de teto diário',
+        detalhe: `Dose diária (${fmtNum(Math.round(mgDiaFinal * 10) / 10)} mg/dia) está abaixo do teto máximo de ${fmtNum(proto.maxMgDia)} mg/dia.`
+      });
+    }
+
+    mgDose = mgDiaFinal / tomadas;
+    passosCalculo.push({
+      passo: 3,
+      titulo: 'Divisão por frequência de administrações',
+      detalhe: `${fmtNum(Math.round(mgDiaFinal * 10) / 10)} mg/dia ÷ ${tomadas} tomadas/dia = ${fmtNum(Math.round(mgDose * 10) / 10)} mg por tomada.`
+    });
+
     if (proto.maxMgDose && mgDose > proto.maxMgDose) {
       mgDose = proto.maxMgDose;
       limitadoTeto = true;
     }
-  } else {
-    let mgDia = peso * proto.doseMgKgDia;
-    if (proto.maxMgDia && mgDia > proto.maxMgDia) {
-      mgDia = proto.maxMgDia;
-      limitadoTeto = true;
-    }
-    mgDose = mgDia / tomadas;
   }
-
-  const mlBruto = mgDose / proto.mgPorMl;
 
   if (proto.isGotas) {
     const gotasPorMl = proto.gotasPorMl || 20;
@@ -387,6 +437,19 @@ export function calcularDosePediatrica(pesoKg, protocoloId) {
     const gotas = Math.max(1, Math.round(mgDose / mgPorGota));
     const mgReal = Math.round(gotas * mgPorGota * 10) / 10;
     const mlReal = Math.round((gotas / gotasPorMl) * 100) / 100;
+    const mgKgDiaEntregue = Math.round(((mgReal * tomadas) / peso) * 10) / 10;
+
+    passosCalculo.push({
+      passo: 4,
+      titulo: 'Conversão para número inteiro de gotas',
+      detalhe: `Concentração: ${proto.mgPorMl} mg/mL (${gotasPorMl} gotas/mL → 1 gota = ${fmtNum(Math.round(mgPorGota * 100) / 100)} mg). ${fmtNum(Math.round(mgDose * 10) / 10)} mg ÷ ${fmtNum(Math.round(mgPorGota * 100) / 100)} mg/gota = ${gotas} gotas por tomada.`
+    });
+    passosCalculo.push({
+      passo: 5,
+      titulo: 'Dose final real entregue',
+      detalhe: `${gotas} gotas (${fmtNum(mgReal)} mg) × ${tomadas} tomadas/dia ÷ ${fmtNum(peso)} kg = ${fmtNum(mgKgDiaEntregue)} mg/kg/dia entregue.`
+    });
+
     return {
       proto,
       peso,
@@ -394,18 +457,37 @@ export function calcularDosePediatrica(pesoKg, protocoloId) {
       gotasDose: gotas,
       mgDose: mgReal,
       mlDose: mlReal,
-      mgKgDiaEntregue: Math.round(((mgReal * tomadas) / peso) * 10) / 10,
+      mgDia: Math.round(mgReal * tomadas * 10) / 10,
+      mgKgDiaEntregue,
       doseLabel: `${gotas} gotas`,
-      doseDetalhe: `${fmtNum(mgReal)} mg ≈ ${fmtNum(mlReal)} mL (1 mL ≈ ${gotasPorMl} gotas — confirme na bula do frasco)`,
+      doseDetalhe: `${fmtNum(mgReal)} mg por tomada (≈ ${fmtNum(mlReal)} mL) • ${fmtNum(mgKgDiaEntregue)} mg/kg/dia entregue`,
       limitadoTeto,
-      posologiaFormatada: `Dar ${gotas} gotas (${fmtNum(mgReal)} mg) por via oral, ${proto.intervaloTexto}${proto.duracaoPadrao && !/dose [uú]nica/i.test(proto.duracaoPadrao) ? `, por ${proto.duracaoPadrao}` : ''}.`
+      motivoTeto,
+      posologiaFormatada: `Dar ${gotas} gotas (${fmtNum(mgReal)} mg) por via oral, ${proto.intervaloTexto}${proto.duracaoPadrao && !/dose [uú]nica/i.test(proto.duracaoPadrao) ? `, por ${proto.duracaoPadrao}` : ''}.`,
+      passosCalculo,
+      alertasSeguranca,
+      idadeMeses
     };
   }
 
-  const passo = mlBruto < 1 ? 0.1 : 0.5;
+  const mlBruto = mgDose / proto.mgPorMl;
+  const passo = proto.passoVolume || (mlBruto < 1 ? 0.1 : 0.5);
   const mlDose = Math.max(passo, Math.round(mlBruto / passo) * passo);
   const mlTxt = fmtNum(Math.round(mlDose * 10) / 10);
-  const mgReal = Math.round(mlDose * proto.mgPorMl * 100) / 100;
+  const mgReal = Math.round(mlDose * proto.mgPorMl * 10) / 10;
+  const mgKgDiaEntregue = Math.round(((mgReal * tomadas) / peso) * 10) / 10;
+
+  passosCalculo.push({
+    passo: 4,
+    titulo: 'Conversão volumétrica e arredondamento prático',
+    detalhe: `${fmtNum(Math.round(mgDose * 10) / 10)} mg ÷ ${proto.mgPorMl} mg/mL = ${fmtNum(Math.round(mlBruto * 100) / 100)} mL. Arredondado para passo de medição de ${fmtNum(passo)} mL com seringa dosadora: ${mlTxt} mL (${fmtNum(mgReal)} mg).`
+  });
+  passosCalculo.push({
+    passo: 5,
+    titulo: 'Dose final real entregue',
+    detalhe: `${mlTxt} mL (${fmtNum(mgReal)} mg) × ${tomadas} tomadas/dia ÷ ${fmtNum(peso)} kg = ${fmtNum(mgKgDiaEntregue)} mg/kg/dia entregue.`
+  });
+
   return {
     proto,
     peso,
@@ -413,17 +495,21 @@ export function calcularDosePediatrica(pesoKg, protocoloId) {
     mlDose: Math.round(mlDose * 10) / 10,
     mgDose: mgReal,
     mgDia: Math.round(mgReal * tomadas * 10) / 10,
-    mgKgDiaEntregue: Math.round(((mgReal * tomadas) / peso) * 10) / 10,
+    mgKgDiaEntregue,
     doseLabel: `${mlTxt} mL`,
-    doseDetalhe: `${fmtNum(mgReal)} mg por tomada${proto.tipo === 'dia' ? ` • ${fmtNum(Math.round(((mgReal * tomadas) / peso) * 10) / 10)} mg/kg/dia` : ''}`,
+    doseDetalhe: `${fmtNum(mgReal)} mg por tomada • ${fmtNum(mgKgDiaEntregue)} mg/kg/dia entregue`,
     limitadoTeto,
-    posologiaFormatada: `Dar ${mlTxt} mL (${fmtNum(mgReal)} mg) por via oral, ${proto.intervaloTexto}${proto.duracaoPadrao && !/dose [uú]nica/i.test(proto.duracaoPadrao) ? `, por ${proto.duracaoPadrao}` : ''}.`
+    motivoTeto,
+    posologiaFormatada: `Dar ${mlTxt} mL (${fmtNum(mgReal)} mg) por via oral, ${proto.intervaloTexto}${proto.duracaoPadrao && !/dose [uú]nica/i.test(proto.duracaoPadrao) ? `, por ${proto.duracaoPadrao}` : ''}.`,
+    passosCalculo,
+    alertasSeguranca,
+    idadeMeses
   };
 }
 
 /* ======================================================================
    3. CURB-65 (ESTRATIFICAÇÃO DE RISCO EM PAC)
-   ====================================================================== */
+====================================================================== */
 export function calcularCurb65(fatores = {}) {
   let pontos = 0;
   if (fatores.c) pontos += 1;
@@ -485,7 +571,7 @@ export function calcularCurb65(fatores = {}) {
 
 /* ======================================================================
    4. CHA₂DS₂-VASc (FIBRILAÇÃO ATRIAL NÃO VALVAR)
-   ====================================================================== */
+====================================================================== */
 export function calcularCha2ds2Vasc(fatores = {}) {
   let pontos = 0;
   if (fatores.ic) pontos += 1;
@@ -529,7 +615,7 @@ export function calcularCha2ds2Vasc(fatores = {}) {
 
 /* ======================================================================
    5. HAS-BLED (RISCO HEMORRÁGICO EM FIBRILAÇÃO ATRIAL)
-   ====================================================================== */
+====================================================================== */
 export function calcularHasBled(fatores = {}) {
   let pontos = 0;
   if (fatores.h) pontos += 1;
@@ -587,108 +673,321 @@ export function calcularHasBled(fatores = {}) {
 }
 
 /* ======================================================================
-   6. RISCO CARDIOVASCULAR APS (SBC / HEARTS-OMS)
-   ====================================================================== */
+   6. RISCO CARDIOVASCULAR APS (SBC 2017/2020) & CLASSIFICAÇÃO DE PA (SBH 2020)
+====================================================================== */
+export function classificarPressaoArterial(pasVal, padVal) {
+  const pas = Number(pasVal);
+  const pad = Number(padVal);
+
+  if (!Number.isFinite(pas) || !Number.isFinite(pad)) {
+    return null;
+  }
+
+  if (pas < 60 || pas > 280 || pad < 30 || pad > 180) {
+    return {
+      invalido: true,
+      motivo: 'Valores pressóricos fora dos limites fisiológicos plausíveis (PAS 60–280, PAD 30–180 mmHg).'
+    };
+  }
+
+  if (pas <= pad) {
+    return {
+      invalido: true,
+      motivo: 'Inconsistência fisiológica: a Pressão Sistólica (PAS) deve ser estritamente superior à Diastólica (PAD).'
+    };
+  }
+
+  let estagio = 'otima';
+  let rotulo = 'Pressão Arterial Ótima';
+  let fenotipo = 'normotensao';
+  let severidade = 'ok';
+  let condutaPa = 'Estimular e manter estilo de vida saudável. Reavaliação clínica anual.';
+
+  const isHsi = pas >= 140 && pad < 90;
+  const isHdi = pas < 140 && pad >= 90;
+
+  if (pas >= 180 || pad >= 110) {
+    estagio = 'estagio_3';
+    severidade = 'danger';
+    if (isHsi) {
+      rotulo = 'Hipertensão Sistólica Isolada — Estágio 3';
+      fenotipo = 'sistolica_isolada';
+    } else if (isHdi) {
+      rotulo = 'Hipertensão Diastólica Isolada — Estágio 3';
+      fenotipo = 'diastolica_isolada';
+    } else {
+      rotulo = 'Hipertensão Arterial Sistêmica — Estágio 3 (Grave)';
+      fenotipo = 'sistolo_diastolica';
+    }
+    condutaPa = 'Hipertensão Estágio 3: Iniciar imediatamente terapia combinada (2 ou 3 fármacos em doses plenas). Investigar lesão aguda de órgão-alvo. Se dor torácica, dispneia, déficit neurológico agudo ou cefaleia súbita intensa, encaminhar à emergência hospitalar.';
+  } else if (pas >= 160 || pad >= 100) {
+    estagio = 'estagio_2';
+    severidade = 'danger';
+    if (isHsi) {
+      rotulo = 'Hipertensão Sistólica Isolada — Estágio 2';
+      fenotipo = 'sistolica_isolada';
+    } else if (isHdi) {
+      rotulo = 'Hipertensão Diastólica Isolada — Estágio 2';
+      fenotipo = 'diastolica_isolada';
+    } else {
+      rotulo = 'Hipertensão Arterial Sistêmica — Estágio 2';
+      fenotipo = 'sistolo_diastolica';
+    }
+    condutaPa = 'Hipertensão Estágio 2: Iniciar terapia combinada (IECA/BRA + Tiazídico ou BCC) associada a mudanças no estilo de vida. Meta pressórica < 130x80 mmHg. Retorno em 30 dias para titulação.';
+  } else if (pas >= 140 || pad >= 90) {
+    estagio = 'estagio_1';
+    severidade = 'warn';
+    if (isHsi) {
+      rotulo = 'Hipertensão Sistólica Isolada — Estágio 1';
+      fenotipo = 'sistolica_isolada';
+    } else if (isHdi) {
+      rotulo = 'Hipertensão Diastólica Isolada — Estágio 1';
+      fenotipo = 'diastolica_isolada';
+    } else {
+      rotulo = 'Hipertensão Arterial Sistêmica — Estágio 1';
+      fenotipo = 'sistolo_diastolica';
+    }
+    condutaPa = 'Hipertensão Estágio 1: Se risco CV baixo/intermediário, considerar MEV por até 3 meses. Se risco CV alto ou falha de MEV, iniciar monoterapia anti-hipertensiva (IECA, BRA, BCC ou Tiazídico). Meta < 130x80 mmHg.';
+  } else if (pas >= 130 || pad >= 85) {
+    estagio = 'pre_hipertensao';
+    rotulo = 'Pré-Hipertensão';
+    fenotipo = 'pre_hipertensao';
+    severidade = 'warn';
+    condutaPa = 'Pré-Hipertensão: Modificações intensivas de estilo de vida (dieta DASH, restrição de sódio < 2g/dia, exercícios físicos). Se risco CV muito alto ou DM/DRC associada, considerar intervenção medicamentosa precoce. Reavaliar em 3 a 6 meses.';
+  } else if (pas >= 120 || pad >= 80) {
+    estagio = 'normal';
+    rotulo = 'Pressão Arterial Normal';
+    fenotipo = 'normotensao';
+    severidade = 'ok';
+    condutaPa = 'Pressão Arterial Normal: Manter medidas saudáveis de estilo de vida. Reavaliação anual na APS.';
+  }
+
+  return {
+    pas,
+    pad,
+    estagio,
+    rotulo,
+    fenotipo,
+    hipertenso: pas >= 140 || pad >= 90,
+    alertaUrgencia: pas >= 180 || pad >= 110,
+    severidade,
+    condutaPa
+  };
+}
+
 export function calcularRiscoCardiovascularAps(dados = {}) {
   const idade = Number(dados.idade);
   const pas = Number(dados.pas);
+  const pad = Number(dados.pad);
   const ct = Number(dados.colesterolTotal);
   const hdl = Number(dados.hdl);
   const isFem = dados.sexo === 'F';
+  const paTratada = Boolean(dados.paTratada);
 
-  const classificaSemNumeros =
+  const temPas = Number.isFinite(pas) && pas > 0;
+  const temPad = Number.isFinite(pad) && pad > 0;
+  const classificacaoPa = temPas && temPad ? classificarPressaoArterial(pas, pad) : null;
+
+  if (classificacaoPa?.invalido) {
+    return {
+      categoria: 'DADOS INCONSISTENTES',
+      severidade: 'danger',
+      metaLdl: '—',
+      metaPa: '—',
+      conduta: classificacaoPa.motivo,
+      classificacaoPa: null
+    };
+  }
+
+  const condicaoPrevia =
     dados.doencaAterosclerotica || dados.drcTfgMenor60 || dados.diabetes;
+
   const dadosCompletos =
     (dados.sexo === 'M' || dados.sexo === 'F') &&
-    idade > 0 && pas > 0 && ct > 0 && hdl > 0;
+    idade >= 18 &&
+    temPas &&
+    temPad &&
+    ct >= 70 &&
+    hdl >= 15;
 
-  if (!classificaSemNumeros && !dadosCompletos) {
+  if (!condicaoPrevia && !dadosCompletos) {
     return {
       categoria: 'DADOS INCOMPLETOS',
       severidade: 'info',
       metaLdl: '—',
       metaPa: '—',
       conduta:
-        'Informe sexo, idade, PAS, colesterol total e HDL-c do paciente (ou marque doença aterosclerótica, diabetes ou DRC) para estratificar o risco.'
+        'Informe sexo, idade (>= 18), PAS, PAD, colesterol total e HDL-c (ou assinale doença aterosclerótica, diabetes ou DRC) para estratificar o risco cardiovascular.',
+      classificacaoPa
     };
   }
 
   if (dados.doencaAterosclerotica) {
     return {
-      categoria: 'MUITO ALTO RISCO',
+      categoria: 'MUITO ALTO RISCO (Prevenção Secundária)',
+      percentualRisco: 'Risco pré-determinado (> 20% em 10 anos)',
       severidade: 'danger',
       metaLdl: '< 50 mg/dL (e redução >= 50% do basal)',
       metaPa: '< 130 x 80 mmHg (se tolerado)',
       conduta:
-        'Prevenção secundária obrigatória: Estatina de alta potência (Atorvastatina 40–80 mg ou Sinvastatina 40 mg se única disponível na REMUME) + AAS 100 mg/dia + IECA/BRA.'
+        'Prevenção secundária mandatória (SBC 2017/2020): Estatina de alta potência (Atorvastatina 40–80 mg ou Sinvastatina 40 mg) associada a AAS 100 mg/dia e IECA/BRA.',
+      classificacaoPa,
+      explicacaoMetodo:
+        'Paciente enquadrado diretamente em Muito Alto Risco por presença de doença aterosclerótica clinicamente manifesta, dispensando cálculo de escore probabilístico.'
     };
   }
 
   if (dados.drcTfgMenor60 || dados.diabetes) {
+    const motivos = [];
+    if (dados.diabetes) motivos.push('Diabetes Mellitus');
+    if (dados.drcTfgMenor60) motivos.push('DRC com TFG < 60 mL/min/1,73m²');
     return {
-      categoria: 'ALTO RISCO',
+      categoria: 'ALTO RISCO (Condição Pré-existente)',
+      percentualRisco: 'Risco pré-determinado (Alto risco cardiovascular)',
       severidade: 'danger',
-      metaLdl: '< 70 mg/dL (ou < 50 mg/dL se DM + lesão de órgão-alvo)',
+      metaLdl: '< 70 mg/dL (ou < 50 mg/dL se DM com lesão de órgão-alvo)',
       metaPa: '< 130 x 80 mmHg',
-      conduta:
-        'Indicação formal de Estatina (Sinvastatina 20–40 mg/dia à noite ou Atorvastatina) + controle glicêmico/pressórico rigoroso com IECA ou BRA.'
+      conduta: `Indicação formal de Estatina de moderada a alta potência (Sinvastatina 20–40 mg ou Atorvastatina) devido a: ${motivos.join(' e ')}. Controle glicêmico e nefroproteção com IECA ou BRA.`,
+      classificacaoPa,
+      explicacaoMetodo:
+        'Enquadramento direto em Alto Risco conforme Diretriz Brasileira de Dislipidemias (SBC 2017/2020) para pacientes com DM ou DRC significativa.'
     };
   }
 
-  let score = 0;
-  if (idade >= 70) score += 6;
-  else if (idade >= 60) score += 4;
-  else if (idade >= 50) score += 2;
-  else if (idade >= 40) score += 1;
+  let pontos = 0;
 
-  if (!isFem) score += 2;
-  if (dados.tabagismo) score += 3;
+  if (isFem) {
+    if (idade >= 75) pontos += 12;
+    else if (idade >= 70) pontos += 11;
+    else if (idade >= 65) pontos += 10;
+    else if (idade >= 60) pontos += 9;
+    else if (idade >= 55) pontos += 8;
+    else if (idade >= 50) pontos += 7;
+    else if (idade >= 45) pontos += 5;
+    else if (idade >= 40) pontos += 4;
+    else if (idade >= 35) pontos += 2;
 
-  if (pas >= 160) score += 3;
-  else if (pas >= 140) score += 2;
-  else if (pas >= 130) score += 1;
+    if (hdl >= 60) pontos -= 2;
+    else if (hdl >= 50) pontos -= 1;
+    else if (hdl < 35) pontos += 2;
+    else if (hdl < 45) pontos += 1;
 
-  if (ct >= 240) score += 2;
-  else if (ct >= 200) score += 1;
+    if (ct >= 280) pontos += 5;
+    else if (ct >= 240) pontos += 4;
+    else if (ct >= 200) pontos += 3;
+    else if (ct >= 160) pontos += 1;
 
-  if (hdl < 40) score += 2;
-  else if (hdl >= 60) score -= 1;
+    if (paTratada) {
+      if (pas >= 160) pontos += 7;
+      else if (pas >= 150) pontos += 6;
+      else if (pas >= 140) pontos += 5;
+      else if (pas >= 130) pontos += 3;
+      else if (pas >= 120) pontos += 2;
+      else pontos -= 1;
+    } else {
+      if (pas >= 160) pontos += 5;
+      else if (pas >= 150) pontos += 4;
+      else if (pas >= 140) pontos += 2;
+      else if (pas >= 130) pontos += 1;
+      else if (pas < 120) pontos -= 3;
+    }
 
-  if (score >= 9) {
-    return {
-      categoria: 'ALTO RISCO (> 20% em 10 anos)',
-      severidade: 'danger',
-      metaLdl: '< 70 mg/dL',
-      metaPa: '< 130 x 80 mmHg',
-      conduta:
-        'Iniciar Estatina (Sinvastatina 20–40 mg/dia) associada a medidas não farmacológicas intensivas e controle pressórico.'
-    };
+    if (dados.tabagismo) pontos += 3;
+  } else {
+    if (idade >= 75) pontos += 15;
+    else if (idade >= 70) pontos += 14;
+    else if (idade >= 65) pontos += 12;
+    else if (idade >= 60) pontos += 11;
+    else if (idade >= 55) pontos += 10;
+    else if (idade >= 50) pontos += 8;
+    else if (idade >= 45) pontos += 7;
+    else if (idade >= 40) pontos += 5;
+    else if (idade >= 35) pontos += 2;
+
+    if (hdl >= 60) pontos -= 2;
+    else if (hdl >= 50) pontos -= 1;
+    else if (hdl < 35) pontos += 2;
+    else if (hdl < 45) pontos += 1;
+
+    if (ct >= 280) pontos += 4;
+    else if (ct >= 240) pontos += 3;
+    else if (ct >= 200) pontos += 2;
+    else if (ct >= 160) pontos += 1;
+
+    if (paTratada) {
+      if (pas >= 160) pontos += 4;
+      else if (pas >= 140) pontos += 3;
+      else if (pas >= 130) pontos += 2;
+      else if (pas >= 120) pontos += 1;
+    } else {
+      if (pas >= 160) pontos += 3;
+      else if (pas >= 140) pontos += 2;
+      else if (pas >= 130) pontos += 1;
+    }
+
+    if (dados.tabagismo) pontos += 4;
   }
 
-  if (score >= 5) {
-    return {
-      categoria: 'RISCO INTERMEDIÁRIO (10% a 20% em 10 anos)',
-      severidade: 'warn',
-      metaLdl: '< 100 mg/dL',
-      metaPa: '< 140 x 90 mmHg (ou < 130 x 80 mmHg se HAS)',
-      conduta:
-        'Considerar Estatina em dose moderada (Sinvastatina 20 mg/dia) se LDL >= 100–130 mg/dL ou presença de fatores agravantes (história familiar precoce, obesidade abdominal, HbA1c alterada).'
-    };
+  let categoria = '';
+  let severidade = 'ok';
+  let metaLdl = '';
+  let metaPa = '< 140 x 90 mmHg';
+  let conduta = '';
+  let percentualRisco = '';
+
+  const altoRiscoHomem = pontos >= 13;
+  const intermediarioHomem = pontos >= 7 && pontos < 13;
+  const altoRiscoMulher = pontos >= 10;
+  const intermediarioMulher = pontos >= 7 && pontos < 10;
+
+  const isAlto = (!isFem && altoRiscoHomem) || (isFem && altoRiscoMulher);
+  const isIntermediario = (!isFem && intermediarioHomem) || (isFem && intermediarioMulher);
+
+  if (isAlto) {
+    categoria = isFem ? 'ALTO RISCO (> 10% em 10 anos)' : 'ALTO RISCO (> 20% em 10 anos)';
+    percentualRisco = isFem ? '> 10% de eventos CV em 10 anos' : '> 20% de eventos CV em 10 anos';
+    severidade = 'danger';
+    metaLdl = '< 70 mg/dL';
+    metaPa = '< 130 x 80 mmHg';
+    conduta =
+      'Indicação de Estatina de moderada a alta intensidade (Sinvastatina 20–40 mg/dia à noite). Metas estritas de MEV e controle rigoroso da PA.';
+  } else if (isIntermediario) {
+    categoria = isFem ? 'RISCO INTERMEDIÁRIO (5% a 10% em 10 anos)' : 'RISCO INTERMEDIÁRIO (5% a 20% em 10 anos)';
+    percentualRisco = isFem ? '5% a 10% de eventos CV em 10 anos' : '5% a 20% de eventos CV em 10 anos';
+    severidade = 'warn';
+    metaLdl = '< 100 mg/dL';
+    metaPa = classificacaoPa?.hipertenso ? '< 130 x 80 mmHg' : '< 140 x 90 mmHg';
+    conduta =
+      'Considerar Estatina de intensidade moderada (Sinvastatina 20 mg/dia) se LDL basal >= 100 mg/dL ou fatores agravantes (histórico familiar precoce, síndrome metabólica). Reavaliação anual.';
+  } else {
+    categoria = 'BAIXO RISCO (< 5% em 10 anos)';
+    percentualRisco = '< 5% de eventos CV em 10 anos';
+    severidade = 'ok';
+    metaLdl = '< 130 mg/dL';
+    metaPa = '< 140 x 90 mmHg';
+    conduta =
+      'Priorizar mudanças de estilo de vida (dieta cardioprotetora, atividade física aeróbica >= 150 min/semana, cessação do tabagismo). Reavaliação clínica a cada 1 a 2 anos.';
   }
+
+  const explicacaoMetodo =
+    'Escore de Risco Global (SBC 2017/2020 / Framingham): A PAS estratifica o risco probabilístico em 10 anos. A PAD é integrada para estadiamento hemodinâmico, identificação de hipertensão diastólica isolada e metas terapêuticas.';
 
   return {
-    categoria: 'BAIXO RISCO (< 10% em 10 anos)',
-    severidade: 'ok',
-    metaLdl: '< 130 mg/dL',
-    metaPa: '< 140 x 90 mmHg',
-    conduta:
-      'Priorizar mudança de estilo de vida (atividade física >= 150 min/sem, dieta cardioprotetora, cessação do tabagismo) e reavaliar em 1 a 2 anos.'
+    pontos,
+    categoria,
+    percentualRisco,
+    severidade,
+    metaLdl,
+    metaPa,
+    conduta,
+    classificacaoPa,
+    explicacaoMetodo
   };
 }
 
 /* ======================================================================
    7. ESCORE DE WELLS PARA TVP (TROMBOSE VENOSA PROFUNDA)
-   ====================================================================== */
+====================================================================== */
 export function calcularWellsTvp(fatores = {}) {
   let pontos = 0;
   if (fatores.cancer) pontos += 1;
@@ -703,7 +1002,7 @@ export function calcularWellsTvp(fatores = {}) {
   if (fatores.diagAlternativo) pontos -= 2;
 
   const provavel = pontos >= 2;
-  const severidade = provavel ? 'danger' : (pontos >= 1 ? 'warn' : 'ok');
+  const severidade = provavel ? 'danger' : pontos >= 1 ? 'warn' : 'ok';
   const estratoDicotomico = provavel ? 'TVP PROVÁVEL' : 'TVP IMPROVÁVEL';
 
   let estratoTris;
@@ -749,7 +1048,7 @@ export function calcularWellsTvp(fatores = {}) {
 
 /* ======================================================================
    8. ESCORE DE WELLS PARA TEP (TROMBOEMBOLISMO PULMONAR)
-   ====================================================================== */
+====================================================================== */
 export function calcularWellsTep(fatores = {}) {
   let pontos = 0;
   if (fatores.sintomasTvp) pontos += 3.0;
@@ -762,7 +1061,7 @@ export function calcularWellsTep(fatores = {}) {
 
   pontos = Math.round(pontos * 10) / 10;
   const provavel = pontos > 4.0;
-  const severidade = provavel ? 'danger' : (pontos >= 2.0 ? 'warn' : 'ok');
+  const severidade = provavel ? 'danger' : pontos >= 2.0 ? 'warn' : 'ok';
   const estratoDicotomico = provavel ? 'TEP PROVÁVEL' : 'TEP IMPROVÁVEL';
 
   let estratoTris;
@@ -809,7 +1108,7 @@ export function calcularWellsTep(fatores = {}) {
 
 /* ======================================================================
    9. ESCORE DE CHILD-PUGH (CIRROSE HEPÁTICA)
-   ====================================================================== */
+====================================================================== */
 export function calcularChildPugh(dados = {}) {
   const enc = Number(dados.encefalopatia) || 1;
   const asc = Number(dados.ascite) || 1;
@@ -882,18 +1181,29 @@ export function calcularChildPugh(dados = {}) {
 
 /* ======================================================================
    CLASSE PRINCIPAL CALCULADORAS UBS (INTEGRAÇÃO E RENDERIZAÇÃO)
-   ====================================================================== */
+====================================================================== */
 export class CalculadorasUbs {
   constructor(container, options = {}) {
     this.container = container;
     this.prescritor = options.prescritor || null;
     this.onNavigateTab = typeof options.onNavigateTab === 'function' ? options.onNavigateTab : null;
+    this.onSendToSoap = typeof options.onSendToSoap === 'function' ? options.onSendToSoap : null;
+    this.onToast = typeof options.onToast === 'function' ? options.onToast : () => {};
 
     this.subAbaAtiva = 'renal';
 
     this.state = {
       renal: { creatinina: '', idade: '', sexo: '', peso: '' },
-      ped: { peso: '', protocoloId: 'amoxicilina-padrao' },
+      ped: {
+        peso: '',
+        protocoloId: 'amoxicilina-padrao',
+        idadeValor: '',
+        idadeUnidade: 'meses',
+        suspeitaDengue: false,
+        alergiaPenicilina: false,
+        insuficienciaRenal: false,
+        revisaoConfirmada: false
+      },
       curb: { c: false, u: false, r: false, b: false, idade65: false },
       cha2: {
         ic: false,
@@ -920,6 +1230,8 @@ export class CalculadorasUbs {
         sexo: '',
         idade: '',
         pas: '',
+        pad: '',
+        paTratada: false,
         colesterolTotal: '',
         hdl: '',
         tabagismo: false,
@@ -968,7 +1280,8 @@ export class CalculadorasUbs {
   }
 
   ativarSubAba(subAbaId) {
-    this.subAbaAtiva = subAbaId;
+    const resolvida = SUB_ABA_ALIASES[subAbaId] || subAbaId || 'renal';
+    this.subAbaAtiva = resolvida;
     this.render();
   }
 
@@ -999,161 +1312,349 @@ export class CalculadorasUbs {
     return true;
   }
 
+  #emitirParaSoap(payload) {
+    if (this.onSendToSoap) {
+      this.onSendToSoap(payload);
+    } else {
+      copiarTexto(`[${payload.titulo}] ${payload.linhaResumo}`);
+      this.onToast('Resultado copiado para a área de transferência.');
+    }
+  }
+
+  #obterEntidadesCatalogoSemProtocolo() {
+    try {
+      const idx = obterIndice();
+      const todos = idx.listarEntidades({ tipo: 'medicamento' });
+      const chavesComProtocolo = new Set(
+        PROTOCOLOS_DOSES_PEDIATRICAS.map((p) => normalizarAtivo(p.chaveAtivo || p.ativo))
+      );
+      return todos
+        .filter((e) => !chavesComProtocolo.has(normalizarAtivo(e.chave)) && !chavesComProtocolo.has(normalizarAtivo(e.nome)))
+        .slice(0, 80);
+    } catch {
+      return [];
+    }
+  }
+
   #renderAbaRenal() {
     const { creatinina, idade, sexo, peso } = this.state.renal;
     const sexoValido = sexo === 'F' || sexo === 'M';
     const res = sexoValido ? calcularCkdEpi2021(creatinina, idade, sexo) : null;
     const clcr = sexoValido ? calcularCockcroftGault(creatinina, idade, sexo, peso) : null;
 
+    const resumoTexto = res
+      ? `Creatinina ${fmtNum(creatinina)} mg/dL → TFG (CKD-EPI 2021): ${fmtNum(res.tfg)} mL/min/1,73m² (Estágio KDIGO ${res.estagio})${clcr !== null ? ` | ClCr (Cockcroft-Gault): ${fmtNum(clcr)} mL/min` : ''}.`
+      : '';
+
     return `
-      <div class="calc-grid">
-        <div class="card calc-form-card">
-          <h3 class="calc-card-title">TFG Estimada — CKD-EPI 2021 (Sem Raça) & Cockcroft-Gault</h3>
-          <p class="calc-card-sub">Estadiamento KDIGO e detecção automática de ajuste renal/geriátrico para o simulador de prescrição.</p>
+<div class="calc-grid">
+  <div class="card calc-form-card">
+    <h3 class="calc-card-title">TFG Estimada — CKD-EPI 2021 (Sem Raça) & Cockcroft-Gault</h3>
+    <p class="calc-card-sub">Estadiamento KDIGO e detecção automática de ajuste renal/geriátrico para o simulador de prescrição.</p>
 
-          <div class="calc-fields-row">
-            <label class="rx-field">
-              <span>Creatinina Sérica (mg/dL)</span>
-              <input type="number" step="0.01" min="0.1" max="25" class="input" data-calc-model="renal.creatinina" value="${escapeHtml(creatinina)}" />
-            </label>
-            <label class="rx-field">
-              <span>Idade (anos, >= 18)</span>
-              <input type="number" step="1" min="18" max="120" class="input" data-calc-model="renal.idade" value="${escapeHtml(idade)}" />
-            </label>
-            <label class="rx-field">
-              <span>Sexo Biológico</span>
-              <select class="input" data-calc-model="renal.sexo">
-                <option value="" ${!sexo ? 'selected' : ''}>Selecione…</option>
-                <option value="F" ${sexo === 'F' ? 'selected' : ''}>Feminino</option>
-                <option value="M" ${sexo === 'M' ? 'selected' : ''}>Masculino</option>
-              </select>
-            </label>
-            <label class="rx-field">
-              <span>Peso (kg — p/ Cockcroft-Gault)</span>
-              <input type="number" step="0.5" min="20" max="250" class="input" data-calc-model="renal.peso" value="${escapeHtml(peso)}" />
-            </label>
-          </div>
-        </div>
+    <div class="calc-fields-row">
+      <label class="rx-field">
+        <span>Creatinina Sérica (mg/dL)</span>
+        <input type="number" step="0.01" min="0.1" max="25" class="input" data-calc-model="renal.creatinina" value="${escapeHtml(creatinina)}" />
+      </label>
+      <label class="rx-field">
+        <span>Idade (anos, >= 18)</span>
+        <input type="number" step="1" min="18" max="120" class="input" data-calc-model="renal.idade" value="${escapeHtml(idade)}" />
+      </label>
+      <label class="rx-field">
+        <span>Sexo Biológico</span>
+        <select class="input" data-calc-model="renal.sexo">
+          <option value="" ${!sexo ? 'selected' : ''}>Selecione…</option>
+          <option value="F" ${sexo === 'F' ? 'selected' : ''}>Feminino</option>
+          <option value="M" ${sexo === 'M' ? 'selected' : ''}>Masculino</option>
+        </select>
+      </label>
+      <label class="rx-field">
+        <span>Peso (kg — p/ Cockcroft-Gault)</span>
+        <input type="number" step="0.5" min="20" max="250" class="input" data-calc-model="renal.peso" value="${escapeHtml(peso)}" />
+      </label>
+    </div>
+  </div>
 
-        <div class="card calc-result-card calc-result-card--${res ? res.severidade : 'ok'}">
-          ${
-            res
-              ? `
-              <div class="calc-kpi-row">
-                <div class="calc-kpi">
-                  <span class="calc-kpi__label">TFG CKD-EPI 2021</span>
-                  <strong class="calc-kpi__val">${res.tfg.toString().replace('.', ',')} <small>mL/min/1,73m²</small></strong>
-                  <span class="ubs-badge ubs-badge--remume">Estágio KDIGO ${res.estagio}</span>
-                </div>
-                ${
-                  clcr !== null
-                    ? `
-                  <div class="calc-kpi">
-                    <span class="calc-kpi__label">ClCr (Cockcroft-Gault)</span>
-                    <strong class="calc-kpi__val">${clcr.toString().replace('.', ',')} <small>mL/min</small></strong>
-                    <span class="calc-kpi__hint">Referência clássica de bula</span>
-                  </div>
-                `
-                    : ''
-                }
-              </div>
-
-              <p class="calc-result-desc"><strong>${escapeHtml(res.descricao)}</strong></p>
-              <ul class="calc-conduta-list">
-                ${res.condutas.map((c) => `<li>${escapeHtml(c)}</li>`).join('')}
-              </ul>
-
-              <div class="calc-actions-bar">
-                <button
-                  type="button"
-                  class="btn btn--primary btn--sm"
-                  data-calc-sync-renal
-                  data-flag-renal="${res.flagClCrMenor30 ? '1' : '0'}"
-                  data-flag-idoso="${res.flagIdoso ? '1' : '0'}"
-                >
-                  Sincronizar Perfil (${res.flagClCrMenor30 ? 'DRC < 30' : 'Sem DRC grave'}${res.flagIdoso ? ' + Idoso >= 65a' : ''}) na prescrição
-                </button>
-              </div>
-            `
-              : '<p class="calc-card-sub">Informe creatinina (> 0), idade (>= 18 anos) e sexo biológico.</p>'
-          }
-        </div>
+  <div class="card calc-result-card calc-result-card--${res ? res.severidade : 'ok'}">
+    ${
+      res
+        ? `
+    <div class="calc-kpi-row">
+      <div class="calc-kpi">
+        <span class="calc-kpi__label">TFG CKD-EPI 2021</span>
+        <strong class="calc-kpi__val">${fmtNum(res.tfg)} <small>mL/min/1,73m²</small></strong>
+        <span class="ubs-badge ubs-badge--remume">Estágio KDIGO ${res.estagio}</span>
       </div>
-    `;
+      ${
+        clcr !== null
+          ? `
+      <div class="calc-kpi">
+        <span class="calc-kpi__label">ClCr (Cockcroft-Gault)</span>
+        <strong class="calc-kpi__val">${fmtNum(clcr)} <small>mL/min</small></strong>
+        <span class="calc-kpi__hint">Referência clássica de bula</span>
+      </div>
+      `
+          : ''
+      }
+    </div>
+
+    <p class="calc-result-desc"><strong>${escapeHtml(res.descricao)}</strong></p>
+    <ul class="calc-conduta-list">
+      ${res.condutas.map((c) => `<li>${escapeHtml(c)}</li>`).join('')}
+    </ul>
+
+    <div class="calc-actions-bar">
+      <button
+        type="button"
+        class="btn btn--primary btn--sm"
+        data-calc-sync-renal
+        data-flag-renal="${res.flagClCrMenor30 ? '1' : '0'}"
+        data-flag-idoso="${res.flagIdoso ? '1' : '0'}"
+      >
+        Sincronizar Perfil (${res.flagClCrMenor30 ? 'DRC < 30' : 'Sem DRC grave'}${res.flagIdoso ? ' + Idoso >= 65a' : ''}) na prescrição
+      </button>
+      <button
+        type="button"
+        class="btn btn--outline btn--sm"
+        data-calc-send-soap
+        data-soap-titulo="Função Renal"
+        data-soap-destino="o"
+        data-soap-resumo="${escapeHtml(resumoTexto)}"
+      >
+        📝 Enviar para Evolução SOAP
+      </button>
+      <button type="button" class="btn btn--ghost btn--sm" data-calc-copy-text="${escapeHtml(resumoTexto)}">
+        📋 Copiar
+      </button>
+    </div>
+    `
+        : '<p class="calc-card-sub">Informe creatinina (> 0), idade (>= 18 anos) e sexo biológico.</p>'
+    }
+  </div>
+</div>
+`;
   }
 
   #renderAbaPediatria() {
-    const { peso, protocoloId } = this.state.ped;
-    const res = calcularDosePediatrica(peso, protocoloId);
-    const grupos = [...new Set(PROTOCOLOS_PEDIATRICOS.map((p) => p.grupo))];
+    const { peso, protocoloId, idadeValor, idadeUnidade, suspeitaDengue, alergiaPenicilina, insuficienciaRenal, revisaoConfirmada } = this.state.ped;
+    const opcoes = {
+      idadeValor,
+      idadeUnidade,
+      contexto: { suspeitaDengue, alergiaPenicilina, insuficienciaRenal }
+    };
+    const res = calcularDosePediatrica(peso, protocoloId, opcoes);
+    const gruposValidados = [...new Set(PROTOCOLOS_DOSES_PEDIATRICAS.map((p) => p.grupo))];
+    const semProtocoloLista = this.#obterEntidadesCatalogoSemProtocolo();
 
     let resultado;
     if (!res) {
-      resultado = '<p class="calc-card-sub">Informe um peso pediátrico válido entre 2 kg e 120 kg.</p>';
-    } else if (res.foraDaFaixa) {
-      resultado = `<div class="calc-teto-alert">⚠ ${escapeHtml(res.aviso)}</div>`;
-    } else {
       resultado = `
-        <div class="calc-kpi-row">
-          <div class="calc-kpi">
-            <span class="calc-kpi__label">Dose por tomada</span>
-            <strong class="calc-kpi__val">${escapeHtml(res.doseLabel)}</strong>
-            ${res.doseDetalhe ? `<small class="calc-kpi__sub">${escapeHtml(res.doseDetalhe)}</small>` : ''}
-            ${res.proto.remumeN ? `<span class="ubs-badge ubs-badge--remume">REMUME #${res.proto.remumeN}</span>` : ''}
-          </div>
-          ${res.limitadoTeto ? '<div class="calc-teto-alert">⚠ Dose limitada ao teto máximo (dose/dia do adulto).</div>' : ''}
-        </div>
+<div class="calc-info-box">
+  <strong>Orientações de Entrada Pediátrica:</strong>
+  <p>Informe o <strong>peso da criança (em kg)</strong> e opcionalmente a idade exata para verificação de restrições neonatais/etárias e cálculo passo a passo.</p>
+</div>`;
+    } else if (res.semProtocolo) {
+      resultado = `
+<div class="calc-teto-alert">
+  <strong>⚠ Bloqueio de Segurança — Cálculo Indisponível:</strong>
+  <p>${escapeHtml(res.aviso)}</p>
+  <small class="calc-muted-note">
+    O Guia Clínico não deduz doses sem protocolo validado. Consulte o Nelson Tratado de Pediatria ou diretrizes da SBP.
+  </small>
+</div>`;
+    } else if (res.foraDaFaixa) {
+      resultado = `
+<div class="calc-teto-alert">
+  <strong>⚠ Atenção de Segurança Clínica:</strong>
+  <p>${escapeHtml(res.aviso)}</p>
+</div>`;
+    } else {
+      const proto = res.proto;
+      const alertasCriticos = res.alertasSeguranca.filter((a) => a.gravidade === 'contraindicada');
+      const outrosAlertas = res.alertasSeguranca.filter((a) => a.gravidade !== 'contraindicada');
 
-        <div class="calc-rx-box">
-          <strong>Posologia sugerida para a prescrição:</strong>
-          <p>${escapeHtml(res.posologiaFormatada)}</p>
-          ${res.proto.indicacao ? `<small><strong>Indicação:</strong> ${escapeHtml(res.proto.indicacao)}</small><br />` : ''}
-          <small><strong>Orientação:</strong> ${escapeHtml(res.proto.orientacao)}</small>
-        </div>
+      const alertasCriticosHtml = alertasCriticos.length
+        ? alertasCriticos
+            .map(
+              (al) => `
+<div class="calc-teto-alert">
+  <strong class="calc-danger-title">${escapeHtml(al.titulo)}</strong>
+  <p>${escapeHtml(al.descricao)}</p>
+  <p class="calc-conduta-emphasis">Conduta: ${escapeHtml(al.conduta)}</p>
+</div>`
+            )
+            .join('')
+        : '';
 
-        <div class="calc-actions-bar">
-          <button type="button" class="btn btn--primary btn--sm" data-calc-add-ped>
-            + Enviar para o simulador de prescrição
-          </button>
-        </div>`;
+      const outrosAlertasHtml = outrosAlertas.length
+        ? outrosAlertas
+            .map(
+              (al) => `
+<div class="calc-teto-alert calc-teto-alert--warn">
+  <strong>${escapeHtml(al.titulo)}:</strong> ${escapeHtml(al.descricao)}
+  <span class="calc-block-note"><strong>Recomendação:</strong> ${escapeHtml(al.conduta)}</span>
+</div>`
+            )
+            .join('')
+        : '';
+
+      const passosHtml = res.passosCalculo?.length
+        ? `
+<div class="calc-passos-box">
+  <strong class="calc-passos-title">Memorial de Cálculo Passo a Passo (Rastreabilidade):</strong>
+  <ol class="calc-passos-list">
+    ${res.passosCalculo.map((p) => `<li><strong>${escapeHtml(p.titulo)}:</strong> ${escapeHtml(p.detalhe)}</li>`).join('')}
+  </ol>
+</div>`
+        : '';
+
+      const infoApresentacao = `
+<div class="calc-apres-header">
+  <strong>Apresentação Selecionada:</strong> ${escapeHtml(proto.nome)}<br/>
+  <span>Forma: <strong>${escapeHtml(proto.forma)}</strong> • Concentração: <strong>${escapeHtml(proto.concentracao)}</strong> • Via: <strong>${escapeHtml(proto.via)}</strong></span>
+  ${proto.remumeN ? ` <span class="ubs-badge ubs-badge--remume">REMUME #${proto.remumeN}</span>` : ''}
+</div>`;
+
+      const statusNaoAvaliado = `
+<div class="calc-status-meta">
+  • <strong>Idade registrada:</strong> ${res.idadeMeses !== null ? `${fmtNum(Math.round(res.idadeMeses))} meses` : '<span class="calc-warn-inline">Não informada (Parâmetro não avaliado — confira a faixa etária do protocolo)</span>'}<br/>
+  • <strong>Vigilância clínica:</strong> A ausência de alertas clínicos marcados não exclui interações farmacológicas ou hipersensibilidades não cadastradas.
+</div>`;
+
+      const resumoPedSoap = `Cálculo Pediátrico (Peso: ${fmtNum(res.peso)} kg) — ${proto.nome.split(' (')[0]} (${proto.concentracao}): ${res.posologiaFormatada}`;
+
+      resultado = `
+${infoApresentacao}
+${alertasCriticosHtml}
+${outrosAlertasHtml}
+
+<div class="calc-kpi-row">
+  <div class="calc-kpi">
+    <span class="calc-kpi__label">Dose recomendada por tomada</span>
+    <strong class="calc-kpi__val">${escapeHtml(res.doseLabel)}</strong>
+    ${res.doseDetalhe ? `<small class="calc-kpi__sub">${escapeHtml(res.doseDetalhe)}</small>` : ''}
+  </div>
+  ${res.limitadoTeto ? `<div class="calc-teto-alert calc-teto-alert--warn">⚠ ${escapeHtml(res.motivoTeto || 'Dose limitada ao teto máximo de segurança (dose de adulto).')}</div>` : ''}
+</div>
+
+<div class="calc-rx-box">
+  <strong>Posologia formatada para a prescrição:</strong>
+  <p class="calc-rx-posologia">${escapeHtml(res.posologiaFormatada)}</p>
+  ${proto.indicacao ? `<small class="calc-block-note"><strong>Indicação clínica protocolada:</strong> ${escapeHtml(proto.indicacao)}</small>` : ''}
+  <small class="calc-block-note"><strong>Orientações de preparo e administração:</strong> ${escapeHtml(proto.orientacao)}</small>
+  ${proto.contraindicacaoEtaria ? `<small class="calc-block-note calc-danger-text"><strong>Restrições etárias / neonatais:</strong> ${escapeHtml(proto.contraindicacaoEtaria)}</small>` : ''}
+  ${proto.metadados?.fonte ? `<small class="calc-muted-note"><strong>Fonte de referência:</strong> ${escapeHtml(proto.metadados.fonte)} (Revisão: ${escapeHtml(proto.metadados.revisadoEm)})</small>` : ''}
+</div>
+
+${passosHtml}
+${statusNaoAvaliado}
+
+<div class="calc-confirma-box">
+  <label class="calc-confirma-label">
+    <input type="checkbox" data-calc-ped-check="revisaoConfirmada" ${revisaoConfirmada ? 'checked' : ''} />
+    <span><strong>Revisão Clínica Obrigatória:</strong> Confirmo que revisei o cálculo passo a passo, a ausência de contraindicações e a apresentação antes de prescrever.</span>
+  </label>
+</div>
+
+<div class="calc-actions-bar">
+  <button
+    type="button"
+    class="btn btn--primary btn--sm"
+    data-calc-add-ped
+    ${alertasCriticos.length > 0 || !revisaoConfirmada ? 'disabled' : ''}
+    title="${alertasCriticos.length > 0 ? 'Bloqueado por contraindicação crítica ativa' : !revisaoConfirmada ? 'Marque a confirmação de revisão clínica acima para habilitar o envio' : 'Enviar medicamento para o simulador de prescrição'}"
+  >
+    + Enviar para o simulador de prescrição
+  </button>
+  <button
+    type="button"
+    class="btn btn--outline btn--sm"
+    data-calc-send-soap
+    data-soap-titulo="Posologia Pediátrica"
+    data-soap-destino="p"
+    data-soap-resumo="${escapeHtml(resumoPedSoap)}"
+    ${alertasCriticos.length > 0 || !revisaoConfirmada ? 'disabled' : ''}
+  >
+    📝 Enviar para Plano SOAP
+  </button>
+  ${alertasCriticos.length > 0 ? '<span class="calc-btn-hint calc-danger-text">Envio bloqueado por contraindicação crítica.</span>' : !revisaoConfirmada ? '<span class="calc-btn-hint">Confirmação de revisão humana pendente.</span>' : ''}
+</div>`;
     }
 
     return `
-      <div class="calc-grid">
-        <div class="card calc-form-card">
-          <h3 class="calc-card-title">Calculadora de Dose Pediátrica por Peso</h3>
-          <p class="calc-card-sub">mg/kg → mL, gotas ou comprimidos, com teto de dose e aviso de peso mínimo. ${PROTOCOLOS_PEDIATRICOS.length} apresentações da APS.</p>
+<div class="calc-grid">
+  <div class="card calc-form-card">
+    <h3 class="calc-card-title">Calculadora de Dose Pediátrica por Peso</h3>
+    <p class="calc-card-sub">Base estruturada de protocolos com verificação rigorosa de peso mínimo, teto diário, idade e contraindicações.</p>
 
-          <div class="calc-fields-row">
-            <label class="rx-field">
-              <span>Peso da criança (kg)</span>
-              <input type="number" step="0.1" min="2" max="120" class="input" data-calc-model="ped.peso" value="${escapeHtml(peso)}" />
-            </label>
-            <label class="rx-field" style="grid-column: span 2;">
-              <span>Medicamento / apresentação</span>
-              <select class="input" data-calc-model="ped.protocoloId">
-                ${grupos
-                  .map(
-                    (g) => `<optgroup label="${escapeHtml(g)}">${PROTOCOLOS_PEDIATRICOS.filter((p) => p.grupo === g)
-                      .map((p) => `<option value="${escapeHtml(p.id)}" ${p.id === protocoloId ? 'selected' : ''}>${escapeHtml(p.nome)}</option>`)
-                      .join('')}</optgroup>`
-                  )
-                  .join('')}
-              </select>
-            </label>
-          </div>
-        </div>
-
-        <div class="card calc-result-card calc-result-card--ok">
-          ${resultado}
+    <div class="calc-fields-row">
+      <label class="rx-field">
+        <span>Peso da criança (kg) *</span>
+        <input type="number" step="0.1" min="2" max="120" class="input" data-calc-model="ped.peso" value="${escapeHtml(peso)}" placeholder="Ex.: 14.5" />
+      </label>
+      <div class="rx-field">
+        <span>Idade da criança</span>
+        <div class="calc-idade-row">
+          <input type="number" step="1" min="0" max="216" class="input" data-calc-model="ped.idadeValor" value="${escapeHtml(idadeValor)}" placeholder="Ex.: 18" aria-label="Valor da idade" />
+          <select class="input calc-idade-unit" data-calc-model="ped.idadeUnidade" aria-label="Unidade da idade">
+            <option value="meses" ${idadeUnidade === 'meses' ? 'selected' : ''}>meses</option>
+            <option value="anos" ${idadeUnidade === 'anos' ? 'selected' : ''}>anos</option>
+          </select>
         </div>
       </div>
-    `;
+      <label class="rx-field calc-span-2">
+        <span>Medicamento / Protocolo Pediátrico Validado *</span>
+        <select class="input" data-calc-model="ped.protocoloId">
+          ${gruposValidados
+            .map(
+              (g) => `<optgroup label="✓ Protocolos Validados — ${escapeHtml(g)}">${PROTOCOLOS_DOSES_PEDIATRICAS.filter((p) => p.grupo === g)
+                .map((p) => `<option value="${escapeHtml(p.id)}" ${p.id === protocoloId ? 'selected' : ''}>${escapeHtml(p.nome)}</option>`)
+                .join('')}</optgroup>`
+            )
+            .join('')}
+          ${
+            semProtocoloLista.length
+              ? `
+          <optgroup label="⚠ Demais Fármacos do Catálogo (Sem Protocolo Pediátrico Cadastrado)">
+            ${semProtocoloLista
+              .map((e) => `<option value="sem-proto:${escapeHtml(e.chave)}" ${protocoloId === `sem-proto:${e.chave}` ? 'selected' : ''}>${escapeHtml(e.nome)} [Sem protocolo validado]</option>`)
+              .join('')}
+          </optgroup>`
+              : ''
+          }
+        </select>
+      </label>
+    </div>
+
+    <div class="calc-check-list">
+      <span class="calc-check-group-title">Vigilância de Fatores Clínicos Modificadores:</span>
+      <label class="calc-check-item">
+        <input type="checkbox" data-calc-ped-check="suspeitaDengue" ${suspeitaDengue ? 'checked' : ''} />
+        <span>Suspeita de Dengue ou outra Arbovirose aguda (bloqueia AINEs)</span>
+      </label>
+      <label class="calc-check-item">
+        <input type="checkbox" data-calc-ped-check="alergiaPenicilina" ${alergiaPenicilina ? 'checked' : ''} />
+        <span>Histórico comprovado de alergia a penicilinas / beta-lactâmicos</span>
+      </label>
+      <label class="calc-check-item">
+        <input type="checkbox" data-calc-ped-check="insuficienciaRenal" ${insuficienciaRenal ? 'checked' : ''} />
+        <span>Histórico de disfunção renal prévia / nefropatia</span>
+      </label>
+    </div>
+  </div>
+
+  <div class="card calc-result-card calc-result-card--ok">
+    ${resultado}
+  </div>
+</div>
+`;
   }
 
   #renderAbaCurb65() {
     const f = this.state.curb;
     const res = calcularCurb65(f);
+    const resumoSoap = `Escore CURB-65: ${res.pontos}/5 ponto(s) — ${res.estratificacao} (Mortalidade 30d: ${res.mortalidade}). Local indicado: ${res.localTratamento}.`;
 
     const itens = [
       { key: 'c', label: 'C — Confusão Mental aguda (desorientação em tempo/espaço ou teste cognitivo alterado) (+1)' },
@@ -1164,64 +1665,78 @@ export class CalculadorasUbs {
     ];
 
     return `
-      <div class="calc-grid">
-        <div class="card calc-form-card">
-          <h3 class="calc-card-title">Escore CURB-65 (Pneumonia Adquirida na Comunidade)</h3>
-          <p class="calc-card-sub">Estratificação de mortalidade em 30 dias e decisão de local de tratamento (ambulatorial vs. enfermaria vs. UTI).</p>
+<div class="calc-grid">
+  <div class="card calc-form-card">
+    <h3 class="calc-card-title">Escore CURB-65 (Pneumonia Adquirida na Comunidade)</h3>
+    <p class="calc-card-sub">Estratificação de mortalidade em 30 dias e decisão de local de tratamento (ambulatorial vs. enfermaria vs. UTI).</p>
 
-          <div class="calc-check-list">
-            ${itens
-              .map(
-                (it) => `
-              <label class="calc-check-item">
-                <input type="checkbox" data-calc-curb="${escapeHtml(it.key)}" ${f[it.key] ? 'checked' : ''} />
-                <span>${escapeHtml(it.label)}</span>
-              </label>
-            `
-              )
-              .join('')}
-          </div>
-        </div>
+    <div class="calc-check-list">
+      ${itens
+        .map(
+          (it) => `
+      <label class="calc-check-item">
+        <input type="checkbox" data-calc-curb="${escapeHtml(it.key)}" ${f[it.key] ? 'checked' : ''} />
+        <span>${escapeHtml(it.label)}</span>
+      </label>
+      `
+        )
+        .join('')}
+    </div>
+  </div>
 
-        <div class="card calc-result-card calc-result-card--${res.severidade}">
-          <div class="calc-kpi-row">
-            <div class="calc-kpi">
-              <span class="calc-kpi__label">Pontuação CURB-65</span>
-              <strong class="calc-kpi__val">${res.pontos} <small>ponto(s)</small></strong>
-              <span class="ubs-badge ubs-badge--${res.severidade}">${escapeHtml(res.estratificacao)}</span>
-            </div>
-            <div class="calc-kpi">
-              <span class="calc-kpi__label">Mortalidade Estimada</span>
-              <strong class="calc-kpi__val">${escapeHtml(res.mortalidade)}</strong>
-              <span class="calc-kpi__hint">Risco em 30 dias</span>
-            </div>
-          </div>
-
-          <p class="calc-result-desc"><strong>Local de Tratamento Recomendado:</strong> ${escapeHtml(res.localTratamento)}</p>
-
-          <ul class="calc-conduta-list">
-            ${res.condutas.map((c) => `<li>${escapeHtml(c)}</li>`).join('')}
-          </ul>
-
-          ${
-            res.podeTratarUbs
-              ? `
-            <div class="calc-actions-bar">
-              <button type="button" class="btn btn--primary btn--sm" data-calc-add-amoxi>
-                + Prescrever Amoxicilina 500 mg (Tratamento Domiciliar)
-              </button>
-            </div>
-          `
-              : ''
-          }
-        </div>
+  <div class="card calc-result-card calc-result-card--${res.severidade}">
+    <div class="calc-kpi-row">
+      <div class="calc-kpi">
+        <span class="calc-kpi__label">Pontuação CURB-65</span>
+        <strong class="calc-kpi__val">${res.pontos} <small>ponto(s)</small></strong>
+        <span class="ubs-badge ubs-badge--${res.severidade}">${escapeHtml(res.estratificacao)}</span>
       </div>
-    `;
+      <div class="calc-kpi">
+        <span class="calc-kpi__label">Mortalidade Estimada</span>
+        <strong class="calc-kpi__val">${escapeHtml(res.mortalidade)}</strong>
+        <span class="calc-kpi__hint">Risco em 30 dias</span>
+      </div>
+    </div>
+
+    <p class="calc-result-desc"><strong>Local de Tratamento Recomendado:</strong> ${escapeHtml(res.localTratamento)}</p>
+
+    <ul class="calc-conduta-list">
+      ${res.condutas.map((c) => `<li>${escapeHtml(c)}</li>`).join('')}
+    </ul>
+
+    <div class="calc-actions-bar">
+      ${
+        res.podeTratarUbs
+          ? `
+      <button type="button" class="btn btn--primary btn--sm" data-calc-add-amoxi>
+        + Prescrever Amoxicilina 500 mg (Tratamento Domiciliar)
+      </button>
+      `
+          : ''
+      }
+      <button
+        type="button"
+        class="btn btn--outline btn--sm"
+        data-calc-send-soap
+        data-soap-titulo="CURB-65"
+        data-soap-destino="a"
+        data-soap-resumo="${escapeHtml(resumoSoap)}"
+      >
+        📝 Enviar para Avaliação SOAP
+      </button>
+      <button type="button" class="btn btn--ghost btn--sm" data-calc-copy-text="${escapeHtml(resumoSoap)}">
+        📋 Copiar
+      </button>
+    </div>
+  </div>
+</div>
+`;
   }
 
   #renderAbaCha2() {
     const f = this.state.cha2;
     const res = calcularCha2ds2Vasc(f);
+    const resumoSoap = `Escore CHA₂DS₂-VASc: ${res.pontos} ponto(s) (Risco estimado de AVC: ${res.riscoAvcAno}/ano) — ${res.recomendacao}`;
 
     const itens = [
       { key: 'ic', label: 'C — Insuficiência Cardíaca / Disfunção Sistólica VE (+1)' },
@@ -1235,58 +1750,72 @@ export class CalculadorasUbs {
     ];
 
     return `
-      <div class="calc-grid">
-        <div class="card calc-form-card">
-          <h3 class="calc-card-title">Escore CHA₂DS₂-VASc (Fibrilação Atrial Não Valvar)</h3>
-          <p class="calc-card-sub">Estratificação do risco anual de AVC isquêmico e indicação de anticoagulação oral na APS.</p>
+<div class="calc-grid">
+  <div class="card calc-form-card">
+    <h3 class="calc-card-title">Escore CHA₂DS₂-VASc (Fibrilação Atrial Não Valvar)</h3>
+    <p class="calc-card-sub">Estratificação do risco anual de AVC isquêmico e indicação de anticoagulação oral na APS.</p>
 
-          <div class="calc-check-list">
-            ${itens
-              .map(
-                (it) => `
-              <label class="calc-check-item">
-                <input type="checkbox" data-calc-cha2="${escapeHtml(it.key)}" ${f[it.key] ? 'checked' : ''} />
-                <span>${escapeHtml(it.label)}</span>
-              </label>
-            `
-              )
-              .join('')}
-          </div>
-        </div>
+    <div class="calc-check-list">
+      ${itens
+        .map(
+          (it) => `
+      <label class="calc-check-item">
+        <input type="checkbox" data-calc-cha2="${escapeHtml(it.key)}" ${f[it.key] ? 'checked' : ''} />
+        <span>${escapeHtml(it.label)}</span>
+      </label>
+      `
+        )
+        .join('')}
+    </div>
+  </div>
 
-        <div class="card calc-result-card calc-result-card--${res.severidade}">
-          <div class="calc-kpi-row">
-            <div class="calc-kpi">
-              <span class="calc-kpi__label">Pontuação Total</span>
-              <strong class="calc-kpi__val">${res.pontos} <small>ponto(s)</small></strong>
-            </div>
-            <div class="calc-kpi">
-              <span class="calc-kpi__label">Risco Estimado de AVC / Ano</span>
-              <strong class="calc-kpi__val">${escapeHtml(res.riscoAvcAno)}</strong>
-            </div>
-          </div>
-
-          <p class="calc-result-desc">${escapeHtml(res.recomendacao)}</p>
-
-          ${
-            res.severidade === 'danger'
-              ? `
-            <div class="calc-actions-bar">
-              <button type="button" class="btn btn--primary btn--sm" data-calc-add-varfarina>
-                + Prescrever Varfarina 5 mg no simulador
-              </button>
-            </div>
-          `
-              : ''
-          }
-        </div>
+  <div class="card calc-result-card calc-result-card--${res.severidade}">
+    <div class="calc-kpi-row">
+      <div class="calc-kpi">
+        <span class="calc-kpi__label">Pontuação Total</span>
+        <strong class="calc-kpi__val">${res.pontos} <small>ponto(s)</small></strong>
       </div>
-    `;
+      <div class="calc-kpi">
+        <span class="calc-kpi__label">Risco Estimado de AVC / Ano</span>
+        <strong class="calc-kpi__val">${escapeHtml(res.riscoAvcAno)}</strong>
+      </div>
+    </div>
+
+    <p class="calc-result-desc">${escapeHtml(res.recomendacao)}</p>
+
+    <div class="calc-actions-bar">
+      ${
+        res.severidade === 'danger'
+          ? `
+      <button type="button" class="btn btn--primary btn--sm" data-calc-add-varfarina>
+        + Prescrever Varfarina 5 mg no simulador
+      </button>
+      `
+          : ''
+      }
+      <button
+        type="button"
+        class="btn btn--outline btn--sm"
+        data-calc-send-soap
+        data-soap-titulo="CHA₂DS₂-VASc"
+        data-soap-destino="a"
+        data-soap-resumo="${escapeHtml(resumoSoap)}"
+      >
+        📝 Enviar para Avaliação SOAP
+      </button>
+      <button type="button" class="btn btn--ghost btn--sm" data-calc-copy-text="${escapeHtml(resumoSoap)}">
+        📋 Copiar
+      </button>
+    </div>
+  </div>
+</div>
+`;
   }
 
   #renderAbaHasBled() {
     const f = this.state.hasbled;
     const res = calcularHasBled(f);
+    const resumoSoap = `Escore HAS-BLED: ${res.pontos} ponto(s) — ${res.estrato} (Taxa sangramento maior: ${res.taxaHemorragiaAno}/ano).`;
 
     const itens = [
       { key: 'h', label: 'H — Hipertensão Descontrolada (PAS > 160 mmHg sustentada) (+1)' },
@@ -1301,139 +1830,207 @@ export class CalculadorasUbs {
     ];
 
     return `
-      <div class="calc-grid">
-        <div class="card calc-form-card">
-          <h3 class="calc-card-title">Escore HAS-BLED (Risco Hemorrágico em FA)</h3>
-          <p class="calc-card-sub">Avaliação do risco de sangramento maior em anticoagulação oral e correção de fatores modificáveis.</p>
+<div class="calc-grid">
+  <div class="card calc-form-card">
+    <h3 class="calc-card-title">Escore HAS-BLED (Risco Hemorrágico em FA)</h3>
+    <p class="calc-card-sub">Avaliação do risco de sangramento maior em anticoagulação oral e correção de fatores modificáveis.</p>
 
-          <div class="calc-check-list">
-            ${itens
-              .map(
-                (it) => `
-              <label class="calc-check-item">
-                <input type="checkbox" data-calc-hasbled="${escapeHtml(it.key)}" ${f[it.key] ? 'checked' : ''} />
-                <span>${escapeHtml(it.label)}</span>
-              </label>
-            `
-              )
-              .join('')}
-          </div>
-        </div>
+    <div class="calc-check-list">
+      ${itens
+        .map(
+          (it) => `
+      <label class="calc-check-item">
+        <input type="checkbox" data-calc-hasbled="${escapeHtml(it.key)}" ${f[it.key] ? 'checked' : ''} />
+        <span>${escapeHtml(it.label)}</span>
+      </label>
+      `
+        )
+        .join('')}
+    </div>
+  </div>
 
-        <div class="card calc-result-card calc-result-card--${res.severidade}">
-          <div class="calc-kpi-row">
-            <div class="calc-kpi">
-              <span class="calc-kpi__label">Pontuação HAS-BLED</span>
-              <strong class="calc-kpi__val">${res.pontos} <small>ponto(s)</small></strong>
-              <span class="ubs-badge ubs-badge--${res.severidade}">${escapeHtml(res.estrato)}</span>
-            </div>
-            <div class="calc-kpi">
-              <span class="calc-kpi__label">Taxa de Sangramento Maior</span>
-              <strong class="calc-kpi__val">${escapeHtml(res.taxaHemorragiaAno)} <small>/ ano</small></strong>
-            </div>
-          </div>
-
-          <p class="calc-result-desc">${escapeHtml(res.recomendacao)}</p>
-
-          <ul class="calc-conduta-list">
-            ${res.condutas.map((c) => `<li>${escapeHtml(c)}</li>`).join('')}
-          </ul>
-        </div>
+  <div class="card calc-result-card calc-result-card--${res.severidade}">
+    <div class="calc-kpi-row">
+      <div class="calc-kpi">
+        <span class="calc-kpi__label">Pontuação HAS-BLED</span>
+        <strong class="calc-kpi__val">${res.pontos} <small>ponto(s)</small></strong>
+        <span class="ubs-badge ubs-badge--${res.severidade}">${escapeHtml(res.estrato)}</span>
       </div>
-    `;
+      <div class="calc-kpi">
+        <span class="calc-kpi__label">Taxa de Sangramento Maior</span>
+        <strong class="calc-kpi__val">${escapeHtml(res.taxaHemorragiaAno)} <small>/ ano</small></strong>
+      </div>
+    </div>
+
+    <p class="calc-result-desc">${escapeHtml(res.recomendacao)}</p>
+
+    <ul class="calc-conduta-list">
+      ${res.condutas.map((c) => `<li>${escapeHtml(c)}</li>`).join('')}
+    </ul>
+
+    <div class="calc-actions-bar">
+      <button
+        type="button"
+        class="btn btn--outline btn--sm"
+        data-calc-send-soap
+        data-soap-titulo="HAS-BLED"
+        data-soap-destino="a"
+        data-soap-resumo="${escapeHtml(resumoSoap)}"
+      >
+        📝 Enviar para Avaliação SOAP
+      </button>
+      <button type="button" class="btn btn--ghost btn--sm" data-calc-copy-text="${escapeHtml(resumoSoap)}">
+        📋 Copiar
+      </button>
+    </div>
+  </div>
+</div>
+`;
   }
 
   #renderAbaRcv() {
     const d = this.state.rcv;
     const res = calcularRiscoCardiovascularAps(d);
+    const pa = res.classificacaoPa;
+    const resumoSoap = `Estratificação Risco CV (SBC): ${res.categoria} | Meta LDL: ${res.metaLdl} | Meta PA: ${res.metaPa}${pa && !pa.invalido ? ` | Classificação PA: ${pa.rotulo} (${fmtNum(pa.pas)}x${fmtNum(pa.pad)} mmHg)` : ''}.`;
 
     return `
-      <div class="calc-grid">
-        <div class="card calc-form-card">
-          <h3 class="calc-card-title">Estratificação de Risco Cardiovascular (SBC / HEARTS-OMS)</h3>
-          <p class="calc-card-sub">Definição de meta de LDL-c e necessidade de estatina na Atenção Primária.</p>
+<div class="calc-grid">
+  <div class="card calc-form-card">
+    <h3 class="calc-card-title">Estratificação de Risco Cardiovascular & Pressórico</h3>
+    <p class="calc-card-sub">Escore de Risco Global (SBC 2017/2020) com Classificação Hemodinâmica PAS/PAD (SBH 2020).</p>
 
-          <div class="calc-fields-row">
-            <label class="rx-field">
-              <span>Sexo</span>
-              <select class="input" data-calc-model="rcv.sexo">
-                <option value="" ${!d.sexo ? 'selected' : ''}>Selecione…</option>
-                <option value="M" ${d.sexo === 'M' ? 'selected' : ''}>Masculino</option>
-                <option value="F" ${d.sexo === 'F' ? 'selected' : ''}>Feminino</option>
-              </select>
-            </label>
-            <label class="rx-field">
-              <span>Idade (anos)</span>
-              <input type="number" min="20" max="110" class="input" data-calc-model="rcv.idade" value="${escapeHtml(d.idade)}" />
-            </label>
-            <label class="rx-field">
-              <span>PAS (mmHg)</span>
-              <input type="number" min="70" max="260" class="input" data-calc-model="rcv.pas" value="${escapeHtml(d.pas)}" />
-            </label>
-            <label class="rx-field">
-              <span>Colesterol Total (mg/dL)</span>
-              <input type="number" min="80" max="500" class="input" data-calc-model="rcv.colesterolTotal" value="${escapeHtml(d.colesterolTotal)}" />
-            </label>
-            <label class="rx-field">
-              <span>HDL-c (mg/dL)</span>
-              <input type="number" min="15" max="150" class="input" data-calc-model="rcv.hdl" value="${escapeHtml(d.hdl)}" />
-            </label>
-          </div>
+    <div class="calc-fields-row">
+      <label class="rx-field">
+        <span>Sexo Biológico *</span>
+        <select class="input" data-calc-model="rcv.sexo">
+          <option value="" ${!d.sexo ? 'selected' : ''}>Selecione…</option>
+          <option value="M" ${d.sexo === 'M' ? 'selected' : ''}>Masculino</option>
+          <option value="F" ${d.sexo === 'F' ? 'selected' : ''}>Feminino</option>
+        </select>
+      </label>
+      <label class="rx-field">
+        <span>Idade (anos, >= 18) *</span>
+        <input type="number" min="18" max="110" class="input" data-calc-model="rcv.idade" value="${escapeHtml(d.idade)}" placeholder="Ex.: 55" />
+      </label>
+      <label class="rx-field">
+        <span>PAS — Sistólica (mmHg) *</span>
+        <input type="number" min="60" max="280" class="input" data-calc-model="rcv.pas" value="${escapeHtml(d.pas)}" placeholder="Ex.: 145" />
+      </label>
+      <label class="rx-field">
+        <span>PAD — Diastólica (mmHg) *</span>
+        <input type="number" min="30" max="180" class="input" data-calc-model="rcv.pad" value="${escapeHtml(d.pad)}" placeholder="Ex.: 92" />
+      </label>
+      <label class="rx-field">
+        <span>Colesterol Total (mg/dL) *</span>
+        <input type="number" min="70" max="600" class="input" data-calc-model="rcv.colesterolTotal" value="${escapeHtml(d.colesterolTotal)}" placeholder="Ex.: 210" />
+      </label>
+      <label class="rx-field">
+        <span>HDL-c (mg/dL) *</span>
+        <input type="number" min="15" max="150" class="input" data-calc-model="rcv.hdl" value="${escapeHtml(d.hdl)}" placeholder="Ex.: 45" />
+      </label>
+    </div>
 
-          <div class="calc-check-list" style="margin-top: 0.65rem;">
-            <label class="calc-check-item">
-              <input type="checkbox" data-calc-rcv-flag="doencaAterosclerotica" ${d.doencaAterosclerotica ? 'checked' : ''} />
-              <span>Doença Aterosclerótica Manifesta (IAM, Angina, AVC/AIT, DAOP, Revascularização)</span>
-            </label>
-            <label class="calc-check-item">
-              <input type="checkbox" data-calc-rcv-flag="diabetes" ${d.diabetes ? 'checked' : ''} />
-              <span>Diabetes Mellitus (Tipo 1 ou Tipo 2)</span>
-            </label>
-            <label class="calc-check-item">
-              <input type="checkbox" data-calc-rcv-flag="drcTfgMenor60" ${d.drcTfgMenor60 ? 'checked' : ''} />
-              <span>Doença Renal Crônica (TFG < 60 mL/min/1,73m²)</span>
-            </label>
-            <label class="calc-check-item">
-              <input type="checkbox" data-calc-rcv-flag="tabagismo" ${d.tabagismo ? 'checked' : ''} />
-              <span>Tabagismo Atual</span>
-            </label>
-          </div>
-        </div>
+    <div class="calc-check-list">
+      <span class="calc-check-group-title">Condições Clínicas de Alto Risco & Modificadores:</span>
+      <label class="calc-check-item">
+        <input type="checkbox" data-calc-rcv-flag="doencaAterosclerotica" ${d.doencaAterosclerotica ? 'checked' : ''} />
+        <span>Doença Aterosclerótica Manifesta (IAM, Angina, AVC/AIT, DAOP, Revascularização)</span>
+      </label>
+      <label class="calc-check-item">
+        <input type="checkbox" data-calc-rcv-flag="diabetes" ${d.diabetes ? 'checked' : ''} />
+        <span>Diabetes Mellitus (Tipo 1 ou Tipo 2)</span>
+      </label>
+      <label class="calc-check-item">
+        <input type="checkbox" data-calc-rcv-flag="drcTfgMenor60" ${d.drcTfgMenor60 ? 'checked' : ''} />
+        <span>Doença Renal Crônica (TFG < 60 mL/min/1,73m² ou albuminúria)</span>
+      </label>
+      <label class="calc-check-item">
+        <input type="checkbox" data-calc-rcv-flag="tabagismo" ${d.tabagismo ? 'checked' : ''} />
+        <span>Tabagismo Atual (último ano)</span>
+      </label>
+      <label class="calc-check-item">
+        <input type="checkbox" data-calc-rcv-flag="paTratada" ${d.paTratada ? 'checked' : ''} />
+        <span>Pressão Arterial em Tratamento Medicamentoso</span>
+      </label>
+    </div>
+  </div>
 
-        <div class="card calc-result-card calc-result-card--${res.severidade}">
-          <div class="calc-kpi-row">
-            <div class="calc-kpi">
-              <span class="calc-kpi__label">Estrato de Risco</span>
-              <strong class="calc-kpi__val">${escapeHtml(res.categoria)}</strong>
-            </div>
-            <div class="calc-kpi">
-              <span class="calc-kpi__label">Meta de LDL-c</span>
-              <strong class="calc-kpi__val">${escapeHtml(res.metaLdl)}</strong>
-            </div>
-          </div>
-
-          <p class="calc-result-desc"><strong>Meta Pressórica:</strong> ${escapeHtml(res.metaPa)}</p>
-          <p class="calc-result-desc">${escapeHtml(res.conduta)}</p>
-
-          ${
-            res.severidade !== 'ok' && res.severidade !== 'info'
-              ? `
-            <div class="calc-actions-bar">
-              <button type="button" class="btn btn--primary btn--sm" data-calc-add-estatina>
-                + Prescrever Sinvastatina 20 mg no simulador
-              </button>
-            </div>
-          `
-              : ''
-          }
-        </div>
+  <div class="card calc-result-card calc-result-card--${res.severidade}">
+    <div class="calc-kpi-row">
+      <div class="calc-kpi">
+        <span class="calc-kpi__label">Estrato de Risco Cardiovascular</span>
+        <strong class="calc-kpi__val">${escapeHtml(res.categoria)}</strong>
+        ${res.percentualRisco ? `<span class="calc-kpi__hint">${escapeHtml(res.percentualRisco)}</span>` : ''}
       </div>
-    `;
+      <div class="calc-kpi">
+        <span class="calc-kpi__label">Meta de LDL-colesterol</span>
+        <strong class="calc-kpi__val">${escapeHtml(res.metaLdl)}</strong>
+        <span class="calc-kpi__hint">Alvo terapêutico SBC</span>
+      </div>
+    </div>
+
+    ${
+      pa && !pa.invalido
+        ? `
+    <div class="calc-info-box">
+      <strong>Classificação Hemodinâmica da PA (SBH 2020):</strong>
+      <p>
+        <strong>${escapeHtml(pa.rotulo)}</strong> (${fmtNum(pa.pas)} x ${fmtNum(pa.pad)} mmHg)
+      </p>
+      <p class="calc-muted-note">${escapeHtml(pa.condutaPa)}</p>
+    </div>`
+        : ''
+    }
+
+    <p class="calc-result-desc"><strong>Meta Pressórica Alvo:</strong> ${escapeHtml(res.metaPa)}</p>
+    <p class="calc-result-desc"><strong>Diretriz Terapêutica:</strong> ${escapeHtml(res.conduta)}</p>
+
+    ${
+      res.explicacaoMetodo
+        ? `<small class="calc-muted-note">${escapeHtml(res.explicacaoMetodo)}</small>`
+        : ''
+    }
+
+    <div class="calc-actions-bar">
+      ${
+        res.severidade !== 'ok' && res.severidade !== 'info'
+          ? `
+      <button type="button" class="btn btn--primary btn--sm" data-calc-add-estatina>
+        + Prescrever Sinvastatina 20 mg no simulador
+      </button>
+      `
+          : ''
+      }
+      ${
+        res.severidade !== 'info'
+          ? `
+      <button
+        type="button"
+        class="btn btn--outline btn--sm"
+        data-calc-send-soap
+        data-soap-titulo="Risco Cardiovascular"
+        data-soap-destino="a"
+        data-soap-resumo="${escapeHtml(resumoSoap)}"
+      >
+        📝 Enviar para Avaliação SOAP
+      </button>
+      <button type="button" class="btn btn--ghost btn--sm" data-calc-copy-text="${escapeHtml(resumoSoap)}">
+        📋 Copiar
+      </button>
+      `
+          : ''
+      }
+    </div>
+  </div>
+</div>
+`;
   }
 
   #renderAbaWellsTvp() {
     const f = this.state.wellsTvp;
     const res = calcularWellsTvp(f);
+    const resumoSoap = `Escore de Wells (TVP): ${res.pontos} ponto(s) — ${res.estratoDicotomico} (${res.estratoTris}, prob. ${res.probEstimada}).`;
 
     const itens = [
       { key: 'cancer', label: 'Câncer ativo (tratamento em curso, nos últimos 6 meses ou cuidados paliativos) (+1)' },
@@ -1449,51 +2046,68 @@ export class CalculadorasUbs {
     ];
 
     return `
-      <div class="calc-grid">
-        <div class="card calc-form-card">
-          <h3 class="calc-card-title">Escore de Wells para Trombose Venosa Profunda (TVP)</h3>
-          <p class="calc-card-sub">Estratificação pré-teste para decisão de dosagem de D-dímero vs. Ultrassonografia Doppler venosa de urgência.</p>
+<div class="calc-grid">
+  <div class="card calc-form-card">
+    <h3 class="calc-card-title">Escore de Wells para Trombose Venosa Profunda (TVP)</h3>
+    <p class="calc-card-sub">Estratificação pré-teste para decisão de dosagem de D-dímero vs. Ultrassonografia Doppler venosa de urgência.</p>
 
-          <div class="calc-check-list">
-            ${itens
-              .map(
-                (it) => `
-              <label class="calc-check-item">
-                <input type="checkbox" data-calc-tvp="${escapeHtml(it.key)}" ${f[it.key] ? 'checked' : ''} />
-                <span>${escapeHtml(it.label)}</span>
-              </label>
-            `
-              )
-              .join('')}
-          </div>
-        </div>
+    <div class="calc-check-list">
+      ${itens
+        .map(
+          (it) => `
+      <label class="calc-check-item">
+        <input type="checkbox" data-calc-tvp="${escapeHtml(it.key)}" ${f[it.key] ? 'checked' : ''} />
+        <span>${escapeHtml(it.label)}</span>
+      </label>
+      `
+        )
+        .join('')}
+    </div>
+  </div>
 
-        <div class="card calc-result-card calc-result-card--${res.severidade}">
-          <div class="calc-kpi-row">
-            <div class="calc-kpi">
-              <span class="calc-kpi__label">Pontuação Total</span>
-              <strong class="calc-kpi__val">${res.pontos} <small>ponto(s)</small></strong>
-              <span class="ubs-badge ubs-badge--${res.severidade}">${escapeHtml(res.estratoDicotomico)}</span>
-            </div>
-            <div class="calc-kpi">
-              <span class="calc-kpi__label">Probabilidade Clínica</span>
-              <strong class="calc-kpi__val">${escapeHtml(res.probEstimada)}</strong>
-              <span class="calc-kpi__hint">${escapeHtml(res.estratoTris)}</span>
-            </div>
-          </div>
-
-          <p class="calc-result-desc"><strong>Conduta Diagnóstica Recomendada:</strong></p>
-          <ul class="calc-conduta-list">
-            ${res.condutas.map((c) => `<li>${escapeHtml(c)}</li>`).join('')}
-          </ul>
-        </div>
+  <div class="card calc-result-card calc-result-card--${res.severidade}">
+    <div class="calc-kpi-row">
+      <div class="calc-kpi">
+        <span class="calc-kpi__label">Pontuação Total</span>
+        <strong class="calc-kpi__val">${res.pontos} <small>ponto(s)</small></strong>
+        <span class="ubs-badge ubs-badge--${res.severidade}">${escapeHtml(res.estratoDicotomico)}</span>
       </div>
-    `;
+      <div class="calc-kpi">
+        <span class="calc-kpi__label">Probabilidade Clínica</span>
+        <strong class="calc-kpi__val">${escapeHtml(res.probEstimada)}</strong>
+        <span class="calc-kpi__hint">${escapeHtml(res.estratoTris)}</span>
+      </div>
+    </div>
+
+    <p class="calc-result-desc"><strong>Conduta Diagnóstica Recomendada:</strong></p>
+    <ul class="calc-conduta-list">
+      ${res.condutas.map((c) => `<li>${escapeHtml(c)}</li>`).join('')}
+    </ul>
+
+    <div class="calc-actions-bar">
+      <button
+        type="button"
+        class="btn btn--outline btn--sm"
+        data-calc-send-soap
+        data-soap-titulo="Wells TVP"
+        data-soap-destino="a"
+        data-soap-resumo="${escapeHtml(resumoSoap)}"
+      >
+        📝 Enviar para Avaliação SOAP
+      </button>
+      <button type="button" class="btn btn--ghost btn--sm" data-calc-copy-text="${escapeHtml(resumoSoap)}">
+        📋 Copiar
+      </button>
+    </div>
+  </div>
+</div>
+`;
   }
 
   #renderAbaWellsTep() {
     const f = this.state.wellsTep;
     const res = calcularWellsTep(f);
+    const resumoSoap = `Escore de Wells (TEP): ${fmtNum(res.pontos)} ponto(s) — ${res.estratoDicotomico} (${res.estratoTris}, prob. ${res.probEstimada}).`;
 
     const itens = [
       { key: 'sintomasTvp', label: 'Sinais ou sintomas clínicos de TVP (edema assimétrico, dor à palpação) (+3.0)' },
@@ -1506,164 +2120,196 @@ export class CalculadorasUbs {
     ];
 
     return `
-      <div class="calc-grid">
-        <div class="card calc-form-card">
-          <h3 class="calc-card-title">Escore de Wells para Tromboembolismo Pulmonar (TEP)</h3>
-          <p class="calc-card-sub">Estratificação clínica de risco para decisão de D-dímero vs. Angiotomografia Pulmonar de Emergência.</p>
+<div class="calc-grid">
+  <div class="card calc-form-card">
+    <h3 class="calc-card-title">Escore de Wells para Tromboembolismo Pulmonar (TEP)</h3>
+    <p class="calc-card-sub">Estratificação clínica de risco para decisão de D-dímero vs. Angiotomografia Pulmonar de Emergência.</p>
 
-          <div class="calc-check-list">
-            ${itens
-              .map(
-                (it) => `
-              <label class="calc-check-item">
-                <input type="checkbox" data-calc-tep="${escapeHtml(it.key)}" ${f[it.key] ? 'checked' : ''} />
-                <span>${escapeHtml(it.label)}</span>
-              </label>
-            `
-              )
-              .join('')}
-          </div>
-        </div>
+    <div class="calc-check-list">
+      ${itens
+        .map(
+          (it) => `
+      <label class="calc-check-item">
+        <input type="checkbox" data-calc-tep="${escapeHtml(it.key)}" ${f[it.key] ? 'checked' : ''} />
+        <span>${escapeHtml(it.label)}</span>
+      </label>
+      `
+        )
+        .join('')}
+    </div>
+  </div>
 
-        <div class="card calc-result-card calc-result-card--${res.severidade}">
-          <div class="calc-kpi-row">
-            <div class="calc-kpi">
-              <span class="calc-kpi__label">Pontuação Total</span>
-              <strong class="calc-kpi__val">${res.pontos} <small>ponto(s)</small></strong>
-              <span class="ubs-badge ubs-badge--${res.severidade}">${escapeHtml(res.estratoDicotomico)}</span>
-            </div>
-            <div class="calc-kpi">
-              <span class="calc-kpi__label">Probabilidade Clínica</span>
-              <strong class="calc-kpi__val">${escapeHtml(res.probEstimada)}</strong>
-              <span class="calc-kpi__hint">${escapeHtml(res.estratoTris)}</span>
-            </div>
-          </div>
-
-          <p class="calc-result-desc"><strong>Diretriz de Conduta:</strong></p>
-          <ul class="calc-conduta-list">
-            ${res.condutas.map((c) => `<li>${escapeHtml(c)}</li>`).join('')}
-          </ul>
-        </div>
+  <div class="card calc-result-card calc-result-card--${res.severidade}">
+    <div class="calc-kpi-row">
+      <div class="calc-kpi">
+        <span class="calc-kpi__label">Pontuação Total</span>
+        <strong class="calc-kpi__val">${fmtNum(res.pontos)} <small>ponto(s)</small></strong>
+        <span class="ubs-badge ubs-badge--${res.severidade}">${escapeHtml(res.estratoDicotomico)}</span>
       </div>
-    `;
+      <div class="calc-kpi">
+        <span class="calc-kpi__label">Probabilidade Clínica</span>
+        <strong class="calc-kpi__val">${escapeHtml(res.probEstimada)}</strong>
+        <span class="calc-kpi__hint">${escapeHtml(res.estratoTris)}</span>
+      </div>
+    </div>
+
+    <p class="calc-result-desc"><strong>Diretriz de Conduta:</strong></p>
+    <ul class="calc-conduta-list">
+      ${res.condutas.map((c) => `<li>${escapeHtml(c)}</li>`).join('')}
+    </ul>
+
+    <div class="calc-actions-bar">
+      <button
+        type="button"
+        class="btn btn--outline btn--sm"
+        data-calc-send-soap
+        data-soap-titulo="Wells TEP"
+        data-soap-destino="a"
+        data-soap-resumo="${escapeHtml(resumoSoap)}"
+      >
+        📝 Enviar para Avaliação SOAP
+      </button>
+      <button type="button" class="btn btn--ghost btn--sm" data-calc-copy-text="${escapeHtml(resumoSoap)}">
+        📋 Copiar
+      </button>
+    </div>
+  </div>
+</div>
+`;
   }
 
   #renderAbaChildPugh() {
     const d = this.state.childPugh;
     const res = calcularChildPugh(d);
+    const resumoSoap = `Escore de Child-Pugh: ${res.pontos} pontos (${res.descricao} — Sobrevida 1 ano: ${res.sobrevida1Ano}).`;
 
     return `
-      <div class="calc-grid">
-        <div class="card calc-form-card">
-          <h3 class="calc-card-title">Escore de Child-Pugh (Cirrose Hepática)</h3>
-          <p class="calc-card-sub">Classificação prognóstica de gravidade da cirrose e diretrizes de ajuste posológico de fármacos na APS.</p>
+<div class="calc-grid">
+  <div class="card calc-form-card">
+    <h3 class="calc-card-title">Escore de Child-Pugh (Cirrose Hepática)</h3>
+    <p class="calc-card-sub">Classificação prognóstica de gravidade da cirrose e diretrizes de ajuste posológico de fármacos na APS.</p>
 
-          <div class="calc-fields-row" style="grid-template-columns: 1fr;">
-            <div class="calc-radio-group">
-              <span class="calc-radio-label">1. Encefalopatia Hepática:</span>
-              <label class="calc-radio-option">
-                <input type="radio" name="cp-enc" data-calc-child="encefalopatia" value="1" ${d.encefalopatia == 1 ? 'checked' : ''} />
-                <span>Ausente (1 ponto)</span>
-              </label>
-              <label class="calc-radio-option">
-                <input type="radio" name="cp-enc" data-calc-child="encefalopatia" value="2" ${d.encefalopatia == 2 ? 'checked' : ''} />
-                <span>Grau 1 ou 2: confusão leve, inversão ciclo sono-vigília, asterixis leve (2 pontos)</span>
-              </label>
-              <label class="calc-radio-option">
-                <input type="radio" name="cp-enc" data-calc-child="encefalopatia" value="3" ${d.encefalopatia == 3 ? 'checked' : ''} />
-                <span>Grau 3 ou 4: sonolência acentuada, torpor ou coma (3 pontos)</span>
-              </label>
-            </div>
-
-            <div class="calc-radio-group">
-              <span class="calc-radio-label">2. Ascite:</span>
-              <label class="calc-radio-option">
-                <input type="radio" name="cp-asc" data-calc-child="ascite" value="1" ${d.ascite == 1 ? 'checked' : ''} />
-                <span>Ausente (1 ponto)</span>
-              </label>
-              <label class="calc-radio-option">
-                <input type="radio" name="cp-asc" data-calc-child="ascite" value="2" ${d.ascite == 2 ? 'checked' : ''} />
-                <span>Leve a moderada: responsiva a diuréticos (2 pontos)</span>
-              </label>
-              <label class="calc-radio-option">
-                <input type="radio" name="cp-asc" data-calc-child="ascite" value="3" ${d.ascite == 3 ? 'checked' : ''} />
-                <span>Grave, tensa ou refratária a diuréticos (3 pontos)</span>
-              </label>
-            </div>
-
-            <div class="calc-radio-group">
-              <span class="calc-radio-label">3. Bilirrubina Total (mg/dL):</span>
-              <label class="calc-radio-option">
-                <input type="radio" name="cp-bil" data-calc-child="bilirrubina" value="1" ${d.bilirrubina == 1 ? 'checked' : ''} />
-                <span>< 2,0 mg/dL (1 ponto)</span>
-              </label>
-              <label class="calc-radio-option">
-                <input type="radio" name="cp-bil" data-calc-child="bilirrubina" value="2" ${d.bilirrubina == 2 ? 'checked' : ''} />
-                <span>2,0 a 3,0 mg/dL (2 pontos)</span>
-              </label>
-              <label class="calc-radio-option">
-                <input type="radio" name="cp-bil" data-calc-child="bilirrubina" value="3" ${d.bilirrubina == 3 ? 'checked' : ''} />
-                <span>> 3,0 mg/dL (3 pontos)</span>
-              </label>
-            </div>
-
-            <div class="calc-radio-group">
-              <span class="calc-radio-label">4. Albumina Sérica (g/dL):</span>
-              <label class="calc-radio-option">
-                <input type="radio" name="cp-alb" data-calc-child="albumina" value="1" ${d.albumina == 1 ? 'checked' : ''} />
-                <span>> 3,5 g/dL (1 ponto)</span>
-              </label>
-              <label class="calc-radio-option">
-                <input type="radio" name="cp-alb" data-calc-child="albumina" value="2" ${d.albumina == 2 ? 'checked' : ''} />
-                <span>2,8 a 3,5 g/dL (2 pontos)</span>
-              </label>
-              <label class="calc-radio-option">
-                <input type="radio" name="cp-alb" data-calc-child="albumina" value="3" ${d.albumina == 3 ? 'checked' : ''} />
-                <span>< 2,8 g/dL (3 pontos)</span>
-              </label>
-            </div>
-
-            <div class="calc-radio-group">
-              <span class="calc-radio-label">5. Tempo de Protrombina (INR):</span>
-              <label class="calc-radio-option">
-                <input type="radio" name="cp-inr" data-calc-child="inr" value="1" ${d.inr == 1 ? 'checked' : ''} />
-                <span>INR < 1,70 (TP prolongado < 4 segundos) (1 ponto)</span>
-              </label>
-              <label class="calc-radio-option">
-                <input type="radio" name="cp-inr" data-calc-child="inr" value="2" ${d.inr == 2 ? 'checked' : ''} />
-                <span>INR 1,70 a 2,30 (TP prolongado 4 a 6 segundos) (2 pontos)</span>
-              </label>
-              <label class="calc-radio-option">
-                <input type="radio" name="cp-inr" data-calc-child="inr" value="3" ${d.inr == 3 ? 'checked' : ''} />
-                <span>INR > 2,30 (TP prolongado > 6 segundos) (3 pontos)</span>
-              </label>
-            </div>
-          </div>
-        </div>
-
-        <div class="card calc-result-card calc-result-card--${res.severidade}">
-          <div class="calc-kpi-row">
-            <div class="calc-kpi">
-              <span class="calc-kpi__label">Pontuação Total</span>
-              <strong class="calc-kpi__val">${res.pontos} <small>pontos</small></strong>
-              <span class="ubs-badge ubs-badge--${res.severidade}">Classe ${res.classe}</span>
-            </div>
-            <div class="calc-kpi">
-              <span class="calc-kpi__label">Sobrevida Estimada (1 ano / 2 anos)</span>
-              <strong class="calc-kpi__val">${escapeHtml(res.sobrevida1Ano)} <small>/ ${escapeHtml(res.sobrevida2Anos)}</small></strong>
-              <span class="calc-kpi__hint">Mortalidade cirúrgica: ${escapeHtml(res.mortalidadeCirurgica)}</span>
-            </div>
-          </div>
-
-          <p class="calc-result-desc"><strong>${escapeHtml(res.descricao)}</strong></p>
-
-          <p class="calc-result-desc"><strong>Manejo Clínico e Ajuste de Fármacos na APS:</strong></p>
-          <ul class="calc-conduta-list">
-            ${res.condutas.map((c) => `<li>${escapeHtml(c)}</li>`).join('')}
-          </ul>
-        </div>
+    <div class="calc-radio-stack">
+      <div class="calc-radio-group">
+        <span class="calc-radio-label">1. Encefalopatia Hepática:</span>
+        <label class="calc-radio-option">
+          <input type="radio" name="cp-enc" data-calc-child="encefalopatia" value="1" ${d.encefalopatia == 1 ? 'checked' : ''} />
+          <span>Ausente (1 ponto)</span>
+        </label>
+        <label class="calc-radio-option">
+          <input type="radio" name="cp-enc" data-calc-child="encefalopatia" value="2" ${d.encefalopatia == 2 ? 'checked' : ''} />
+          <span>Grau 1 ou 2: confusão leve, inversão ciclo sono-vigília, asterixis leve (2 pontos)</span>
+        </label>
+        <label class="calc-radio-option">
+          <input type="radio" name="cp-enc" data-calc-child="encefalopatia" value="3" ${d.encefalopatia == 3 ? 'checked' : ''} />
+          <span>Grau 3 ou 4: sonolência acentuada, torpor ou coma (3 pontos)</span>
+        </label>
       </div>
-    `;
+
+      <div class="calc-radio-group">
+        <span class="calc-radio-label">2. Ascite:</span>
+        <label class="calc-radio-option">
+          <input type="radio" name="cp-asc" data-calc-child="ascite" value="1" ${d.ascite == 1 ? 'checked' : ''} />
+          <span>Ausente (1 ponto)</span>
+        </label>
+        <label class="calc-radio-option">
+          <input type="radio" name="cp-asc" data-calc-child="ascite" value="2" ${d.ascite == 2 ? 'checked' : ''} />
+          <span>Leve a moderada: responsiva a diuréticos (2 pontos)</span>
+        </label>
+        <label class="calc-radio-option">
+          <input type="radio" name="cp-asc" data-calc-child="ascite" value="3" ${d.ascite == 3 ? 'checked' : ''} />
+          <span>Grave, tensa ou refratária a diuréticos (3 pontos)</span>
+        </label>
+      </div>
+
+      <div class="calc-radio-group">
+        <span class="calc-radio-label">3. Bilirrubina Total (mg/dL):</span>
+        <label class="calc-radio-option">
+          <input type="radio" name="cp-bil" data-calc-child="bilirrubina" value="1" ${d.bilirrubina == 1 ? 'checked' : ''} />
+          <span>&lt; 2,0 mg/dL (1 ponto)</span>
+        </label>
+        <label class="calc-radio-option">
+          <input type="radio" name="cp-bil" data-calc-child="bilirrubina" value="2" ${d.bilirrubina == 2 ? 'checked' : ''} />
+          <span>2,0 a 3,0 mg/dL (2 pontos)</span>
+        </label>
+        <label class="calc-radio-option">
+          <input type="radio" name="cp-bil" data-calc-child="bilirrubina" value="3" ${d.bilirrubina == 3 ? 'checked' : ''} />
+          <span>&gt; 3,0 mg/dL (3 pontos)</span>
+        </label>
+      </div>
+
+      <div class="calc-radio-group">
+        <span class="calc-radio-label">4. Albumina Sérica (g/dL):</span>
+        <label class="calc-radio-option">
+          <input type="radio" name="cp-alb" data-calc-child="albumina" value="1" ${d.albumina == 1 ? 'checked' : ''} />
+          <span>&gt; 3,5 g/dL (1 ponto)</span>
+        </label>
+        <label class="calc-radio-option">
+          <input type="radio" name="cp-alb" data-calc-child="albumina" value="2" ${d.albumina == 2 ? 'checked' : ''} />
+          <span>2,8 a 3,5 g/dL (2 pontos)</span>
+        </label>
+        <label class="calc-radio-option">
+          <input type="radio" name="cp-alb" data-calc-child="albumina" value="3" ${d.albumina == 3 ? 'checked' : ''} />
+          <span>&lt; 2,8 g/dL (3 pontos)</span>
+        </label>
+      </div>
+
+      <div class="calc-radio-group">
+        <span class="calc-radio-label">5. Tempo de Protrombina (INR):</span>
+        <label class="calc-radio-option">
+          <input type="radio" name="cp-inr" data-calc-child="inr" value="1" ${d.inr == 1 ? 'checked' : ''} />
+          <span>INR &lt; 1,70 (TP prolongado &lt; 4 segundos) (1 ponto)</span>
+        </label>
+        <label class="calc-radio-option">
+          <input type="radio" name="cp-inr" data-calc-child="inr" value="2" ${d.inr == 2 ? 'checked' : ''} />
+          <span>INR 1,70 a 2,30 (TP prolongado 4 a 6 segundos) (2 pontos)</span>
+        </label>
+        <label class="calc-radio-option">
+          <input type="radio" name="cp-inr" data-calc-child="inr" value="3" ${d.inr == 3 ? 'checked' : ''} />
+          <span>INR &gt; 2,30 (TP prolongado &gt; 6 segundos) (3 pontos)</span>
+        </label>
+      </div>
+    </div>
+  </div>
+
+  <div class="card calc-result-card calc-result-card--${res.severidade}">
+    <div class="calc-kpi-row">
+      <div class="calc-kpi">
+        <span class="calc-kpi__label">Pontuação Total</span>
+        <strong class="calc-kpi__val">${res.pontos} <small>pontos</small></strong>
+        <span class="ubs-badge ubs-badge--${res.severidade}">Classe ${res.classe}</span>
+      </div>
+      <div class="calc-kpi">
+        <span class="calc-kpi__label">Sobrevida Estimada (1 ano / 2 anos)</span>
+        <strong class="calc-kpi__val">${escapeHtml(res.sobrevida1Ano)} <small>/ ${escapeHtml(res.sobrevida2Anos)}</small></strong>
+        <span class="calc-kpi__hint">Mortalidade cirúrgica: ${escapeHtml(res.mortalidadeCirurgica)}</span>
+      </div>
+    </div>
+
+    <p class="calc-result-desc"><strong>${escapeHtml(res.descricao)}</strong></p>
+    <p class="calc-result-desc"><strong>Manejo Clínico e Ajuste de Fármacos na APS:</strong></p>
+    <ul class="calc-conduta-list">
+      ${res.condutas.map((c) => `<li>${escapeHtml(c)}</li>`).join('')}
+    </ul>
+
+    <div class="calc-actions-bar">
+      <button
+        type="button"
+        class="btn btn--outline btn--sm"
+        data-calc-send-soap
+        data-soap-titulo="Child-Pugh"
+        data-soap-destino="a"
+        data-soap-resumo="${escapeHtml(resumoSoap)}"
+      >
+        📝 Enviar para Avaliação SOAP
+      </button>
+      <button type="button" class="btn btn--ghost btn--sm" data-calc-copy-text="${escapeHtml(resumoSoap)}">
+        📋 Copiar
+      </button>
+    </div>
+  </div>
+</div>
+`;
   }
 
   render() {
@@ -1675,7 +2321,7 @@ export class CalculadorasUbs {
       { id: 'curb65', label: 'CURB-65 (PAC)' },
       { id: 'cha2', label: 'CHA₂DS₂-VASc (FA)' },
       { id: 'hasbled', label: 'HAS-BLED (Sangramento)' },
-      { id: 'rcv', label: 'Risco Cardiovascular' },
+      { id: 'rcv', label: 'Risco Cardiovascular (SBC)' },
       { id: 'wellsTvp', label: 'Wells TVP (Trombose)' },
       { id: 'wellsTep', label: 'Wells TEP (Embolia)' },
       { id: 'childPugh', label: 'Child-Pugh (Cirrose)' }
@@ -1694,36 +2340,36 @@ export class CalculadorasUbs {
     else conteudoSubAba = this.#renderAbaRenal();
 
     this.container.innerHTML = `
-      <div class="calc-shell">
-        <div class="card calc-nav-card">
-          <div class="calc-nav-head">
-            <div>
-              <h2 class="rx-title">Calculadoras clínicas beira-leito</h2>
-              <p class="rx-sub">9 ferramentas de estratificação de risco e apoio à decisão conectadas diretamente ao simulador de prescrição.</p>
-            </div>
-            <div class="calc-subtabs" role="tablist">
-              ${abas
-                .map(
-                  (a) => `
-                <button
-                  type="button"
-                  role="tab"
-                  class="btn btn--sm ${this.subAbaAtiva === a.id ? 'btn--primary' : 'btn--outline'}"
-                  data-calc-subtab="${a.id}"
-                  aria-selected="${this.subAbaAtiva === a.id}"
-                >
-                  ${escapeHtml(a.label)}
-                </button>
-              `
-                )
-                .join('')}
-            </div>
-          </div>
-        </div>
-
-        <div id="calc-body-wrap">${conteudoSubAba}</div>
+<div class="calc-shell">
+  <div class="card calc-nav-card">
+    <div class="calc-nav-head">
+      <div>
+        <h2 class="rx-title">Calculadoras clínicas beira-leito</h2>
+        <p class="rx-sub">9 ferramentas de estratificação de risco e apoio à decisão conectadas ao Prescritor e à Evolução SOAP.</p>
       </div>
-    `;
+      <div class="calc-subtabs" role="tablist">
+        ${abas
+          .map(
+            (a) => `
+        <button
+          type="button"
+          role="tab"
+          class="btn btn--sm ${this.subAbaAtiva === a.id ? 'btn--primary' : 'btn--outline'}"
+          data-calc-subtab="${a.id}"
+          aria-selected="${this.subAbaAtiva === a.id}"
+        >
+          ${escapeHtml(a.label)}
+        </button>
+        `
+          )
+          .join('')}
+      </div>
+    </div>
+  </div>
+
+  <div id="calc-body-wrap" role="tabpanel">${conteudoSubAba}</div>
+</div>
+`;
   }
 
   #bindEventos() {
@@ -1735,6 +2381,30 @@ export class CalculadorasUbs {
       if (subBtn) {
         this.subAbaAtiva = subBtn.dataset.calcSubtab;
         this.render();
+        return;
+      }
+
+      const sendSoapBtn = e.target.closest('[data-calc-send-soap]');
+      if (sendSoapBtn) {
+        this.#emitirParaSoap({
+          titulo: sendSoapBtn.dataset.soapTitulo || 'Calculadora Clínica',
+          destino: sendSoapBtn.dataset.soapDestino || 'o',
+          linhaResumo: sendSoapBtn.dataset.soapResumo || ''
+        });
+        return;
+      }
+
+      const copyBtn = e.target.closest('[data-calc-copy-text]');
+      if (copyBtn) {
+        const texto = copyBtn.dataset.calcCopyText || '';
+        const orig = copyBtn.textContent.trim();
+        copiarTexto(texto).then(() => {
+          copyBtn.textContent = '✓ Copiado!';
+          this.onToast('Resultado copiado!');
+          setTimeout(() => {
+            copyBtn.textContent = orig;
+          }, 1600);
+        });
         return;
       }
 
@@ -1755,8 +2425,30 @@ export class CalculadorasUbs {
 
       const addPedBtn = e.target.closest('[data-calc-add-ped]');
       if (addPedBtn) {
-        const res = calcularDosePediatrica(this.state.ped.peso, this.state.ped.protocoloId);
-        if (!res || res.foraDaFaixa) return;
+        if (!this.state.ped.revisaoConfirmada) {
+          this.onToast('Confirme a revisão clínica antes de transferir a dose para a prescrição.');
+          return;
+        }
+
+        const opcoes = {
+          idadeValor: this.state.ped.idadeValor,
+          idadeUnidade: this.state.ped.idadeUnidade,
+          contexto: {
+            suspeitaDengue: this.state.ped.suspeitaDengue,
+            alergiaPenicilina: this.state.ped.alergiaPenicilina,
+            insuficienciaRenal: this.state.ped.insuficienciaRenal
+          }
+        };
+
+        const res = calcularDosePediatrica(this.state.ped.peso, this.state.ped.protocoloId, opcoes);
+        if (!res || res.foraDaFaixa || res.semProtocolo) return;
+
+        const contraindicados = (res.alertasSeguranca || []).filter((a) => a.gravidade === 'contraindicada');
+        if (contraindicados.length > 0) {
+          this.onToast(`Transferência bloqueada: ${contraindicados[0].titulo}`);
+          return;
+        }
+
         this.#enviarItemAoPrescritor({
           id: res.proto.medicamentoId,
           nome: res.proto.nome.split(' (')[0],
@@ -1769,7 +2461,7 @@ export class CalculadorasUbs {
           duracao: res.proto.duracaoPadrao,
           orientacoes: res.proto.orientacao,
           remumeN: res.proto.remumeN,
-          fonte: `Calculadora pediátrica (peso: ${res.peso} kg)`
+          fonte: `Calculadora pediátrica (peso: ${fmtNum(res.peso)} kg)`
         });
         return;
       }
@@ -1837,12 +2529,25 @@ export class CalculadorasUbs {
         const [sec, key] = model.split('.');
         if (this.state[sec] && key in this.state[sec]) {
           this.state[sec][key] = e.target.value;
+          if (sec === 'ped' && key !== 'revisaoConfirmada') {
+            this.state.ped.revisaoConfirmada = false;
+          }
           const wrap = this.container.querySelector('#calc-body-wrap');
           if (wrap) {
             if (this.subAbaAtiva === 'renal') wrap.innerHTML = this.#renderAbaRenal();
             else if (this.subAbaAtiva === 'pediatria') wrap.innerHTML = this.#renderAbaPediatria();
             else if (this.subAbaAtiva === 'rcv') wrap.innerHTML = this.#renderAbaRcv();
           }
+        }
+        return;
+      }
+
+      const pedCheck = e.target.dataset?.calcPedCheck;
+      if (pedCheck && pedCheck in this.state.ped) {
+        this.state.ped[pedCheck] = Boolean(e.target.checked);
+        const wrap = this.container.querySelector('#calc-body-wrap');
+        if (wrap && this.subAbaAtiva === 'pediatria') {
+          wrap.innerHTML = this.#renderAbaPediatria();
         }
         return;
       }

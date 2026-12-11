@@ -1,29 +1,36 @@
 /**
  * js/app.js
- * Orquestrador principal do Guia Clínico do Internato (v3.3.0 - Sessão 8 Final)
- * Módulos integrados:
- * - Farmacoterapia bidirecional e bulário completo
- * - Busca rápida global (Spotlight / Ctrl+K)
- * - Tema Escuro / Claro persistente
- * - PWA Offline First, status de conexão e prompt de instalação
+ * Orquestrador principal do Guia Clínico do Internato (v3.11.0 - Sessão 23: Integração Documentos Clínicos ↔ SOAP, Listas Oficiais & Roteamento Spotlight)
  */
 
 import { BULARIO_COMPLETO } from '../data/bulario-completo.js';
 import { DOENCAS_UBS } from '../data/doencas-ubs.js';
-import { normalizarMedicamento, normalizarDoenca } from '../data/schema-ubs.js';
+import { normalizarMedicamento, normalizarDoenca, STATUS_COMPLETUDE } from '../data/schema-ubs.js';
 import { REMUME_TUBARAO } from '../data/remume-tubarao.js';
-import { enriquecerBulario } from '../data/enriquecer-bulario.js';
+import { enriquecerBulario, unificarBularioComIndice } from '../data/enriquecer-bulario.js';
 import { Farmacoterapia } from './farmacoterapia.js';
 import { chaveDoNome, obterIndice } from './farmaco-index.js';
 import * as ListasOficiais from './listas-oficiais.js';
 import * as PrescritorMod from './prescritor-esus.js';
 import { CalculadorasUbs } from './calculadoras-ubs.js';
 import { ModelosDocumentos, GuiaEvolucao } from './modelos-consulta.js';
+import { EvolucaoSoap } from './evolucao-soap.js';
 import { ModoEstudo } from './estudar.js';
+import { AssistenteIa } from './assistente-ia.js';
 
-const BULARIO = enriquecerBulario(BULARIO_COMPLETO.map(normalizarMedicamento), REMUME_TUBARAO);
+/* ---------- Construção do Catálogo Unificado ---------- */
+const INDICE = obterIndice();
+const BULARIO_BASE = enriquecerBulario(BULARIO_COMPLETO.map(normalizarMedicamento), REMUME_TUBARAO);
+const BULARIO = unificarBularioComIndice(BULARIO_BASE, INDICE);
 const DOENCAS = DOENCAS_UBS.map(normalizarDoenca);
-const BULARIO_MAP = new Map(BULARIO.map((m) => [m.id, m]));
+
+const BULARIO_MAP = new Map();
+for (const m of BULARIO) {
+  BULARIO_MAP.set(m.id, m);
+  if (m.chave && !BULARIO_MAP.has(m.chave)) {
+    BULARIO_MAP.set(m.chave, m);
+  }
+}
 
 const appState = {
   abaAtiva: 'farmaco',
@@ -36,8 +43,10 @@ const appState = {
   calculadoras: null,
   documentos: null,
   soap: null,
+  guiaEvolucao: null,
   farmaco: null,
   estudo: null,
+  assistente: null,
   deferredPwaPrompt: null,
   spotlightIndex: -1,
   spotlightItems: []
@@ -84,7 +93,6 @@ function initTheme() {
   const savedTheme = localStorage.getItem('guia_clinico_theme');
   const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
   const initialTheme = savedTheme || (prefersDark ? 'dark' : 'light');
-
   aplicarTema(initialTheme);
 
   document.getElementById('theme-toggle-btn')?.addEventListener('click', () => {
@@ -105,7 +113,7 @@ function aplicarTema(theme) {
 }
 
 /* ======================================================================
-   PWA OFFLINE, CONECTIVIDADE E SERVICE WORKER
+   PWA OFFLINE, CONECTIVIDADE E SERVICE WORKER (v3.11.0)
    ====================================================================== */
 function initPwa() {
   const netBadge = document.getElementById('network-badge');
@@ -120,11 +128,14 @@ function initPwa() {
     netBadge.classList.toggle('status-pill--online', isOnline);
     netBadge.classList.toggle('status-pill--offline', !isOnline);
     if (!isOnline) {
-      mostrarToast('Modo offline: todo o guia clínico e calculadoras continuam disponíveis!');
+      mostrarToast('Modo offline ativo: navegando no catálogo e protocolos em cache local. Recursos de nuvem e IA online suspensos até reconexão.');
     }
   }
 
-  window.addEventListener('online', atualizarConexao);
+  window.addEventListener('online', () => {
+    atualizarConexao();
+    mostrarToast('Conexão à internet restabelecida: aplicativo online.');
+  });
   window.addEventListener('offline', atualizarConexao);
   atualizarConexao();
 
@@ -139,7 +150,7 @@ function initPwa() {
     appState.deferredPwaPrompt.prompt();
     const { outcome } = await appState.deferredPwaPrompt.userChoice;
     if (outcome === 'accepted') {
-      mostrarToast('Instalando o Guia Clínico...');
+      mostrarToast('Instalando o Guia Clínico no dispositivo...');
     }
     appState.deferredPwaPrompt = null;
     btnInstall.classList.add('hidden');
@@ -147,7 +158,7 @@ function initPwa() {
 
   window.addEventListener('appinstalled', () => {
     if (btnInstall) btnInstall.classList.add('hidden');
-    mostrarToast('Aplicativo instalado com sucesso na tela inicial!');
+    mostrarToast('Guia Clínico instalado com sucesso na tela inicial!');
   });
 
   if ('serviceWorker' in navigator) {
@@ -161,7 +172,9 @@ function initPwa() {
           }
         });
       });
-    }).catch(() => {});
+    }).catch((err) => {
+      console.warn('Falha no registro do Service Worker:', err);
+    });
 
     btnReloadSw?.addEventListener('click', () => {
       navigator.serviceWorker.getRegistration().then((reg) => {
@@ -229,6 +242,7 @@ function initSpotlight() {
 
     if (!modal.classList.contains('hidden')) {
       const items = resultsContainer.querySelectorAll('.spotlight-item');
+      if (!items.length) return;
       if (e.key === 'ArrowDown') {
         e.preventDefault();
         appState.spotlightIndex = (appState.spotlightIndex + 1) % items.length;
@@ -268,19 +282,29 @@ function renderResultadosSpotlight(termoBruto) {
 
   const catalogoCalculadoras = [
     { id: 'pediatria', nome: 'Dose Pediátrica', desc: 'Amoxicilina, dipirona, paracetamol, azitromicina, ibuprofeno' },
-    { id: 'ckd-epi', nome: 'CKD-EPI 2021 & Cockcroft-Gault', desc: 'Taxa de filtração glomerular e ajuste posológico' },
+    { id: 'renal', nome: 'CKD-EPI 2021 & Cockcroft-Gault', desc: 'Taxa de filtração glomerular e ajuste posológico' },
     { id: 'curb65', nome: 'CURB-65 / CRB-65', desc: 'Gravidade na pneumonia comunitária e local de tratamento' },
-    { id: 'wells-tvp', nome: 'Escore de Wells TVP', desc: 'Probabilidade clínica de trombose venosa profunda' },
-    { id: 'wells-tep', nome: 'Escore de Wells TEP', desc: 'Probabilidade de tromboembolismo pulmonar' },
-    { id: 'cha2ds2-vasc', nome: 'CHA₂DS₂-VASc', desc: 'Risco de AVC isquêmico na fibrilação atrial' },
-    { id: 'has-bled', nome: 'Escore HAS-BLED', desc: 'Risco de sangramento maior em anticoagulação' },
-    { id: 'child-pugh', nome: 'Escore de Child-Pugh', desc: 'Estratificação de cirrose e reserva funcional hepática' },
-    { id: 'risco-cv', nome: 'Risco Cardiovascular APS', desc: 'Estratificação de risco global para dislipidemia e HAS' }
+    { id: 'wellsTvp', nome: 'Escore de Wells TVP', desc: 'Probabilidade clínica de trombose venosa profunda' },
+    { id: 'wellsTep', nome: 'Escore de Wells TEP', desc: 'Probabilidade de tromboembolismo pulmonar' },
+    { id: 'cha2', nome: 'CHA₂DS₂-VASc', desc: 'Risco de AVC isquêmico na fibrilação atrial' },
+    { id: 'hasbled', nome: 'Escore HAS-BLED', desc: 'Risco de sangramento maior em anticoagulação' },
+    { id: 'childPugh', nome: 'Escore de Child-Pugh', desc: 'Estratificação de cirrose e reserva funcional hepática' },
+    { id: 'rcv', nome: 'Risco Cardiovascular APS', desc: 'Estratificação de risco global para dislipidemia e HAS' }
+  ];
+
+  const atalhosDocumentos = [
+    { sub: 'enc', id: 'enc-sisreg-cardio', titulo: 'Encaminhamento SISREG: Cardiologia Adulto', desc: 'Critérios de regulação, ECG e exames obrigatórios' },
+    { sub: 'enc', id: 'enc-sisreg-nefro', titulo: 'Encaminhamento SISREG: Nefrologia Adulto', desc: 'DRC G3b–G5, RAC e ultrassonografia renal' },
+    { sub: 'enc', id: 'enc-sisreg-endocrino', titulo: 'Encaminhamento SISREG: Endocrinologia Adulto', desc: 'DM2 em insulinoterapia plena e nódulos tireoidianos' },
+    { sub: 'exa', id: 'exa-ex-has-dm', titulo: 'Pedido de Exames: Rotina Anual HAS & DM2', desc: 'HbA1c, creatinina/TFG, RAC, perfil lipídico e ECG' },
+    { sub: 'exa', id: 'exa-ex-prenatal-1tri', titulo: 'Pedido de Exames: Pré-Natal 1º Trimestre', desc: 'Tipagem, Coombs, sorologias, EAS, urocultura e USG' },
+    { sub: 'ate', id: 'ate-atestado-afastamento', titulo: 'Atestado Médico de Afastamento (CFM 1.658)', desc: 'Modelo legal com sigilo de CID-10 por padrão' },
+    { sub: 'ate', id: 'ate-laudo-lme-ceaf', titulo: 'Laudo LME / CEAF (Alto Custo SES/SC)', desc: 'Solicitação de medicamentos especializados e PCDT' },
+    { sub: 'ate', id: 'ate-relatorio-medico-pcd-inss', titulo: 'Relatório Médico Pericial (INSS / PCD)', desc: 'Descrição de limitações funcionais e CID-10 autorizado' }
   ];
 
   const resultados = [];
 
-  // 1. Calculadoras
   for (const calc of catalogoCalculadoras) {
     if (!termo || normalizarTexto(calc.nome).includes(termo) || normalizarTexto(calc.desc).includes(termo)) {
       resultados.push({
@@ -295,14 +319,35 @@ function renderResultadosSpotlight(termoBruto) {
     }
   }
 
-  // 2. Fármacos do Bulário
+  if (termo) {
+    for (const doc of atalhosDocumentos) {
+      const alvo = normalizarTexto(`${doc.titulo} ${doc.desc} sisreg atestado lme exame`);
+      if (alvo.includes(termo)) {
+        resultados.push({
+          tipo: 'Documento SUS',
+          titulo: doc.titulo,
+          sub: doc.desc,
+          acao: () => {
+            ativarAba('documentos');
+            appState.documentos?.abrirItem(doc.sub, doc.id);
+          }
+        });
+      }
+    }
+  }
+
   for (const med of BULARIO) {
-    const alvo = normalizarTexto(`${med.nome} ${med.concentracao} ${med.categoria} ${med.posologiaAdulto}`);
+    const apresTexto = (med.apresentacoes || []).map((a) => a.descricao).join(' ');
+    const alvo = normalizarTexto(`${med.nome} ${med.ativo || ''} ${med.concentracao || ''} ${med.categoria || ''} ${med.classe || ''} ${med.posologiaAdulto || ''} ${apresTexto}`);
     if (termo && alvo.includes(termo)) {
+      const subTexto = med.posologiaAdulto
+        ? `${med.forma || ''} • ${med.posologiaAdulto.slice(0, 65)}...`
+        : `${med.classe || med.categoria || 'Cadastro Oficial'} • ${med.listasOficiais ? med.listasOficiais.join(', ') : 'Lista SUS'}`;
+
       resultados.push({
-        tipo: 'Fármaco',
-        titulo: `${med.nome} ${med.concentracao}`,
-        sub: `${med.forma} • ${med.posologiaAdulto.slice(0, 75)}...`,
+        tipo: med.isFichaBasica ? 'Fármaco (Oficial)' : 'Fármaco (Bulário)',
+        titulo: `${med.nome} ${med.concentracao || ''}`.trim(),
+        sub: subTexto,
         acao: () => {
           ativarAba('bulario');
           const searchInput = document.getElementById('bulario-search');
@@ -313,16 +358,15 @@ function renderResultadosSpotlight(termoBruto) {
           }
         }
       });
-      if (resultados.length >= 18) break;
+      if (resultados.length >= 20) break;
     }
   }
 
-  // 3. Protocolos de Doenças
   for (const doenca of DOENCAS) {
     const alvo = normalizarTexto(`${doenca.titulo} ${doenca.categoria} ${doenca.ciap2.join(' ')} ${doenca.cid10.join(' ')}`);
     if (termo && alvo.includes(termo)) {
       resultados.push({
-        tipo: 'Doença / Esquema',
+        tipo: 'Protocolo APS',
         titulo: doenca.titulo,
         sub: `CIAP-2: ${doenca.ciap2.join(', ')} | CID-10: ${doenca.cid10.join(', ')}`,
         acao: () => {
@@ -335,36 +379,49 @@ function renderResultadosSpotlight(termoBruto) {
           }
         }
       });
-      if (resultados.length >= 24) break;
+      if (resultados.length >= 26) break;
     }
   }
 
-  // 4. Modo Estudo
-  if (!termo || 'flashcards quiz estudo'.includes(termo)) {
+  if (!termo || 'ia assistente chat robo inteligencia estudo'.includes(termo)) {
+    resultados.push({
+      tipo: 'Assistente IA',
+      titulo: 'Assistente Inteligente Educacional',
+      sub: 'Tire dúvidas acadêmicas, explore protocolos e resolva questões com apoio de IA',
+      acao: () => {
+        ativarAba('assistente');
+      }
+    });
+  }
+
+  if (!termo || 'casos quiz estudo flashcards raciocinio simulacao'.includes(termo)) {
     resultados.push({
       tipo: 'Modo Estudo',
-      titulo: 'Flashcards & Quiz Clínico',
-      sub: 'Cartões 3D com repetição ativa e casos de beira-leito',
-      acao: () => ativarAba('estudo')
+      titulo: 'Casos Progressivos & Raciocínio Clínico APS',
+      sub: 'Simulação sequencial de conduta ambulatorial e tomada de decisão no SUS',
+      acao: () => {
+        ativarAba('estudo');
+        appState.estudo?.ativarSubAba('casos');
+      }
     });
   }
 
   if (!resultados.length) {
-    container.innerHTML = `<div class="card" style="text-align:center; padding:1.5rem; color:var(--text-muted);">Nenhum resultado encontrado para "${escapeHtml(termoBruto)}".</div>`;
+    container.innerHTML = `<div class="empty-state">Nenhum resultado encontrado para "${escapeHtml(termoBruto)}".</div>`;
     return;
   }
 
   container.innerHTML = resultados
     .map(
       (r, idx) => `
-      <button type="button" class="spotlight-item ${idx === 0 ? 'is-selected' : ''}" data-spotlight-idx="${idx}">
-        <div class="spotlight-item-main">
-          <span class="spotlight-item-title">${escapeHtml(r.titulo)}</span>
-          <span class="spotlight-item-sub">${escapeHtml(r.sub)}</span>
-        </div>
-        <span class="spotlight-item-badge">${escapeHtml(r.tipo)}</span>
-      </button>
-    `
+<button type="button" class="spotlight-item ${idx === 0 ? 'is-selected' : ''}" data-spotlight-idx="${idx}">
+  <div class="spotlight-item-main">
+    <span class="spotlight-item-title">${escapeHtml(r.titulo)}</span>
+    <span class="spotlight-item-sub">${escapeHtml(r.sub)}</span>
+  </div>
+  <span class="spotlight-item-badge">${escapeHtml(r.tipo)}</span>
+</button>
+`
     )
     .join('');
 
@@ -392,6 +449,7 @@ function criarInstanciaPrescritor() {
   if (typeof Cls === 'function') {
     return new Cls(rxContainer, {
       bulario: BULARIO,
+      indice: INDICE,
       onChange: atualizarBadgePrescritor
     });
   }
@@ -424,12 +482,32 @@ function atualizarBadgePrescritor(auditoria) {
     );
     riskDot.classList.toggle('hidden', !temRisco);
   }
+
+  appState.soap?.atualizarContadorPrescricao?.();
 }
 
 export function adicionarAoPrescritor(medicamentoId, opcoes = {}) {
-  const med = BULARIO_MAP.get(medicamentoId);
+  let med = BULARIO_MAP.get(medicamentoId);
+  if (!med && INDICE && typeof INDICE.obterEntidade === 'function') {
+    const ent = INDICE.obterEntidade(medicamentoId);
+    if (ent) {
+      med = {
+        id: ent.chave,
+        nome: ent.nome,
+        ativo: ent.chave,
+        concentracao: '',
+        forma: 'Comprimido',
+        via: 'Oral',
+        isFichaBasica: true,
+        apresentacoes: INDICE.obterApresentacoes(ent.chave),
+        completude: ent.completude,
+        lista: ent.completude?.fontes ? ent.completude.fontes.join(', ') : 'Lista Oficial'
+      };
+    }
+  }
+
   if (!med) {
-    mostrarToast(`Medicamento "${medicamentoId}" não encontrado no bulário.`);
+    mostrarToast(`Medicamento "${medicamentoId}" não encontrado no catálogo.`);
     return;
   }
 
@@ -443,41 +521,7 @@ export function adicionarAoPrescritor(medicamentoId, opcoes = {}) {
 
   atualizarBadgePrescritor();
   const labelOrigem = opcoes.origem ? ` (${opcoes.origem})` : '';
-  mostrarToast(`Adicionado à prescrição: ${med.nome} ${med.concentracao}${labelOrigem}`);
-}
-
-export function adicionarEsquemaCompletoAoPrescritor(doencaId, grupoEsquema) {
-  const doenca = DOENCAS.find((d) => d.id === doencaId);
-  if (!doenca) return;
-
-  const itensGrupo = doenca.esquemasFarmacologicos.filter(
-    (e) => e.grupoEsquema === grupoEsquema
-  );
-  if (!itensGrupo.length) return;
-
-  let adicionados = 0;
-  for (const esq of itensGrupo) {
-    const med = BULARIO_MAP.get(esq.medicamentoId);
-    if (!med) continue;
-    if (appState.prescritor) {
-      const opts = {
-        posologiaCustom: esq.posologia || '',
-        duracaoCustom: esq.duracao || '',
-        origem: `${doenca.titulo} • ${grupoEsquema}`
-      };
-      if (typeof appState.prescritor.adicionarMedicamento === 'function') {
-        appState.prescritor.adicionarMedicamento(med, opts);
-      } else if (typeof appState.prescritor.addItem === 'function') {
-        appState.prescritor.addItem(med, opts);
-      }
-    }
-    adicionados += 1;
-  }
-
-  atualizarBadgePrescritor();
-  mostrarToast(
-    `${adicionados} medicamento(s) do esquema "${grupoEsquema}" adicionados à prescrição.`
-  );
+  mostrarToast(`Adicionado à prescrição: ${med.nome} ${med.concentracao || ''}${labelOrigem}`);
 }
 
 function ativarAba(nomeAba) {
@@ -508,10 +552,19 @@ function ativarAba(nomeAba) {
 
 function renderBadgesMedicamento(med) {
   const badges = [];
+  if (med.completude?.status === STATUS_COMPLETUDE.COMPLETA_REVISADA || (!med.isFichaBasica && med.status === 'conferido')) {
+    badges.push(`<span class="ubs-badge ubs-badge--code">✓ Ficha Completa</span>`);
+  } else if (med.completude?.status === STATUS_COMPLETUDE.PARCIAL) {
+    badges.push(`<span class="ubs-badge ubs-badge--code">⚡ Ficha Parcial</span>`);
+  } else {
+    badges.push(`<span class="ubs-badge ubs-badge--code">📋 Cadastro Básico</span>`);
+  }
+
   if (med.categoria) badges.push(`<span class="ubs-badge ubs-badge--cat">${escapeHtml(med.categoria)}</span>`);
   if (med.remumeN) badges.push(`<span class="ubs-badge ubs-badge--remume">REMUME #${med.remumeN}</span>`);
   if (med.farmaciaPopular) badges.push(`<span class="ubs-badge ubs-badge--fp">Farmácia Popular</span>`);
   if (med.portaria344) badges.push(`<span class="ubs-badge ubs-badge--344">Portaria 344/98</span>`);
+  if (med.tipo === 'fitoterapico') badges.push(`<span class="ubs-badge ubs-badge--cat">🌿 Fitoterápico</span>`);
   return badges.join('');
 }
 
@@ -521,62 +574,127 @@ function renderBulario() {
   if (!listEl) return;
 
   const termo = normalizarTexto(appState.buscaBulario);
+
+  function apresTexto(m) {
+    return (m.apresentacoes || []).map((a) => a.descricao).join(' ');
+  }
+
   const filtrados = BULARIO.filter((med) => {
     if (appState.categoriaBulario && med.categoria !== appState.categoriaBulario) return false;
-    if (appState.filtroEspecialBulario === 'remume' && !med.remumeN) return false;
-    if (appState.filtroEspecialBulario === '344' && !med.portaria344) return false;
-    if (appState.filtroEspecialBulario === 'fp' && !med.farmaciaPopular) return false;
-    if (appState.filtroEspecialBulario === 'antibiotico' && !med.antimicrobiano) return false;
+
+    const f = appState.filtroEspecialBulario;
+    if (f === 'remume' && !med.remumeN && !med.proveniencia?.remume) return false;
+    if (f === 'rename' && !med.proveniencia?.rename && !(med.listasOficiais || []).includes('RENAME 2024')) return false;
+    if (f === 'ceaf' && !med.proveniencia?.ceaf && !(med.listasOficiais || []).includes('REME-CEAF SC')) return false;
+    if (f === '344' && !med.portaria344) return false;
+    if (f === 'fp' && !med.farmaciaPopular) return false;
+    if (f === 'antibiotico' && !med.antimicrobiano) return false;
+    if (f === 'completa' && med.completude?.status !== STATUS_COMPLETUDE.COMPLETA_REVISADA && (med.isFichaBasica || med.status !== 'conferido')) return false;
+    if (f === 'basica' && !med.isFichaBasica && med.completude?.status !== STATUS_COMPLETUDE.CADASTRO_BASICO) return false;
+    if (f === 'parcial' && med.completude?.status !== STATUS_COMPLETUDE.PARCIAL) return false;
+    if (f === 'fitoterapico' && med.tipo !== 'fitoterapico') return false;
 
     if (!termo) return true;
+
+    const condicoesTexto = (med.condicoesNomes || []).join(' ');
     const alvo = normalizarTexto(
-      `${med.nome} ${med.ativo} ${med.concentracao} ${med.categoria} ${med.indicacoes || ''} ${med.posologiaAdulto}`
+      `${med.nome} ${med.ativo || ''} ${med.concentracao || ''} ${med.categoria || ''} ${med.classe || ''} ${med.indicacoes || ''} ${med.posologiaAdulto || ''} ${apresTexto(med)} ${condicoesTexto}`
     );
     return termo.split(' ').every((p) => alvo.includes(p));
   });
 
-  if (countEl) countEl.textContent = `${filtrados.length} apresentação(ões) no bulário`;
+  const totalFiltrados = filtrados.length;
+  const completas = filtrados.filter((m) => !m.isFichaBasica && (m.status === 'conferido' || m.completude?.status === STATUS_COMPLETUDE.COMPLETA_REVISADA)).length;
+  const basicasOuParciais = totalFiltrados - completas;
+
+  if (countEl) {
+    countEl.textContent = `${totalFiltrados} medicamento(s) no catálogo • ${completas} monografia(s) completa(s) • ${basicasOuParciais} cadastro(s) oficial(is) básico(s)`;
+  }
 
   if (!filtrados.length) {
-    listEl.innerHTML = `<div class="card">Nenhum medicamento encontrado no bulário para este filtro.</div>`;
+    listEl.innerHTML = `<div class="empty-state">Nenhum medicamento encontrado no catálogo para este filtro.</div>`;
     return;
   }
 
   listEl.innerHTML = filtrados
     .map((med) => {
+      if (med.isFichaBasica) {
+        const apresentacoesHtml = (med.apresentacoes && med.apresentacoes.length > 0)
+          ? `<div class="med-formulacoes">
+               <strong>Apresentações registradas nas listas oficiais:</strong>
+               <ul class="med-formulacoes__list">
+                 ${med.apresentacoes.map((a) => `<li>${escapeHtml(a.descricao)} <em class="med-formulacoes__origem">(${escapeHtml(a.origens.join(', '))})</em></li>`).join('')}
+               </ul>
+             </div>`
+          : `<div class="med-formulacoes"><em>Apresentação individualizada na lista oficial.</em></div>`;
+
+        const condicoesHtml = (med.condicoesNomes && med.condicoesNomes.length > 0)
+          ? `<p class="med-card__condicoes"><strong>Condições clínicas associadas no guia:</strong> ${escapeHtml(med.condicoesNomes.slice(0, 6).join(', '))}${med.condicoesNomes.length > 6 ? '...' : ''}</p>`
+          : '';
+
+        return `
+<article class="card med-card med-card--basico" data-med-id="${escapeHtml(med.id)}">
+  <div class="med-card__header">
+    <div>
+      <div class="med-card__badges">${renderBadgesMedicamento(med)}</div>
+      <h3 class="med-card__title">${escapeHtml(med.nome)}</h3>
+      <p class="med-card__sub">
+        ${escapeHtml(med.classe || med.categoria || 'Princípio Ativo Oficial')} • Listas: ${escapeHtml(med.listasOficiais ? med.listasOficiais.join(', ') : med.lista)}
+      </p>
+    </div>
+    <div class="med-card__acoes">
+      <button class="btn btn--sm btn--primary" type="button" data-add-med="${escapeHtml(med.id)}">
+        + Prescrever
+      </button>
+      <button class="btn btn--sm btn--outline" type="button" data-fx-abrir="${escapeHtml(chaveDoNome(med.nome) || med.chave || '')}" title="Doenças, listas, interações e monitorização deste remédio">
+        🔁 Farmacoterapia
+      </button>
+    </div>
+  </div>
+  ${apresentacoesHtml}
+  <div class="med-card__body">
+    ${condicoesHtml}
+    <div class="alerta-completude-basica">
+      <strong>Cadastro oficial básico:</strong> Monografia clínica detalhada ainda não estruturada no Bulário da UBS. Consulte o protocolo oficial da lista de dispensação antes da prescrição.
+    </div>
+  </div>
+</article>
+`;
+      }
+
       const outrasFormulacoes = (med.formulacoes || []).filter((f) => f.medicamentoId !== med.id);
       const formulacoesHtml = outrasFormulacoes.length
-        ? `<div class="med-formulacoes" style="margin-top:0.4rem; font-size:0.8rem; color:var(--text-muted);"><strong>Outras apresentações:</strong> ${outrasFormulacoes
-            .map((f) => `${escapeHtml(f.concentracao)} (${escapeHtml(f.forma)})`)
+        ? `<div class="med-formulacoes"><strong>Outras apresentações:</strong> ${outrasFormulacoes
+            .map((f) => `${escapeHtml(f.concentracao || '')} (${escapeHtml(f.forma || '')})`)
             .join(' • ')}</div>`
         : '';
 
       return `
-        <article class="card med-card" data-med-id="${escapeHtml(med.id)}">
-          <div class="med-card__header">
-            <div>
-              <div class="med-card__badges">${renderBadgesMedicamento(med)}</div>
-              <h3 class="med-card__title" style="margin:0.2rem 0; font-size:1.05rem; color:var(--primary);">${escapeHtml(med.nome)} ${escapeHtml(med.concentracao)}</h3>
-              <p class="med-card__sub" style="margin:0; font-size:0.82rem; color:var(--text-muted);">${escapeHtml(med.forma)} • Via ${escapeHtml(String(med.via || '').replace(/^uso\s+/i, '').trim())} • ${escapeHtml(med.lista)}</p>
-            </div>
-            <div class="med-card__acoes" style="display:flex; gap:0.4rem; margin-top:0.6rem;">
-              <button class="btn btn--sm btn--primary" type="button" data-add-med="${escapeHtml(med.id)}">
-                + Prescrever
-              </button>
-              <button class="btn btn--sm btn--outline" type="button" data-fx-abrir="${escapeHtml(chaveDoNome(med.nome) || '')}" title="Doenças, listas, interações e monitorização deste remédio">
-                🔁 Farmacoterapia
-              </button>
-            </div>
-          </div>
-          ${formulacoesHtml}
-          <div class="med-card__body" style="margin-top:0.75rem; font-size:0.84rem; line-height:1.45;">
-            <p><strong>Posologia Adulto:</strong> ${escapeHtml(med.posologiaAdulto)}</p>
-            ${med.posologiaPediatrica ? `<p><strong>Pediatria:</strong> ${escapeHtml(med.posologiaPediatrica)}</p>` : ''}
-            ${med.ajusteRenal ? `<p><strong>Ajuste Renal:</strong> ${escapeHtml(med.ajusteRenal)}</p>` : ''}
-            <p><strong>Contraindicações:</strong> ${escapeHtml(med.contraindicacoes.join('; '))}</p>
-          </div>
-        </article>
-      `;
+<article class="card med-card" data-med-id="${escapeHtml(med.id)}">
+  <div class="med-card__header">
+    <div>
+      <div class="med-card__badges">${renderBadgesMedicamento(med)}</div>
+      <h3 class="med-card__title">${escapeHtml(med.nome)} ${escapeHtml(med.concentracao || '')}</h3>
+      <p class="med-card__sub">${escapeHtml(med.forma || '')} • Via ${escapeHtml(String(med.via || '').replace(/^uso\s+/i, '').trim())} • ${escapeHtml(med.lista || '')}</p>
+    </div>
+    <div class="med-card__acoes">
+      <button class="btn btn--sm btn--primary" type="button" data-add-med="${escapeHtml(med.id)}">
+        + Prescrever
+      </button>
+      <button class="btn btn--sm btn--outline" type="button" data-fx-abrir="${escapeHtml(chaveDoNome(med.nome) || med.chave || '')}" title="Doenças, listas, interações e monitorização deste remédio">
+        🔁 Farmacoterapia
+      </button>
+    </div>
+  </div>
+  ${formulacoesHtml}
+  <div class="med-card__body">
+    <p><strong>Posologia Adulto:</strong> ${escapeHtml(med.posologiaAdulto || 'Consulte protocolo')}</p>
+    ${med.posologiaPediatrica ? `<p><strong>Pediatria:</strong> ${escapeHtml(med.posologiaPediatrica)}</p>` : ''}
+    ${med.ajusteRenal ? `<p><strong>Ajuste Renal:</strong> ${escapeHtml(med.ajusteRenal)}</p>` : ''}
+    <p><strong>Contraindicações:</strong> ${escapeHtml(Array.isArray(med.contraindicacoes) ? med.contraindicacoes.join('; ') : '')}</p>
+  </div>
+</article>
+`;
     })
     .join('');
 }
@@ -607,10 +725,10 @@ function renderDoencas() {
     return termo.split(' ').every((p) => alvo.includes(p));
   });
 
-  if (countEl) countEl.textContent = `${filtradas.length} protocolo(s) clínico(s)`;
+  if (countEl) countEl.textContent = `${filtradas.length} protocolo(s) clínico(s) estruturado(s) da APS`;
 
   if (!filtradas.length) {
-    listEl.innerHTML = `<div class="card">Nenhum protocolo encontrado para a busca.</div>`;
+    listEl.innerHTML = `<div class="empty-state">Nenhum protocolo encontrado para a busca.</div>`;
     return;
   }
 
@@ -623,43 +741,78 @@ function renderDoencas() {
           const itensHtml = itens
             .map((esq) => {
               const med = BULARIO_MAP.get(esq.medicamentoId);
-              const tituloMed = med ? `${med.nome} ${med.concentracao} (${med.forma})` : esq.medicamentoId;
+              const tituloMed = med ? `${med.nome} ${med.concentracao || ''} (${med.forma || ''})` : esq.medicamentoId;
+              const posol = esq.posologia || esq.esquema || '';
               return `
-                <div class="rx-scheme-item" style="display:flex; justify-content:space-between; align-items:center; gap:0.6rem; padding:0.4rem 0; border-bottom:1px solid var(--border);">
-                  <div>
-                    <strong>${escapeHtml(tituloMed)}</strong>
-                    <div style="font-size:0.8rem; color:var(--text-muted);">${escapeHtml(esq.posologia)} ${esq.duracao ? `• <em>${escapeHtml(esq.duracao)}</em>` : ''}</div>
-                  </div>
-                  <button class="btn btn--sm btn--primary" type="button" data-add-med="${escapeHtml(esq.medicamentoId)}" data-origem="${escapeHtml(`${doenca.titulo} • ${nomeGrupo}`)}">
-                    + Prescrever
-                  </button>
-                </div>
-              `;
+<div class="rx-scheme-item">
+  <div>
+    <strong>${escapeHtml(tituloMed)}</strong>
+    <div class="rx-scheme-item__poso">${escapeHtml(posol)} ${esq.duracao ? `• <em>${escapeHtml(esq.duracao)}</em>` : ''}</div>
+  </div>
+  <button class="btn btn--sm btn--primary" type="button" data-add-med="${escapeHtml(esq.medicamentoId)}" data-origem="${escapeHtml(`${doenca.titulo} • ${nomeGrupo}`)}">
+    + Prescrever
+  </button>
+</div>
+`;
             })
             .join('');
 
           return `
-            <div class="rx-scheme-group" style="margin-top:0.65rem;">
-              <span style="font-weight:700; font-size:0.86rem; color:var(--primary);">${escapeHtml(nomeGrupo)}</span>
-              <div>${itensHtml}</div>
-            </div>
-          `;
+<div class="rx-scheme-group">
+  <span class="rx-scheme-group__title">${escapeHtml(nomeGrupo)}</span>
+  <div>${itensHtml}</div>
+</div>
+`;
         })
         .join('');
 
+      const escopoHtml = doenca.escopoPopulacao
+        ? `<div class="doenca-card__escopo"><strong>População-alvo:</strong> ${escapeHtml(doenca.escopoPopulacao)}</div>`
+        : '';
+
+      const diagHtml = doenca.criteriosDiagnosticos.length
+        ? `<div class="doenca-card__diag"><strong>Critérios Diagnósticos:</strong> ${escapeHtml(doenca.criteriosDiagnosticos.join(' '))}</div>`
+        : '';
+
+      const examesNaoHtml = doenca.examesNaoIndicados && doenca.examesNaoIndicados.length
+        ? `<div class="doenca-card__exames-nao"><strong>🚫 Não solicitar de rotina:</strong> ${escapeHtml(doenca.examesNaoIndicados.join(' '))}</div>`
+        : '';
+
+      const condutaNaoFarmHtml = doenca.condutaNaoFarmacologica && doenca.condutaNaoFarmacologica.length
+        ? `<div class="doenca-card__conduta-nao-farm"><strong>Medidas Não Farmacológicas:</strong><ul class="doenca-card__lista">${doenca.condutaNaoFarmacologica.map((c) => `<li>${escapeHtml(c)}</li>`).join('')}</ul></div>`
+        : '';
+
+      const alarmeHtml = doenca.sinaisAlarme.length
+        ? `<div class="alerta-alarme">
+             <strong>⚠️ Sinais de Alarme & Gravidade:</strong> ${escapeHtml(doenca.sinaisAlarme.join(' '))}
+           </div>`
+        : '';
+
+      const fonteHtml = doenca.rastreabilidade?.fonteOficial
+        ? `<div class="doenca-card__fonte">
+             <strong>Fonte Oficial:</strong> ${escapeHtml(doenca.rastreabilidade.fonteOficial)} (${escapeHtml(String(doenca.rastreabilidade.ano || ''))})
+           </div>`
+        : '';
+
       return `
-        <article class="card doenca-card" data-doenca-id="${escapeHtml(doenca.id)}">
-          <div class="doenca-card__header">
-            <div>
-              <span class="ubs-badge ubs-badge--cat">${escapeHtml(doenca.categoria)}</span>
-              <span class="ubs-badge ubs-badge--code">CIAP-2: ${escapeHtml(doenca.ciap2.join(', '))}</span>
-              <span class="ubs-badge ubs-badge--code">CID-10: ${escapeHtml(doenca.cid10.join(', '))}</span>
-              <h3 style="margin:0.3rem 0; font-size:1.1rem; color:var(--primary);">${escapeHtml(doenca.titulo)}</h3>
-            </div>
-          </div>
-          <div style="margin-top:0.6rem;">${esquemasHtml}</div>
-        </article>
-      `;
+<article class="card doenca-card" data-doenca-id="${escapeHtml(doenca.id)}">
+  <div class="doenca-card__header">
+    <div>
+      <span class="ubs-badge ubs-badge--cat">${escapeHtml(doenca.categoria)}</span>
+      <span class="ubs-badge ubs-badge--code">CIAP-2: ${escapeHtml(doenca.ciap2.join(', '))}</span>
+      <span class="ubs-badge ubs-badge--code">CID-10: ${escapeHtml(doenca.cid10.join(', '))}</span>
+      <h3 class="doenca-card__title">${escapeHtml(doenca.titulo)}</h3>
+      ${escopoHtml}
+    </div>
+  </div>
+  ${diagHtml}
+  ${examesNaoHtml}
+  ${condutaNaoFarmHtml}
+  <div class="doenca-card__esquemas">${esquemasHtml}</div>
+  ${alarmeHtml}
+  ${fonteHtml}
+</article>
+`;
     })
     .join('');
 }
@@ -673,11 +826,27 @@ function popularFiltrosCategorias() {
       cats.map((c) => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join('');
   }
 
+  const selFiltroEspecial = document.getElementById('bulario-filtro-especial');
+  if (selFiltroEspecial) {
+    selFiltroEspecial.innerHTML = `
+      <option value="">Todos os status e listas</option>
+      <option value="completa">Apenas Fichas Completas Revisadas</option>
+      <option value="basica">Apenas Cadastros Básicos (Oficiais)</option>
+      <option value="remume">REMUME Tubarão</option>
+      <option value="rename">RENAME 2024</option>
+      <option value="ceaf">REME-CEAF SC (Alto Custo)</option>
+      <option value="fp">Farmácia Popular</option>
+      <option value="344">Portaria 344/98 (Controlados)</option>
+      <option value="antibiotico">Antimicrobianos</option>
+      <option value="fitoterapico">Fitoterápicos RENAME</option>
+    `;
+  }
+
   const selCatDoenca = document.getElementById('doenca-categoria');
   if (selCatDoenca) {
     const cats = [...new Set(DOENCAS.map((d) => d.categoria).filter(Boolean))].sort();
     selCatDoenca.innerHTML =
-      `<option value="">Todas as áreas (${DOENCAS.length})</option>` +
+      `<option value="">Todas as áreas (${DOENCAS.length} protocolos)</option>` +
       cats.map((c) => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join('');
   }
 }
@@ -697,14 +866,6 @@ function bindEventosGlobais() {
         origem: addMedBtn.dataset.origem || ''
       });
       return;
-    }
-
-    const addEsqBtn = event.target.closest('[data-add-esquema-doenca]');
-    if (addEsqBtn) {
-      adicionarEsquemaCompletoAoPrescritor(
-        addEsqBtn.dataset.addEsquemaDoenca,
-        addEsqBtn.dataset.addEsquemaGrupo
-      );
     }
   });
 
@@ -745,22 +906,47 @@ function init() {
   if (calcContainer) {
     appState.calculadoras = new CalculadorasUbs(calcContainer, {
       prescritor: appState.prescritor,
+      onToast: mostrarToast,
       onNavigateTab: (tabId) => {
         const destino = tabId === 'prescritor' ? 'prescricao' : tabId;
         ativarAba(destino);
         mostrarToast('Item enviado para a prescrição.');
+      },
+      onSendToSoap: (payload) => {
+        if (appState.soap?.inserirResultadoCalculadora(payload)) {
+          ativarAba('soap');
+          mostrarToast(`Resultado (${payload.titulo}) inserido na Evolução SOAP!`);
+        }
       }
     });
   }
 
   const docContainer = document.getElementById('documentos-root');
   if (docContainer) {
-    appState.documentos = new ModelosDocumentos(docContainer);
+    appState.documentos = new ModelosDocumentos(docContainer, {
+      onToast: mostrarToast,
+      onSendToSoap: (payload) => {
+        if (appState.soap?.inserirDocumentoClinico(payload)) {
+          ativarAba('soap');
+          mostrarToast(`${payload.tipo || 'Documento'} registrado no Plano (P) da Evolução SOAP!`);
+        }
+      }
+    });
+  }
+
+  const guiaEvoContainer = document.getElementById('guia-evolucao-root');
+  if (guiaEvoContainer) {
+    appState.guiaEvolucao = new GuiaEvolucao(guiaEvoContainer, {
+      onToast: mostrarToast
+    });
   }
 
   const soapContainer = document.getElementById('soap-root');
   if (soapContainer) {
-    appState.soap = new GuiaEvolucao(soapContainer);
+    appState.soap = new EvolucaoSoap(soapContainer, {
+      prescritor: appState.prescritor,
+      onToast: mostrarToast
+    });
   }
 
   const farmacoRoot = document.getElementById('farmaco-root');
@@ -776,21 +962,29 @@ function init() {
     });
   }
 
+  const assistenteRoot = document.getElementById('assistente-root');
+  if (assistenteRoot) {
+    appState.assistente = new AssistenteIa(assistenteRoot, {
+      onToast: mostrarToast,
+      onNavigateTab: (tabId) => ativarAba(tabId),
+      indice: INDICE,
+      bulario: BULARIO,
+      doencas: DOENCAS
+    });
+  }
+
   try {
-    const indice = obterIndice();
     const contas = {
       protocolos: DOENCAS.length,
       bulario: BULARIO.length,
-      farmacos: indice.entidades.size,
-      doencas: indice.condicoes.filter((c) => c.comp).length,
+      farmacos: INDICE.entidades.size,
+      doencas: INDICE.condicoes.filter((c) => c.comp).length,
       calculadoras: 9
     };
     document.querySelectorAll('[data-conta]').forEach((el) => {
       if (contas[el.dataset.conta] !== undefined) el.textContent = contas[el.dataset.conta];
     });
-  } catch {
-    /* contadores opcionais */
-  }
+  } catch {}
 
   document.addEventListener('click', (ev) => {
     const alvo = ev.target.closest('[data-ir-aba]');
@@ -810,15 +1004,17 @@ function init() {
 
   const listasRoot = document.getElementById('listas-oficiais-root');
   if (listasRoot) {
-    ListasOficiais.initListasOficiais(listasRoot);
+    ListasOficiais.initListasOficiais(listasRoot, {
+      onToast: mostrarToast,
+      onAddPrescricao: (medId, opcoes) => adicionarAoPrescritor(medId, opcoes)
+    });
   }
 
   atualizarBadgePrescritor();
 
-  // Tratamento de hash inicial (deep linking PWA shortcuts)
   if (window.location.hash) {
     const hashAba = window.location.hash.replace(/^#/, '');
-    if (['farmaco', 'protocolos', 'bulario', 'listas', 'prescricao', 'calculadoras', 'documentos', 'soap', 'estudo'].includes(hashAba)) {
+    if (['farmaco', 'protocolos', 'bulario', 'listas', 'prescricao', 'calculadoras', 'documentos', 'soap', 'estudo', 'assistente'].includes(hashAba)) {
       ativarAba(hashAba);
     }
   }

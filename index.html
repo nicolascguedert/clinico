@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#0f4c81" />
-  <meta name="description" content="Guia Clínico do Internato: farmacoterapia bidirecional (doença ↔ fármaco), compêndio de doenças, classes e mecanismos, bulário, listas oficiais, calculadoras, modelos de documentos, guia de evolução SOAP, flashcards e quiz clínico interativo." />
-  <title>Guia Clínico do Internato • v3.3</title>
+  <meta name="description" content="Guia Clínico do Internato: farmacoterapia bidirecional (doença ↔ fármaco), compêndio de doenças, classes e mecanismos, bulário, listas oficiais, calculadoras, modelos de documentos, guia de evolução SOAP, casos progressivos, quiz e assistente IA educacional seguro." />
+  <title>Guia Clínico do Internato • v3.12</title>
   <link rel="manifest" href="./manifest.json" />
   <link rel="stylesheet" href="./css/style.css" />
 </head>
@@ -13,7 +13,7 @@
   <!-- BARRA SUPERIOR (TOPBAR) -->
   <header class="topbar">
     <div class="topbar__brand">
-      <span class="topbar__tag">Ciclo clínico • v3.3</span>
+      <span class="topbar__tag">Ciclo clínico • v3.12</span>
       <h1>Guia Clínico do Internato</h1>
     </div>
 
@@ -65,6 +65,7 @@
         <span class="tab-btn__ico" aria-hidden="true">🏛️</span> Listas oficiais
       </button>
     </div>
+
     <div class="tabs__grupo" role="group" aria-label="Prática">
       <span class="tabs__rotulo">Prática</span>
       <button class="tab-btn tab-btn--rx" role="tab" aria-selected="false" data-tab="prescricao" type="button">
@@ -82,10 +83,14 @@
         <span class="tab-btn__ico" aria-hidden="true">📝</span> Como evoluir
       </button>
     </div>
+
     <div class="tabs__grupo" role="group" aria-label="Estudo">
       <span class="tabs__rotulo">Estudo</span>
       <button class="tab-btn" role="tab" aria-selected="false" data-tab="estudo" type="button">
         <span class="tab-btn__ico" aria-hidden="true">🎓</span> Modo Estudo
+      </button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="assistente" type="button">
+        <span class="tab-btn__ico" aria-hidden="true">🤖</span> Assistente IA
       </button>
     </div>
   </nav>
@@ -100,7 +105,7 @@
     <!-- ABA: PROTOCOLOS CLÍNICOS -->
     <section id="panel-protocolos" class="tab-panel hidden" role="tabpanel">
       <div class="info-banner">
-        <strong><span data-conta="protocolos">12</span> esquemas prontos</strong> para prescrição (com botão <em>+ Prescrever</em>). Para estudar qualquer doença e <strong>como os fármacos atuam</strong> em cada uma (<span data-conta="doencas">100+</span> doenças), use
+        <strong><span data-conta="protocolos">20</span> esquemas prontos</strong> para prescrição (com botão <em>+ Prescrever</em>). Para estudar qualquer doença e <strong>como os fármacos atuam</strong> em cada uma (<span data-conta="doencas">100+</span> doenças), use
         <button type="button" class="btn btn--sm btn--primary" data-ir-aba="farmaco">Farmacoterapia</button>.
       </div>
       <div class="toolbar">
@@ -138,11 +143,14 @@
           <option value="">Todas as classes</option>
         </select>
         <select id="bulario-filtro-especial" class="select-filter" aria-label="Filtrar por lista ou controle">
-          <option value="">Todas as listas / filtros</option>
+          <option value="">Todos os status e listas</option>
+          <option value="completa">Apenas Fichas Completas Revisadas</option>
+          <option value="basica">Apenas Cadastros Básicos (Oficiais)</option>
           <option value="remume">REMUME (lista municipal)</option>
           <option value="fp">Farmácia Popular</option>
           <option value="344">Portaria 344/98</option>
           <option value="antibiotico">Antimicrobianos e antiparasitários</option>
+          <option value="fitoterapico">Fitoterápicos RENAME</option>
         </select>
         <span id="bulario-count" class="helper-text"></span>
       </div>
@@ -177,6 +185,11 @@
     <!-- ABA: MODO ESTUDO -->
     <section id="panel-estudo" class="tab-panel hidden" role="tabpanel">
       <div id="estudo-root"></div>
+    </section>
+
+    <!-- ABA: ASSISTENTE IA SEGURO -->
+    <section id="panel-assistente" class="tab-panel hidden" role="tabpanel">
+      <div id="assistente-root"></div>
     </section>
   </main>
 

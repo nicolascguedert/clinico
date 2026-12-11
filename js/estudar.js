@@ -1,10 +1,14 @@
 /**
  * js/estudar.js
- * Modo Estudo do Guia Clínico do Internato (v3.2.0 - Sessão 7)
+ * Modo Estudo do Guia Clínico do Internato (v3.12.0 - Sessão 24: Design System Semântico, Casos Progressivos, Quiz & Flashcards 3D)
+ *
  * Módulos integrados:
- * 1. Flashcards Clínicos com efeito 3D Flip e autoavaliação
- * 2. Quiz Clínico Interativo de Casos da APS com discussão e placar em tempo real
+ * 1. Simulação de Casos Clínicos Progressivos da APS (Raciocínio Clínico Central)
+ * 2. Quiz Clínico Interativo de Casos Ambulatoriais com Placar em Tempo Real
+ * 3. Cartões de Memorização Rápida e Pérolas Farmacológicas (Flashcards 3D de Apoio)
  */
+
+import { CASOS_CLINICOS_ESTUDO } from '../data/casos-clinicos-estudo.js';
 
 function escapeHtml(texto = '') {
   return String(texto)
@@ -16,7 +20,7 @@ function escapeHtml(texto = '') {
 }
 
 /* ======================================================================
-   BASE DE CONHECIMENTO DE FLASHCARDS CLÍNICOS
+   BASE DE CONHECIMENTO DE FLASHCARDS CLÍNICOS (SUPLEMENTAR)
    ====================================================================== */
 export const FLASHCARDS_CLINICOS = [
   {
@@ -46,7 +50,7 @@ export const FLASHCARDS_CLINICOS = [
     verso: {
       mecanismo: 'O Streptococcus pneumoniae resistente a penicilinas possui mutações nas PBPs (proteínas ligadoras de penicilina) que reduzem a afinidade do antibiótico. Doses altas alcançam concentrações na orelha média superiores à CIM.',
       conduta: 'Dose dobrada: 80 a 90 mg/kg/dia dividida de 12 em 12 horas (ou de 8 em 8h) por 7 a 10 dias (em vez da dose clássica de 50 mg/kg/dia).',
-      perola: 'Pérola: Em OMA, não use clavulanato de início exceto se houver uso de beta-lactâmico nos últimos 30 dias ou conjuntivite purulenta simultânea (síndrome otite-conjuntivite por H. influenzae não tipável).'
+      perola: 'Pérola: Em OMA, não use clavulanato de início exceto se houver uso de beta-lactâmico nos últimos 30 dias ou conjuntivite purulenta simultânea (síndrome otite-conjuntite por H. influenzae não tipável).'
     }
   },
   {
@@ -119,7 +123,6 @@ export const FLASHCARDS_CLINICOS = [
       perola: 'Pérola: Monitorar dor muscular inexplicada, fraqueza proximal e urina escura (cor de refrigerante de cola = mioglobinúria).'
     }
   },
-  // Novas pérolas clínicas (Sessão 7 - Expansão APS)
   {
     id: 'fc-varicela-aas-reye',
     categoria: 'Infecções e Parasitoses',
@@ -270,7 +273,6 @@ export const QUESTOES_QUIZ = [
     explicacao: 'Cálculo passo a passo: Dose diária = 15 kg x 50 mg/kg/dia = 750 mg/dia. Dividindo em 3 tomadas ao dia (de 8/8h) = 250 mg por dose. Sabendo que a suspensão tem 250 mg a cada 5 mL (50 mg/mL), 250 mg correspondem exatamente a 5,0 mL por tomada.',
     perola: 'Dica Prática: Na amoxicilina suspensão 250 mg/5 mL na dose de 50 mg/kg/dia em 3 tomadas, o volume em mL de cada tomada é exatamente o Peso em kg dividido por 3 (15 / 3 = 5 mL).'
   },
-  // Novos Casos de Quiz (Sessão 7 - Prática Ambulatorial)
   {
     id: 'quiz-depressao-puerperio',
     titulo: 'Depressão Pós-Parto e Segurança na Lactação',
@@ -330,36 +332,81 @@ export const QUESTOES_QUIZ = [
 ];
 
 /* ======================================================================
-   CLASSE PRINCIPAL MODO ESTUDO (ORQUESTRADOR DE INTERFACE)
+   CLASSE PRINCIPAL MODO ESTUDO (ORQUESTRADOR DE INTERFACE — SESSÃO 24)
    ====================================================================== */
 export class ModoEstudo {
   constructor(container, options = {}) {
     this.container = container;
     this.onToast = typeof options.onToast === 'function' ? options.onToast : () => {};
     this.onNavigateTab = typeof options.onNavigateTab === 'function' ? options.onNavigateTab : null;
+    this.storageKey = 'guia_clinico_estudo_v1';
 
-    this.subAbaAtiva = 'flashcards'; // 'flashcards' | 'quiz'
+    // Sub-aba primária padrão: Casos Clínicos Progressivos
+    this.subAbaAtiva = 'casos'; // 'casos' | 'quiz' | 'flashcards'
 
-    // Estado dos Flashcards
+    // Estado dos Casos Clínicos Progressivos
+    this.casoFiltroArea = '';
+    this.casoIndiceAtual = 0;
+    this.casoEtapaAtual = 0;
+    this.casoRespostas = {}; // { [casoId]: { [etapaIdx]: { selecionada, acerto } } }
+
+    // Estado dos Flashcards (Suplementar)
     this.fcFiltroCategoria = '';
     this.fcIndiceAtual = 0;
     this.fcIsFlipped = false;
-    this.fcProgresso = {
-      revisados: 0,
-      facil: 0,
-      medio: 0,
-      dificil: 0
-    };
+    this.fcProgresso = { revisados: 0, facil: 0, medio: 0, dificil: 0 };
 
     // Estado do Quiz
     this.quizIndiceAtual = 0;
-    this.quizRespostas = {}; // { [questaoId]: { selecionada: 'A', correta: 'B', acerto: false } }
-    this.quizFinalizado = false;
+    this.quizRespostas = {}; // { [questaoId]: { selecionada, correta, acerto } }
+
+    this.#carregarProgressoLocal();
 
     if (this.container) {
       this.#bindEventosGlobais();
       this.render();
     }
+  }
+
+  #carregarProgressoLocal() {
+    try {
+      const raw = localStorage.getItem(this.storageKey);
+      if (!raw) return;
+      const parsed = JSON.parse(raw);
+      if (parsed && typeof parsed === 'object') {
+        if (parsed.casoRespostas && typeof parsed.casoRespostas === 'object') {
+          this.casoRespostas = parsed.casoRespostas;
+        }
+        if (parsed.quizRespostas && typeof parsed.quizRespostas === 'object') {
+          this.quizRespostas = parsed.quizRespostas;
+        }
+        if (parsed.fcProgresso && typeof parsed.fcProgresso === 'object') {
+          this.fcProgresso = { ...this.fcProgresso, ...parsed.fcProgresso };
+        }
+      }
+    } catch {
+      // Ignora armazenamento inválido
+    }
+  }
+
+  #salvarProgressoLocal() {
+    try {
+      localStorage.setItem(
+        this.storageKey,
+        JSON.stringify({
+          casoRespostas: this.casoRespostas,
+          quizRespostas: this.quizRespostas,
+          fcProgresso: this.fcProgresso
+        })
+      );
+    } catch {
+      // Ignora quota excedida
+    }
+  }
+
+  #getCasosFiltrados() {
+    if (!this.casoFiltroArea) return CASOS_CLINICOS_ESTUDO;
+    return CASOS_CLINICOS_ESTUDO.filter((c) => c.area === this.casoFiltroArea);
   }
 
   #getFlashcardsFiltrados() {
@@ -372,44 +419,68 @@ export class ModoEstudo {
     this.render();
   }
 
-  #renderFlashcards() {
-    const lista = this.#getFlashcardsFiltrados();
+  /* ------------------------------------------------------------------ */
+  /* 1. RENDERIZAÇÃO DOS CASOS CLÍNICOS PROGRESSIVOS (CENTRAL)          */
+  /* ------------------------------------------------------------------ */
+  #renderCasos() {
+    const lista = this.#getCasosFiltrados();
     const total = lista.length;
-    if (this.fcIndiceAtual >= total) this.fcIndiceAtual = 0;
+    if (this.casoIndiceAtual >= total) this.casoIndiceAtual = 0;
 
-    const card = lista[this.fcIndiceAtual] || null;
-    const categorias = [...new Set(FLASHCARDS_CLINICOS.map((c) => c.categoria))].sort();
+    const caso = lista[this.casoIndiceAtual] || null;
+    const areas = [...new Set(CASOS_CLINICOS_ESTUDO.map((c) => c.area))].sort();
 
-    if (!card) {
+    if (!caso) {
       return `
-        <div class="card">
-          <p>Nenhum flashcard disponível para a categoria selecionada.</p>
+        <div class="empty-state">
+          Nenhum caso clínico encontrado para a especialidade selecionada.
         </div>
       `;
     }
 
-    const progressoPercent = Math.round(((this.fcIndiceAtual + 1) / total) * 100);
+    const totalEtapas = caso.etapas.length;
+    if (this.casoEtapaAtual >= totalEtapas) this.casoEtapaAtual = 0;
+    const etapa = caso.etapas[this.casoEtapaAtual];
+
+    const respostasDoCaso = this.casoRespostas[caso.id] || {};
+    const respostaDestaEtapa = respostasDoCaso[this.casoEtapaAtual] || null;
+
+    const etapasRespondidas = Object.keys(respostasDoCaso).length;
+    const etapasCorretas = Object.values(respostasDoCaso).filter((r) => r.acerto).length;
+    const casoCompleto = etapasRespondidas >= totalEtapas;
+    const progressoPercent = Math.round(((this.casoEtapaAtual + 1) / totalEtapas) * 100);
 
     return `
       <div class="estudo-grid">
         <div class="card estudo-control-card">
           <div class="estudo-head">
             <div>
-              <h3 class="estudo-title">Cartões de Memorização Rápida (Flashcards)</h3>
-              <p class="estudo-sub">Domine mecanismos farmacológicos, contraindicações absolutas e pérolas de beira-leito.</p>
+              <div class="estudo-badges-row">
+                <span class="ubs-badge ubs-badge--cat">${escapeHtml(caso.area)}</span>
+                <span class="ubs-badge ubs-badge--remume">Caso ${this.casoIndiceAtual + 1} de ${total}</span>
+                ${
+                  etapasRespondidas > 0
+                    ? `<span class="ubs-badge ubs-badge--code">${etapasCorretas}/${etapasRespondidas} etapa(s) correta(s)</span>`
+                    : ''
+                }
+                ${casoCompleto ? '<span class="ubs-badge ubs-badge--ok">✓ Caso Concluído</span>' : ''}
+              </div>
+              <h3 class="estudo-title">${escapeHtml(caso.titulo)}</h3>
+              <p class="estudo-sub">Simulação sequencial de consulta ambulatorial na Atenção Primária.</p>
             </div>
+
             <div class="estudo-filter-wrap">
               <label class="rx-field">
-                <span>Especialidade / Tema:</span>
-                <select class="input" id="fc-select-cat">
-                  <option value="">Todas as especialidades (${FLASHCARDS_CLINICOS.length})</option>
-                  ${categorias
+                <span>Filtrar por Área:</span>
+                <select class="select-filter" id="caso-select-area">
+                  <option value="">Todas as áreas (${CASOS_CLINICOS_ESTUDO.length} casos)</option>
+                  ${areas
                     .map(
-                      (cat) => `
-                    <option value="${escapeHtml(cat)}" ${this.fcFiltroCategoria === cat ? 'selected' : ''}>
-                      ${escapeHtml(cat)} (${FLASHCARDS_CLINICOS.filter((c) => c.categoria === cat).length})
-                    </option>
-                  `
+                      (ar) => `
+                        <option value="${escapeHtml(ar)}" ${this.casoFiltroArea === ar ? 'selected' : ''}>
+                          ${escapeHtml(ar)} (${CASOS_CLINICOS_ESTUDO.filter((c) => c.area === ar).length})
+                        </option>
+                      `
                     )
                     .join('')}
                 </select>
@@ -417,89 +488,158 @@ export class ModoEstudo {
             </div>
           </div>
 
+          <!-- Apresentação do Paciente / Anamnese -->
+          <div class="estudo-patient-box">
+            <div class="estudo-patient-label">👤 Identificação & História Clínica</div>
+            <p class="estudo-patient-id">${escapeHtml(caso.apresentacao.paciente)}</p>
+            <p class="estudo-patient-text">${escapeHtml(caso.apresentacao.historia)}</p>
+
+            <div class="estudo-patient-sublabel">🩺 Exame Físico & Sinais Vitais</div>
+            <p class="estudo-patient-subtext">${escapeHtml(caso.apresentacao.exameFisico)}</p>
+
+            ${
+              caso.apresentacao.examesBasais
+                ? `
+                  <div class="estudo-patient-sublabel">🧪 Exames Complementares Iniciais</div>
+                  <p class="estudo-patient-subtext">${escapeHtml(caso.apresentacao.examesBasais)}</p>
+                `
+                : ''
+            }
+          </div>
+
+          <!-- Barra de Progresso das Etapas do Caso -->
           <div class="fc-progress-bar-wrap">
             <div class="fc-progress-meta">
-              <span>Cartão <strong>${this.fcIndiceAtual + 1}</strong> de <strong>${total}</strong></span>
-              <span>${progressoPercent}% da sessão</span>
+              <span>Etapa <strong>${this.casoEtapaAtual + 1}</strong> de <strong>${totalEtapas}</strong>: ${escapeHtml(etapa.tituloEtapa)}</span>
+              <span>${progressoPercent}% do caso</span>
             </div>
             <div class="fc-progress-track">
               <div class="fc-progress-fill" style="width: ${progressoPercent}%;"></div>
             </div>
           </div>
 
-          <!-- Cena do Cartão Flip 3D -->
-          <div class="flashcard-scene" id="fc-scene" title="Clique para virar o cartão">
-            <div class="flashcard-inner ${this.fcIsFlipped ? 'is-flipped' : ''}">
-              <!-- Frente -->
-              <div class="flashcard-face flashcard-face--front">
-                <div class="fc-card-top">
-                  <span class="ubs-badge ubs-badge--cat">${escapeHtml(card.categoria)}</span>
-                  <span class="fc-flip-hint">Toque para ver a resposta ↷</span>
-                </div>
-                <div class="fc-card-body">
-                  <h4 class="fc-question-text">${escapeHtml(card.frente)}</h4>
-                </div>
-                <div class="fc-card-foot">
-                  <small>Clique em qualquer parte do cartão ou no botão virar</small>
-                </div>
-              </div>
+          <!-- Pergunta da Etapa -->
+          <div class="quiz-case-box">
+            <p class="quiz-enunciado">${escapeHtml(etapa.enunciado)}</p>
+          </div>
 
-              <!-- Verso -->
-              <div class="flashcard-face flashcard-face--back">
-                <div class="fc-card-top">
-                  <span class="ubs-badge ubs-badge--ok">Resposta & Conduta</span>
-                  <span class="fc-flip-hint">Toque para desvirar ↶</span>
-                </div>
-                <div class="fc-card-body">
-                  <div class="fc-answer-block">
-                    <strong>Mecanismo Farmacológico:</strong>
-                    <p>${escapeHtml(card.verso.mecanismo)}</p>
+          <!-- Alternativas da Etapa -->
+          <div class="quiz-options-list">
+            ${etapa.opcoes
+              .map((op) => {
+                let extraClass = '';
+                if (respostaDestaEtapa) {
+                  if (op.id === etapa.gabarito) {
+                    extraClass = 'quiz-opt--correct';
+                  } else if (op.id === respostaDestaEtapa.selecionada) {
+                    extraClass = 'quiz-opt--wrong';
+                  } else {
+                    extraClass = 'quiz-opt--disabled';
+                  }
+                }
+                return `
+                  <button
+                    type="button"
+                    class="quiz-opt-btn ${extraClass}"
+                    data-caso-option="${op.id}"
+                    ${respostaDestaEtapa ? 'disabled' : ''}
+                  >
+                    <span class="quiz-opt-letter">${op.id}</span>
+                    <span class="quiz-opt-text">${escapeHtml(op.texto)}</span>
+                  </button>
+                `;
+              })
+              .join('')}
+          </div>
+
+          <!-- Feedback da Etapa pós-resposta -->
+          ${
+            respostaDestaEtapa
+              ? `
+                <div class="quiz-feedback-box ${respostaDestaEtapa.acerto ? 'quiz-feedback--ok' : 'quiz-feedback--danger'}">
+                  <div class="quiz-feedback-head">
+                    <strong>${respostaDestaEtapa.acerto ? '✓ Raciocínio Clínico Correto!' : '✗ Conduta Inadequada.'}</strong>
+                    <span>Gabarito Técnico: Letra ${etapa.gabarito}</span>
                   </div>
-                  <div class="fc-answer-block">
-                    <strong>Conduta na APS:</strong>
-                    <p>${escapeHtml(card.verso.conduta)}</p>
-                  </div>
-                  <div class="fc-pearl-box">
-                    <strong>Pérola Clínica:</strong>
-                    <p>${escapeHtml(card.verso.perola)}</p>
+                  <p class="quiz-feedback-text">${escapeHtml(
+                    etapa.opcoes.find((o) => o.id === respostaDestaEtapa.selecionada)?.feedback || ''
+                  )}</p>
+                  <div class="quiz-pearl-box">
+                    <strong>💡 Pérola Prática da Etapa:</strong> ${escapeHtml(etapa.perolaPratica)}
                   </div>
                 </div>
-                <div class="fc-card-foot">
-                  <small>Autoavaliação para reforço ativo</small>
-                </div>
-              </div>
+              `
+              : ''
+          }
+
+          <!-- Botões de Ação do Caso -->
+          <div class="quiz-actions-bar">
+            <div class="quiz-actions-group">
+              <button
+                type="button"
+                class="btn btn--outline"
+                id="caso-btn-prev-etapa"
+                ${this.casoEtapaAtual === 0 ? 'disabled' : ''}
+              >
+                ← Etapa Anterior
+              </button>
+              <button
+                type="button"
+                class="btn btn--primary"
+                id="caso-btn-next-etapa"
+                ${this.casoEtapaAtual >= totalEtapas - 1 ? 'disabled' : ''}
+              >
+                Próxima Etapa →
+              </button>
+              ${
+                etapasRespondidas > 0
+                  ? `
+                    <button
+                      type="button"
+                      class="btn btn--ghost"
+                      id="caso-btn-reset-caso"
+                      title="Limpar respostas deste caso para refazer"
+                    >
+                      🔄 Refazer Caso
+                    </button>
+                  `
+                  : ''
+              }
             </div>
-          </div>
 
-          <!-- Controles de Navegação e Autoavaliação -->
-          <div class="fc-controls-bar">
-            <button type="button" class="btn btn--outline" id="fc-btn-prev" ${this.fcIndiceAtual === 0 ? 'disabled' : ''}>
-              ← Anterior
-            </button>
-            <button type="button" class="btn btn--primary" id="fc-btn-flip">
-              ${this.fcIsFlipped ? 'Ver Pergunta ↶' : 'Virar Cartão ↷'}
-            </button>
-            <button type="button" class="btn btn--outline" id="fc-btn-next" ${this.fcIndiceAtual >= total - 1 ? 'disabled' : ''}>
-              Próximo →
-            </button>
-            <button type="button" class="btn btn--ghost" id="fc-btn-shuffle" title="Embaralhar cartões">
-              🔀 Embaralhar
-            </button>
-          </div>
-
-          <!-- Barra de Feedback de Autoavaliação -->
-          <div class="fc-eval-bar">
-            <span class="fc-eval-label">Como foi para você este cartão?</span>
-            <div class="fc-eval-btns">
-              <button type="button" class="btn-eval btn-eval--hard" data-fc-rate="dificil">
-                ❌ Difícil / Não sabia
+            <div class="quiz-actions-group">
+              <button
+                type="button"
+                class="btn btn--outline"
+                id="caso-btn-prev-caso"
+                ${this.casoIndiceAtual === 0 ? 'disabled' : ''}
+                title="Caso anterior"
+              >
+                ⏮️ Caso Anterior
               </button>
-              <button type="button" class="btn-eval btn-eval--med" data-fc-rate="medio">
-                🤔 Bom / Com esforço
+              <button
+                type="button"
+                class="btn btn--outline"
+                id="caso-btn-next-caso"
+                ${this.casoIndiceAtual >= total - 1 ? 'disabled' : ''}
+                title="Próximo caso"
+              >
+                Próximo Caso ⏭️
               </button>
-              <button type="button" class="btn-eval btn-eval--easy" data-fc-rate="facil">
-                ✅ Fácil / Na ponta da língua
-              </button>
+              ${
+                caso.condicaoId
+                  ? `
+                    <button
+                      type="button"
+                      class="btn btn--ghost"
+                      data-abrir-protocolo="${escapeHtml(caso.condicaoId)}"
+                      title="Ver conduta completa em Esquemas APS"
+                    >
+                      📖 Protocolo UBS
+                    </button>
+                  `
+                  : ''
+              }
             </div>
           </div>
         </div>
@@ -507,12 +647,14 @@ export class ModoEstudo {
     `;
   }
 
+  /* ------------------------------------------------------------------ */
+  /* 2. RENDERIZAÇÃO DO QUIZ DE CASOS APS                               */
+  /* ------------------------------------------------------------------ */
   #renderQuiz() {
     const totalQuestoes = QUESTOES_QUIZ.length;
     const questao = QUESTOES_QUIZ[this.quizIndiceAtual];
     const respondida = this.quizRespostas[questao.id];
 
-    // Placar acumulado
     const respondidasKeys = Object.keys(this.quizRespostas);
     const totalRespondidas = respondidasKeys.length;
     const totalAcertos = respondidasKeys.filter((k) => this.quizRespostas[k].acerto).length;
@@ -524,7 +666,7 @@ export class ModoEstudo {
           <div class="estudo-head">
             <div>
               <h3 class="estudo-title">Quiz Clínico Interativo (Casos de Beira-Leito)</h3>
-              <p class="estudo-sub">Simulações práticas baseadas nos PCDTs, Ministério da Saúde e consensos de especialidades.</p>
+              <p class="estudo-sub">Simulações pontuais baseadas nos PCDTs, Ministério da Saúde e consensos de especialidades.</p>
             </div>
             <div class="quiz-score-badge">
               <div class="quiz-score-kpi">
@@ -535,18 +677,15 @@ export class ModoEstudo {
             </div>
           </div>
 
-          <!-- Meta da Questão -->
           <div class="quiz-meta-row">
-            <span class="ubs-badge ubs-badge--remume">Caso ${this.quizIndiceAtual + 1} de ${totalQuestoes}</span>
+            <span class="ubs-badge ubs-badge--remume">Questão ${this.quizIndiceAtual + 1} de ${totalQuestoes}</span>
             <span class="quiz-meta-title">${escapeHtml(questao.titulo)}</span>
           </div>
 
-          <!-- Enunciado do Caso -->
           <div class="quiz-case-box">
             <p class="quiz-enunciado">${escapeHtml(questao.enunciado)}</p>
           </div>
 
-          <!-- Alternativas -->
           <div class="quiz-options-list">
             ${questao.opcoes
               .map((op) => {
@@ -575,42 +714,42 @@ export class ModoEstudo {
               .join('')}
           </div>
 
-          <!-- Painel Explicativo pós-resposta -->
           ${
             respondida
               ? `
-            <div class="quiz-feedback-box ${respondida.acerto ? 'quiz-feedback--ok' : 'quiz-feedback--danger'}">
-              <div class="quiz-feedback-head">
-                <strong>${respondida.acerto ? '✓ Resposta Correta!' : '✗ Resposta Incorreta.'}</strong>
-                <span>Gabarito oficial: Letra ${questao.correta}</span>
-              </div>
-              <p class="quiz-feedback-text">${escapeHtml(questao.explicacao)}</p>
-              <div class="quiz-pearl-box">
-                <strong>💡 Pérola Prática:</strong> ${escapeHtml(questao.perola)}
-              </div>
-            </div>
-          `
+                <div class="quiz-feedback-box ${respondida.acerto ? 'quiz-feedback--ok' : 'quiz-feedback--danger'}">
+                  <div class="quiz-feedback-head">
+                    <strong>${respondida.acerto ? '✓ Resposta Correta!' : '✗ Resposta Incorreta.'}</strong>
+                    <span>Gabarito oficial: Letra ${questao.correta}</span>
+                  </div>
+                  <p class="quiz-feedback-text">${escapeHtml(questao.explicacao)}</p>
+                  <div class="quiz-pearl-box">
+                    <strong>💡 Pérola Prática:</strong> ${escapeHtml(questao.perola)}
+                  </div>
+                </div>
+              `
               : ''
           }
 
-          <!-- Ações de Navegação do Quiz -->
           <div class="quiz-actions-bar">
-            <button
-              type="button"
-              class="btn btn--outline"
-              id="quiz-btn-prev"
-              ${this.quizIndiceAtual === 0 ? 'disabled' : ''}
-            >
-              ← Caso Anterior
-            </button>
-            <button
-              type="button"
-              class="btn btn--primary"
-              id="quiz-btn-next"
-              ${this.quizIndiceAtual >= totalQuestoes - 1 ? 'disabled' : ''}
-            >
-              Próximo Caso →
-            </button>
+            <div class="quiz-actions-group">
+              <button
+                type="button"
+                class="btn btn--outline"
+                id="quiz-btn-prev"
+                ${this.quizIndiceAtual === 0 ? 'disabled' : ''}
+              >
+                ← Caso Anterior
+              </button>
+              <button
+                type="button"
+                class="btn btn--primary"
+                id="quiz-btn-next"
+                ${this.quizIndiceAtual >= totalQuestoes - 1 ? 'disabled' : ''}
+              >
+                Próximo Caso →
+              </button>
+            </div>
             <button type="button" class="btn btn--ghost" id="quiz-btn-reset" title="Reiniciar histórico de respostas">
               🔄 Reiniciar Quiz
             </button>
@@ -620,14 +759,156 @@ export class ModoEstudo {
     `;
   }
 
+  /* ------------------------------------------------------------------ */
+  /* 3. RENDERIZAÇÃO DOS FLASHCARDS E PÉROLAS (SUPLEMENTAR)             */
+  /* ------------------------------------------------------------------ */
+  #renderFlashcards() {
+    const lista = this.#getFlashcardsFiltrados();
+    const total = lista.length;
+    if (this.fcIndiceAtual >= total) this.fcIndiceAtual = 0;
+
+    const card = lista[this.fcIndiceAtual] || null;
+    const categorias = [...new Set(FLASHCARDS_CLINICOS.map((c) => c.categoria))].sort();
+
+    if (!card) {
+      return `
+        <div class="empty-state">
+          Nenhum cartão disponível para a categoria selecionada.
+        </div>
+      `;
+    }
+
+    const progressoPercent = Math.round(((this.fcIndiceAtual + 1) / total) * 100);
+
+    return `
+      <div class="estudo-grid">
+        <div class="card estudo-control-card">
+          <div class="estudo-head">
+            <div>
+              <h3 class="estudo-title">Pérolas Clínicas & Memorização Rápida</h3>
+              <p class="estudo-sub">Revisão ágil de mecanismos farmacológicos, armadilhas e contraindicações formais.</p>
+            </div>
+            <div class="estudo-filter-wrap">
+              <label class="rx-field">
+                <span>Especialidade:</span>
+                <select class="select-filter" id="fc-select-cat">
+                  <option value="">Todas as especialidades (${FLASHCARDS_CLINICOS.length})</option>
+                  ${categorias
+                    .map(
+                      (cat) => `
+                        <option value="${escapeHtml(cat)}" ${this.fcFiltroCategoria === cat ? 'selected' : ''}>
+                          ${escapeHtml(cat)} (${FLASHCARDS_CLINICOS.filter((c) => c.categoria === cat).length})
+                        </option>
+                      `
+                    )
+                    .join('')}
+                </select>
+              </label>
+            </div>
+          </div>
+
+          <div class="fc-progress-bar-wrap">
+            <div class="fc-progress-meta">
+              <span>Cartão <strong>${this.fcIndiceAtual + 1}</strong> de <strong>${total}</strong> • Revisados: <strong>${this.fcProgresso.revisados}</strong></span>
+              <span>${progressoPercent}% do baralho</span>
+            </div>
+            <div class="fc-progress-track">
+              <div class="fc-progress-fill" style="width: ${progressoPercent}%;"></div>
+            </div>
+          </div>
+
+          <!-- Cena do Cartão Flip 3D -->
+          <div class="flashcard-scene" id="fc-scene" tabindex="0" role="button" aria-label="Cartão de estudo: pressione Espaço ou clique para virar">
+            <div class="flashcard-inner ${this.fcIsFlipped ? 'is-flipped' : ''}">
+              <!-- Frente -->
+              <div class="flashcard-face flashcard-face--front">
+                <div class="fc-card-top">
+                  <span class="ubs-badge ubs-badge--cat">${escapeHtml(card.categoria)}</span>
+                  <span class="fc-flip-hint">Toque ou pressione Espaço para ver a resposta ↷</span>
+                </div>
+                <div class="fc-card-body">
+                  <h4 class="fc-question-text">${escapeHtml(card.frente)}</h4>
+                </div>
+                <div class="fc-card-foot">
+                  <span>Clique em qualquer parte do cartão ou use o botão Virar</span>
+                </div>
+              </div>
+
+              <!-- Verso -->
+              <div class="flashcard-face flashcard-face--back">
+                <div class="fc-card-top">
+                  <span class="ubs-badge ubs-badge--ok">Resposta & Conduta</span>
+                  <span class="fc-flip-hint">Toque para desvirar ↶</span>
+                </div>
+                <div class="fc-card-body">
+                  <div class="fc-answer-block">
+                    <strong>Mecanismo Farmacológico</strong>
+                    <p>${escapeHtml(card.verso.mecanismo)}</p>
+                  </div>
+                  <div class="fc-answer-block">
+                    <strong>Conduta na APS</strong>
+                    <p>${escapeHtml(card.verso.conduta)}</p>
+                  </div>
+                  <div class="fc-pearl-box">
+                    <strong>💡 Pérola Clínica:</strong> ${escapeHtml(card.verso.perola)}
+                  </div>
+                </div>
+                <div class="fc-card-foot">
+                  <span>Autoavaliação de retenção ativa abaixo</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Controles de Navegação -->
+          <div class="fc-controls-bar">
+            <button type="button" class="btn btn--outline" id="fc-btn-prev" ${this.fcIndiceAtual === 0 ? 'disabled' : ''}>
+              ← Anterior
+            </button>
+            <button type="button" class="btn btn--primary" id="fc-btn-flip">
+              ${this.fcIsFlipped ? 'Ver Pergunta ↶' : 'Virar Cartão ↷'}
+            </button>
+            <button type="button" class="btn btn--outline" id="fc-btn-next" ${this.fcIndiceAtual >= total - 1 ? 'disabled' : ''}>
+              Próximo →
+            </button>
+            <button type="button" class="btn btn--ghost" id="fc-btn-shuffle" title="Sortear cartão aleatório">
+              🔀 Sortear
+            </button>
+          </div>
+
+          <!-- Barra de Autoavaliação -->
+          <div class="fc-eval-bar">
+            <span class="fc-eval-label">Como foi o domínio deste cartão?</span>
+            <div class="fc-eval-btns">
+              <button type="button" class="btn-eval btn-eval--hard" data-fc-rate="dificil">
+                ❌ Difícil (${this.fcProgresso.dificil || 0})
+              </button>
+              <button type="button" class="btn-eval btn-eval--med" data-fc-rate="medio">
+                🤔 Bom (${this.fcProgresso.medio || 0})
+              </button>
+              <button type="button" class="btn-eval btn-eval--easy" data-fc-rate="facil">
+                ✅ Fácil (${this.fcProgresso.facil || 0})
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  /* ------------------------------------------------------------------ */
+  /* 4. RENDER PRINCIPAL COM SELEÇÃO DE SUB-ABAS                        */
+  /* ------------------------------------------------------------------ */
   render() {
     if (!this.container) return;
 
     let subConteudo = '';
-    if (this.subAbaAtiva === 'flashcards') {
-      subConteudo = this.#renderFlashcards();
-    } else {
+    if (this.subAbaAtiva === 'casos') {
+      subConteudo = this.#renderCasos();
+    } else if (this.subAbaAtiva === 'quiz') {
       subConteudo = this.#renderQuiz();
+    } else {
+      subConteudo = this.#renderFlashcards();
     }
 
     this.container.innerHTML = `
@@ -635,18 +916,18 @@ export class ModoEstudo {
         <div class="card estudo-nav-shell">
           <div class="calc-nav-head">
             <div>
-              <h2 class="rx-title">🎓 Modo Estudo Clínico</h2>
-              <p class="rx-sub">Ferramentas de repetição espaçada e simulação ativa para o internato e prova de residência.</p>
+              <h2 class="rx-title">🎓 Modo Estudo & Raciocínio Clínico</h2>
+              <p class="rx-sub">Simulação de casos ambulatoriais, tomada de decisão em equipe e revisão ativa da APS.</p>
             </div>
             <div class="calc-subtabs" role="tablist">
               <button
                 type="button"
                 role="tab"
-                class="btn btn--sm ${this.subAbaAtiva === 'flashcards' ? 'btn--primary' : 'btn--outline'}"
-                data-estudo-subtab="flashcards"
-                aria-selected="${this.subAbaAtiva === 'flashcards'}"
+                class="btn btn--sm ${this.subAbaAtiva === 'casos' ? 'btn--primary' : 'btn--outline'}"
+                data-estudo-subtab="casos"
+                aria-selected="${this.subAbaAtiva === 'casos'}"
               >
-                🗂️ Flashcards Clínicos (${FLASHCARDS_CLINICOS.length})
+                🩺 Casos Progressivos (${CASOS_CLINICOS_ESTUDO.length})
               </button>
               <button
                 type="button"
@@ -655,7 +936,16 @@ export class ModoEstudo {
                 data-estudo-subtab="quiz"
                 aria-selected="${this.subAbaAtiva === 'quiz'}"
               >
-                📝 Quiz de Casos APS (${QUESTOES_QUIZ.length})
+                📝 Quiz Clínico (${QUESTOES_QUIZ.length})
+              </button>
+              <button
+                type="button"
+                role="tab"
+                class="btn btn--sm ${this.subAbaAtiva === 'flashcards' ? 'btn--primary' : 'btn--outline'}"
+                data-estudo-subtab="flashcards"
+                aria-selected="${this.subAbaAtiva === 'flashcards'}"
+              >
+                ⚡ Pérolas Rápidas (${FLASHCARDS_CLINICOS.length})
               </button>
             </div>
           </div>
@@ -666,12 +956,29 @@ export class ModoEstudo {
     `;
   }
 
+  #alternarFlipFlashcard() {
+    this.fcIsFlipped = !this.fcIsFlipped;
+    const scene = this.container.querySelector('#fc-scene .flashcard-inner');
+    const btnFlip = this.container.querySelector('#fc-btn-flip');
+    if (scene) scene.classList.toggle('is-flipped', this.fcIsFlipped);
+    if (btnFlip) btnFlip.textContent = this.fcIsFlipped ? 'Ver Pergunta ↶' : 'Virar Cartão ↷';
+  }
+
   #bindEventosGlobais() {
     if (this.container.dataset.estudoBound === '1') return;
     this.container.dataset.estudoBound = '1';
 
+    this.container.addEventListener('keydown', (e) => {
+      if (this.subAbaAtiva === 'flashcards' && e.target.id === 'fc-scene') {
+        if (e.key === ' ' || e.key === 'Enter') {
+          e.preventDefault();
+          this.#alternarFlipFlashcard();
+        }
+      }
+    });
+
     this.container.addEventListener('click', (e) => {
-      // Sub-abas
+      // Navegação entre sub-abas
       const subBtn = e.target.closest('[data-estudo-subtab]');
       if (subBtn) {
         this.subAbaAtiva = subBtn.dataset.estudoSubtab;
@@ -679,77 +986,101 @@ export class ModoEstudo {
         return;
       }
 
-      // Flashcards: Flip
-      const flipTrigger = e.target.closest('#fc-btn-flip') || e.target.closest('#fc-scene');
-      if (flipTrigger && !e.target.closest('.fc-eval-bar')) {
-        this.fcIsFlipped = !this.fcIsFlipped;
-        const scene = this.container.querySelector('#fc-scene .flashcard-inner');
-        const btnFlip = this.container.querySelector('#fc-btn-flip');
-        if (scene) scene.classList.toggle('is-flipped', this.fcIsFlipped);
-        if (btnFlip) btnFlip.textContent = this.fcIsFlipped ? 'Ver Pergunta ↶' : 'Virar Cartão ↷';
+      // Link para Esquemas APS
+      const abrirProtoBtn = e.target.closest('[data-abrir-protocolo]');
+      if (abrirProtoBtn && typeof this.onNavigateTab === 'function') {
+        const protoId = abrirProtoBtn.dataset.abrirProtocolo;
+        this.onNavigateTab('protocolos');
+        this.onToast(`Abrindo Esquemas APS (${protoId.toUpperCase()})`);
         return;
       }
 
-      // Flashcards: Próximo
-      if (e.target.closest('#fc-btn-next')) {
-        const lista = this.#getFlashcardsFiltrados();
-        if (this.fcIndiceAtual < lista.length - 1) {
-          this.fcIndiceAtual += 1;
-          this.fcIsFlipped = false;
+      /* --- EVENTOS DE CASOS CLÍNICOS PROGRESSIVOS --- */
+      const optCasoBtn = e.target.closest('[data-caso-option]');
+      if (optCasoBtn) {
+        const lista = this.#getCasosFiltrados();
+        const caso = lista[this.casoIndiceAtual];
+        const etapa = caso.etapas[this.casoEtapaAtual];
+
+        if (!this.casoRespostas[caso.id]) {
+          this.casoRespostas[caso.id] = {};
+        }
+
+        if (!this.casoRespostas[caso.id][this.casoEtapaAtual]) {
+          const selecionada = optCasoBtn.dataset.casoOption;
+          const acerto = selecionada === etapa.gabarito;
+          this.casoRespostas[caso.id][this.casoEtapaAtual] = { selecionada, acerto };
+          this.#salvarProgressoLocal();
+
+          if (acerto) {
+            this.onToast('✓ Conduta Correta!');
+          } else {
+            this.onToast(`✗ Conduta inadequada. Gabarito: Letra ${etapa.gabarito}`);
+          }
           this.render();
         }
         return;
       }
 
-      // Flashcards: Anterior
-      if (e.target.closest('#fc-btn-prev')) {
-        if (this.fcIndiceAtual > 0) {
-          this.fcIndiceAtual -= 1;
-          this.fcIsFlipped = false;
+      if (e.target.closest('#caso-btn-next-etapa')) {
+        const lista = this.#getCasosFiltrados();
+        const caso = lista[this.casoIndiceAtual];
+        if (this.casoEtapaAtual < caso.etapas.length - 1) {
+          this.casoEtapaAtual += 1;
           this.render();
         }
         return;
       }
 
-      // Flashcards: Embaralhar
-      if (e.target.closest('#fc-btn-shuffle')) {
-        const lista = this.#getFlashcardsFiltrados();
-        this.fcIndiceAtual = Math.floor(Math.random() * lista.length);
-        this.fcIsFlipped = false;
-        this.onToast('Cartões embaralhados!');
-        this.render();
-        return;
-      }
-
-      // Flashcards: Autoavaliação
-      const rateBtn = e.target.closest('[data-fc-rate]');
-      if (rateBtn) {
-        const rate = rateBtn.dataset.fcRate;
-        this.fcProgresso[rate] = (this.fcProgresso[rate] || 0) + 1;
-        this.fcProgresso.revisados += 1;
-        this.onToast(`Avaliação registrada: ${rate.toUpperCase()}`);
-
-        const lista = this.#getFlashcardsFiltrados();
-        if (this.fcIndiceAtual < lista.length - 1) {
-          this.fcIndiceAtual += 1;
-          this.fcIsFlipped = false;
-        } else {
-          this.fcIndiceAtual = 0;
-          this.fcIsFlipped = false;
-          this.onToast('Parabéns! Você completou este baralho de flashcards!');
+      if (e.target.closest('#caso-btn-prev-etapa')) {
+        if (this.casoEtapaAtual > 0) {
+          this.casoEtapaAtual -= 1;
+          this.render();
         }
-        this.render();
         return;
       }
 
-      // Quiz: Seleção de Resposta
-      const optBtn = e.target.closest('[data-quiz-option]');
-      if (optBtn) {
+      if (e.target.closest('#caso-btn-reset-caso')) {
+        const lista = this.#getCasosFiltrados();
+        const caso = lista[this.casoIndiceAtual];
+        if (caso && this.casoRespostas[caso.id]) {
+          delete this.casoRespostas[caso.id];
+          this.casoEtapaAtual = 0;
+          this.#salvarProgressoLocal();
+          this.onToast('Caso clínico reiniciado!');
+          this.render();
+        }
+        return;
+      }
+
+      if (e.target.closest('#caso-btn-next-caso')) {
+        const lista = this.#getCasosFiltrados();
+        if (this.casoIndiceAtual < lista.length - 1) {
+          this.casoIndiceAtual += 1;
+          this.casoEtapaAtual = 0;
+          this.render();
+        }
+        return;
+      }
+
+      if (e.target.closest('#caso-btn-prev-caso')) {
+        if (this.casoIndiceAtual > 0) {
+          this.casoIndiceAtual -= 1;
+          this.casoEtapaAtual = 0;
+          this.render();
+        }
+        return;
+      }
+
+      /* --- EVENTOS DO QUIZ --- */
+      const optQuizBtn = e.target.closest('[data-quiz-option]');
+      if (optQuizBtn) {
         const questao = QUESTOES_QUIZ[this.quizIndiceAtual];
         if (!this.quizRespostas[questao.id]) {
-          const selecionada = optBtn.dataset.quizOption;
+          const selecionada = optQuizBtn.dataset.quizOption;
           const acerto = selecionada === questao.correta;
           this.quizRespostas[questao.id] = { selecionada, correta: questao.correta, acerto };
+          this.#salvarProgressoLocal();
           if (acerto) {
             this.onToast('✓ Resposta Correta!');
           } else {
@@ -760,7 +1091,6 @@ export class ModoEstudo {
         return;
       }
 
-      // Quiz: Próximo Caso
       if (e.target.closest('#quiz-btn-next')) {
         if (this.quizIndiceAtual < QUESTOES_QUIZ.length - 1) {
           this.quizIndiceAtual += 1;
@@ -769,7 +1099,6 @@ export class ModoEstudo {
         return;
       }
 
-      // Quiz: Caso Anterior
       if (e.target.closest('#quiz-btn-prev')) {
         if (this.quizIndiceAtual > 0) {
           this.quizIndiceAtual -= 1;
@@ -778,17 +1107,85 @@ export class ModoEstudo {
         return;
       }
 
-      // Quiz: Reiniciar
       if (e.target.closest('#quiz-btn-reset')) {
         this.quizRespostas = {};
         this.quizIndiceAtual = 0;
-        this.onToast('Quiz reiniciado com sucesso!');
+        this.#salvarProgressoLocal();
+        this.onToast('Quiz reiniciado!');
         this.render();
+        return;
+      }
+
+      /* --- EVENTOS DOS FLASHCARDS --- */
+      const flipTrigger = e.target.closest('#fc-btn-flip') || e.target.closest('#fc-scene');
+      if (flipTrigger && !e.target.closest('.fc-eval-bar')) {
+        this.#alternarFlipFlashcard();
+        return;
+      }
+
+      if (e.target.closest('#fc-btn-next')) {
+        const lista = this.#getFlashcardsFiltrados();
+        if (this.fcIndiceAtual < lista.length - 1) {
+          this.fcIndiceAtual += 1;
+          this.fcIsFlipped = false;
+          this.render();
+        }
+        return;
+      }
+
+      if (e.target.closest('#fc-btn-prev')) {
+        if (this.fcIndiceAtual > 0) {
+          this.fcIndiceAtual -= 1;
+          this.fcIsFlipped = false;
+          this.render();
+        }
+        return;
+      }
+
+      if (e.target.closest('#fc-btn-shuffle')) {
+        const lista = this.#getFlashcardsFiltrados();
+        if (lista.length > 1) {
+          let proximo = Math.floor(Math.random() * lista.length);
+          if (proximo === this.fcIndiceAtual) {
+            proximo = (proximo + 1) % lista.length;
+          }
+          this.fcIndiceAtual = proximo;
+        }
+        this.fcIsFlipped = false;
+        this.onToast('Cartão sorteado!');
+        this.render();
+        return;
+      }
+
+      const rateBtn = e.target.closest('[data-fc-rate]');
+      if (rateBtn) {
+        const rate = rateBtn.dataset.fcRate;
+        this.fcProgresso[rate] = (this.fcProgresso[rate] || 0) + 1;
+        this.fcProgresso.revisados += 1;
+        this.#salvarProgressoLocal();
+        this.onToast(`Avaliação registrada: ${rate.toUpperCase()}`);
+
+        const lista = this.#getFlashcardsFiltrados();
+        if (this.fcIndiceAtual < lista.length - 1) {
+          this.fcIndiceAtual += 1;
+          this.fcIsFlipped = false;
+        } else {
+          this.fcIndiceAtual = 0;
+          this.fcIsFlipped = false;
+          this.onToast('Você concluiu este baralho!');
+        }
+        this.render();
+        return;
       }
     });
 
     this.container.addEventListener('change', (e) => {
-      if (e.target.id === 'fc-select-cat') {
+      if (e.target.id === 'caso-select-area') {
+        this.casoFiltroArea = e.target.value;
+        this.casoIndiceAtual = 0;
+        this.casoEtapaAtual = 0;
+        this.render();
+      } else if (e.target.id === 'fc-select-cat') {
         this.fcFiltroCategoria = e.target.value;
         this.fcIndiceAtual = 0;
         this.fcIsFlipped = false;
@@ -797,5 +1194,3 @@ export class ModoEstudo {
     });
   }
 }
-
-export default ModoEstudo;

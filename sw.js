@@ -1,10 +1,10 @@
 /**
  * sw.js
- * Service Worker do Guia Clínico do Internato (v3.3.0 - Sessão 8 Final)
- * PWA Offline First completo: Farmacoterapia, Bulário, Calculadoras e Modo Estudo.
+ * Service Worker do Guia Clínico do Internato (v3.12.0 - Sessão 24: Design System Completo, Modo Estudo & PWA Offline)
+ * PWA Offline First completo: Farmacoterapia, Bulário, Calculadoras, Protocolos, Listas Oficiais e Modo Estudo.
  */
 
-const CACHE_NAME = 'guia-clinico-v3.3.0';
+const CACHE_NAME = 'guia-clinico-v3.12.0';
 
 const CORE_ASSETS = [
   './',
@@ -13,6 +13,8 @@ const CORE_ASSETS = [
   './css/style.css',
   './js/app.js',
   './js/estudar.js',
+  './js/assistente-ia.js',
+  './js/seguranca-medicamentosa.js',
   './js/listas-oficiais.js',
   './js/prescritor-esus.js',
   './js/interacoes-stabilis.js',
@@ -24,6 +26,7 @@ const CORE_ASSETS = [
   './js/guias-sus.js',
   './js/modelos-consulta.js',
   './data/schema-ubs.js',
+  './data/metadados-listas.js',
   './data/rename-limpo.js',
   './data/bulario-ubs.js',
   './data/bulario-lotes.js',
@@ -34,9 +37,13 @@ const CORE_ASSETS = [
   './data/remume-tubarao.js',
   './data/rename-2024.js',
   './data/reme-ceaf-sc.js',
-  './data/ceaf-sc.js',
+  './data/catalogo-mestre.js',
   './data/condicoes-vocab.js',
   './data/modelos-evolucao.js',
+  './data/casos-clinicos-estudo.js',
+  './data/protocolos-doses-pediatricas.js',
+  './data/monografias-metadados.js',
+  './data/matriz-cobertura-aps.js',
   './data/farmaco-classes.js',
   './data/farmaco-classes-1.js',
   './data/farmaco-classes-2.js',
@@ -113,6 +120,7 @@ self.addEventListener('fetch', (event) => {
   if (request.method !== 'GET') return;
 
   const url = new URL(request.url);
+  // Requisições externas (APIs de terceiros, backends de IA) nunca devem ser interceptadas pelo cache local
   if (url.origin !== self.location.origin) return;
 
   if (request.mode === 'navigate') {

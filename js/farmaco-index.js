@@ -6,16 +6,17 @@
  *
  * Conceitos:
  *  - Entidade ("ativo"): um registro por princípio ativo, identificado por uma chave
- *    (ex.: "enalapril"). Reúne todas as apresentações nas listas e os textos dos guias.
+ *    estável (ex.: "enalapril"). Reúne todas as apresentações nas listas e os textos dos guias.
  *  - Condição: item do vocabulário (data/condicoes-vocab.js) + cartões do Guia Bidirecional.
  *  - Arestas: medicamento -> condições, cada uma com a(s) fonte(s) que a sustenta.
+ *  - Completude: 'completa_revisada' | 'parcial' | 'cadastro_basico' | 'pendente_validacao'.
  */
 
 import { REMUME_TUBARAO } from '../data/remume-tubarao.js';
 import { RENAME_LIMPO } from '../data/rename-limpo.js';
 import { REME_CEAF_SC } from '../data/reme-ceaf-sc.js';
 import { BULARIO_COMPLETO } from '../data/bulario-completo.js';
-import { normalizarMedicamento } from '../data/schema-ubs.js';
+import { normalizarMedicamento, STATUS_COMPLETUDE } from '../data/schema-ubs.js';
 import { enriquecerBulario } from '../data/enriquecer-bulario.js';
 import { GUIA_REMUME, CRITERIOS_INTEGRACAO_CEAF } from '../data/guia-remume.js';
 import {
@@ -42,7 +43,7 @@ export function norm(texto = '') {
     .replace(/[\u0300-\u036f]/g, '');
 }
 
-/** Fitoterápicos da RENAME: "Garra-do-Diabo" -> fito-garra-do-diabo (também em linhas da RENAME). */
+/** Fitoterápicos da RENAME: "Garra-do-Diabo" -> fito-garra-do-diabo */
 const APELIDOS_DINAMICOS = new Map(
   FITOTERAPICOS_RENAME.map((f) => [norm(f.nome).replace(/\s+/g, '-'), `fito-${norm(f.nome).replace(/[^a-z]+/g, '-')}`])
 );
@@ -83,6 +84,7 @@ const EXCECOES = [
   [/acetilsalicilico|\baas\b/, 'acido-acetilsalicilico'],
   [/acido folico/, 'acido-folico'],
   [/acido folinico/, 'acido-folinico'],
+  [/acido tranexamico|tranexamico/, 'tranexamico'],
   [/benzilpenicilina|penicilina g|penicilina benzatina|penicilina/, 'penicilina'],
   [/sulfametoxazol|cotrimoxazol|co-trimoxazol/, 'sulfametoxazol-trimetoprima'],
   [/levodopa/, 'levodopa-benserazida'],
@@ -99,10 +101,11 @@ const EXCECOES = [
   [/sacarato/, 'sacarato-de-oxido-ferrico'],
   [/sais para reidratacao|sais de reidratacao/, 'sais-de-reidratacao-oral'],
   [/oleo mineral/, 'oleo-mineral'],
-  [/mikania|guaco/, 'fito-guaco']
+  [/mikania|guaco/, 'fito-guaco'],
+  [/glecaprevir.*pibrentasvir/, 'glecaprevir-pibrentasvir']
 ];
 
-/** Linhas malformadas da RENAME (texto quebrado na origem): não geram entidade. */
+/** Linhas malformadas da RENAME: não geram entidade. */
 const IGNORAR_PRIMEIRO = new Set(['equivalente', 'classificacao', 'sexuais', 'microgramas', 'miligramas', 'solucao-injetavel']);
 
 /** Apelidos de palavra isolada -> chave */
@@ -120,11 +123,6 @@ const APELIDOS = new Map([
   ['levodopa', 'levodopa-benserazida']
 ]);
 
-/**
- * Palavras candidatas a nome de fármaco.
- * Em NOMES de apresentação, o que está entre parênteses é descartado ("Ácido Acetilsalicílico (AAS)");
- * em TEXTO corrido, os parênteses são mantidos, pois muitas vezes listam os fármacos.
- */
 export function tokens(texto = '', { manterParenteses = false } = {}) {
   const base = norm(texto);
   return (manterParenteses ? base : base.replace(/\([^)]*\)/g, ' '))
@@ -133,7 +131,7 @@ export function tokens(texto = '', { manterParenteses = false } = {}) {
     .filter((t) => t.length >= 4) || [];
 }
 
-/** Chave de identidade de um NOME de medicamento (apresentação de uma lista). */
+/** Chave de identidade de um NOME de medicamento. */
 export function chaveDoNome(nome = '') {
   const n = norm(nome);
   for (const [re, chave] of EXCECOES) if (re.test(n)) return chave;
@@ -145,17 +143,12 @@ export function chaveDoNome(nome = '') {
   return null;
 }
 
-/* ------------------------------------------------------------------ */
-/* construção                                                          */
-/* ------------------------------------------------------------------ */
-
 const CAPS_PEQUENAS = new Set(['de', 'da', 'do', 'das', 'dos', 'e']);
 
 function nomeBonito(bruto = '') {
   let t = String(bruto).replace(/\([^)]*\)/g, ' ').split(/[0-9]|\s[-–]\s/)[0];
   t = t.split(',')[0];
   const partes = t.trim().split(/\s+/).filter(Boolean);
-  // remove sais iniciais ("Maleato de Enalapril" -> "Enalapril")
   while (partes.length > 1 && (STOP.has(norm(partes[0])) || CAPS_PEQUENAS.has(norm(partes[0])))) partes.shift();
   while (partes.length > 1 && STOP.has(norm(partes[partes.length - 1]))) partes.pop();
   return partes
@@ -168,6 +161,7 @@ const NOMES_ESPECIAIS = {
   'acido-valproico': 'Ácido Valproico / Valproato',
   'acido-folico': 'Ácido Fólico',
   'acido-folinico': 'Ácido Folínico',
+  'tranexamico': 'Ácido Tranexâmico',
   'insulina-nph': 'Insulina Humana NPH',
   'insulina-regular': 'Insulina Humana Regular',
   'insulina-glargina': 'Insulina Glargina',
@@ -195,8 +189,18 @@ const NOMES_ESPECIAIS = {
   'sais-de-reidratacao-oral': 'Sais para Reidratação Oral',
   'oleo-mineral': 'Óleo Mineral',
   'isossorbida': 'Isossorbida (dinitrato / mononitrato)',
-  'zinco': 'Zinco'
+  'zinco': 'Zinco',
+  'glecaprevir-pibrentasvir': 'Glecaprevir + Pibrentasvir'
 };
+
+const INSUMOS_CONHECIDOS = new Set([
+  'agua-para-injetaveis',
+  'agulha',
+  'caneta',
+  'lubrificante',
+  'complemento',
+  'formula'
+]);
 
 let _cache = null;
 
@@ -211,10 +215,11 @@ function construir() {
   const entidades = new Map();
   const obter = (chave, tipo = 'medicamento') => {
     if (!entidades.has(chave)) {
+      const tipoFinal = INSUMOS_CONHECIDOS.has(chave) ? 'insumo' : tipo;
       entidades.set(chave, {
         chave,
         nome: NOMES_ESPECIAIS[chave] || '',
-        tipo,
+        tipo: tipoFinal,
         remume: [],
         rename: [],
         ceaf: [],
@@ -228,7 +233,6 @@ function construir() {
         fitoterapico: null,
         fora_das_listas: false,
         observacaoExtra: '',
-        // arestas para condições: Map(condicaoId -> Set(fontes))
         condicoes: new Map(),
         condicoesFluxo1: new Set(),
         classes: [],
@@ -280,7 +284,7 @@ function construir() {
     e.fitoterapico = f;
   }
 
-  // Fármacos fora das listas SUS (hospitalares e especialidades)
+  // Fármacos fora das listas SUS
   for (const extra of FARMACOS_EXTRAS) {
     const e = obter(extra.chave);
     e.fora_das_listas = true;
@@ -291,7 +295,7 @@ function construir() {
 
   const chavesConhecidas = new Set(entidades.keys());
 
-  // nome de exibição
+  // Nome de exibição
   for (const e of entidades.values()) {
     if (!e.nome) {
       const base = e._nomesBrutos.find((n) => chaveDoNome(n) === e.chave) || e._nomesBrutos[0] || e.chave;
@@ -322,12 +326,11 @@ function construir() {
       nome: c.nome,
       area: c.area,
       regex: c.a.map((p) => new RegExp(p)),
-      cartoes: [], // cartões do Fluxo 1
-      medicamentos: new Map() // chave -> Set(fontes)
+      cartoes: [],
+      medicamentos: new Map()
     });
   }
 
-  // compêndio de doenças: anexa a ficha de estudo e cria condições novas
   for (const doenca of COMPENDIO_DOENCAS) {
     if (!vocab.has(doenca.id)) {
       vocab.set(doenca.id, { id: doenca.id, nome: doenca.nome, area: doenca.area, regex: [], cartoes: [], medicamentos: new Map() });
@@ -361,7 +364,6 @@ function construir() {
     let blocosParaTag = cartao.blocos.length ? cartao.blocos : [{ titulo: '', itens: [] }];
 
     for (const bloco of blocosParaTag) {
-      const textoBloco = [bloco.titulo, ...bloco.itens.map((i) => `${i.rotulo}`)].join(' ');
       const idsBloco = etiquetar(bloco.titulo);
       const alvo = cartao.grupo === 'CBAF' && idsBloco.length ? idsBloco : idsTitulo;
       const meds = new Set();
@@ -369,14 +371,12 @@ function construir() {
       if (cartao.grupo === 'EMERGENCIA') {
         for (const k of chavesNoTexto(bloco.itens.map((i) => i.texto).join(' '))) meds.add(k);
       }
-      void textoBloco;
       for (const id of alvo) {
         idsUsados.add(id);
         for (const k of meds) ligar(k, id, 'fluxo1');
       }
     }
 
-    // tudo que o cartão cita (inclusive encaminhamentos) fica ligado ao cartão
     const todoTexto = [
       ...cartao.blocos.flatMap((b) => b.itens.map((i) => `${i.rotulo} ${i.texto}`)),
       cartao.encaminharEspecialista,
@@ -389,7 +389,6 @@ function construir() {
     cartoes.push(info);
 
     if (!idsUsados.size) {
-      // condição sem equivalente no vocabulário: cria uma entrada própria
       const idProprio = cartao.id;
       vocab.set(idProprio, {
         id: idProprio,
@@ -411,6 +410,7 @@ function construir() {
     for (const nome of linha.medicamentos) for (const k of chavesNoTexto(nome)) chaves.add(k);
     for (const k of chaves) {
       const e = entidades.get(k);
+      if (!e) continue;
       e.fluxo2.push({ rotulo: linha.medicamentosRotulo, classe: linha.classe, diagnosticos: linha.diagnosticos });
       for (const d of linha.diagnosticos) for (const id of etiquetar(d)) ligar(k, id, 'fluxo2');
     }
@@ -420,6 +420,7 @@ function construir() {
   for (const m of MULTI_INDICACAO) {
     for (const k of chavesNoTexto(m.nome)) {
       const e = entidades.get(k);
+      if (!e) continue;
       e.multi.push({ nome: m.nome, classe: m.classe, doencas: m.doencas });
       for (const d of m.doencas) for (const id of etiquetar(d)) ligar(k, id, 'multi');
     }
@@ -439,7 +440,6 @@ function construir() {
     for (const k of chavesNoTexto(mon.alvo)) entidades.get(k)?.monitoramento.push(mon);
   }
 
-  // alvos por classe ("IECA / BRA") não citam o princípio ativo: associa por classe
   const porClasse = [
     [/ieca|bra\b/, ['enalapril', 'captopril', 'losartana']],
     [/estatina/, ['sinvastatina', 'atorvastatina', 'pravastatina']]
@@ -455,7 +455,7 @@ function construir() {
     }
   }
 
-  /* ---------- Matriz da RENAME (seção 6) ---------- */
+  /* ---------- Matriz da RENAME ---------- */
   const secMatriz = GUIA_RENAME.secoes.find((s) => /MATRIZ/i.test(s.titulo));
   const tabelaMatriz = secMatriz?.blocos.find((b) => b.t === 'tabela');
   for (const linha of tabelaMatriz?.linhas || []) {
@@ -463,12 +463,13 @@ function construir() {
     const ids = etiquetar(doenca);
     for (const k of chavesNoTexto(med)) {
       const e = entidades.get(k);
+      if (!e) continue;
       e.matrizRename.push({ medicamento: med, doenca, fluxo });
       for (const id of ids) ligar(k, id, 'rename');
     }
   }
 
-  /* ---------- Guia CEAF (PCDT / CIDs) ---------- */
+  /* ---------- Guia CEAF ---------- */
   for (const sec of GUIA_CEAF.secoes) {
     for (const bloco of sec.blocos) {
       if (bloco.t !== 'ul') continue;
@@ -476,12 +477,10 @@ function construir() {
         const chavesCab = chavesNoTexto(item.x.replace(/\*\*/g, ''));
         const primeiroNome = chaveDoNome(item.x.replace(/\*+/g, ''));
         if (item.filhos.length && primeiroNome && chavesCab.includes(primeiroNome)) {
-          // "Abatacepte (...)" + filhos "PCDT / CIDs: ..."
           const e = entidades.get(primeiroNome);
           e?.ceafGuia.push({ secao: sec.titulo, titulo: item.x, linhas: item.filhos.map((f) => f.x) });
           for (const f of item.filhos) for (const id of etiquetar(f.x)) ligar(primeiroNome, id, 'ceaf');
         } else if (item.filhos.length) {
-          // "Condição (CIDs):" + filhos que são medicamentos
           const ids = etiquetar(item.x);
           for (const f of item.filhos) {
             for (const k of chavesNoTexto(f.x.replace(/\*+/g, ''))) {
@@ -505,7 +504,6 @@ function construir() {
     for (const id of ids) ligar(e.chave, id, 'rename');
   }
 
-  // Garra-do-diabo e salgueiro também aparecem no Fluxo 1 (dor osteomuscular)
   for (const cartao of cartoes) {
     const n = norm(cartao.blocos.flatMap((b) => b.itens.map((i) => i.texto)).join(' '));
     for (const e of entidades.values()) {
@@ -518,10 +516,9 @@ function construir() {
     }
   }
 
-  /* ---------- classes farmacológicas e papel em cada doença ---------- */
+  /* ---------- Classes farmacológicas e compêndio ---------- */
   const classes = new Map(CLASSES_FARMACOLOGICAS.map((cl) => [cl.id, { ...cl, farmacos: [...cl.farmacos], doencas: [] }]));
 
-  // Registra fármacos extras nas suas classes correspondentes
   for (const extra of FARMACOS_EXTRAS) {
     if (extra.classeId && classes.has(extra.classeId)) {
       const cl = classes.get(extra.classeId);
@@ -551,22 +548,112 @@ function construir() {
     }
   }
 
-  /* ---------- interface de consulta ---------- */
+  /* ---------- Enriquecimento de Completude e Proveniência ---------- */
+  for (const e of entidades.values()) {
+    const temBulario = e.bulario.length > 0;
+    const temConferido = e.bulario.some((b) => b.status === 'conferido');
+    const temPosologia = e.bulario.some((b) => Array.isArray(b.posologiaPorIndicacao) && b.posologiaPorIndicacao.length > 0);
+    const temContra = e.bulario.some((b) => Array.isArray(b.contraindicacoes) && b.contraindicacoes.length > 0);
+
+    let status = STATUS_COMPLETUDE.PENDENTE_VALIDACAO;
+    if (temConferido && temPosologia) {
+      status = STATUS_COMPLETUDE.COMPLETA_REVISADA;
+    } else if (temBulario || e.fluxo2.length > 0 || e.monitoramento.length > 0) {
+      status = STATUS_COMPLETUDE.PARCIAL;
+    } else if (e.remume.length > 0 || e.rename.length > 0 || e.ceaf.length > 0 || e.fora_das_listas) {
+      status = STATUS_COMPLETUDE.CADASTRO_BASICO;
+    }
+
+    const fontes = [];
+    if (e.remume.length) fontes.push('REMUME Tubarão');
+    if (e.rename.length) fontes.push('RENAME 2024');
+    if (e.ceaf.length) fontes.push('REME-CEAF SC');
+    if (temBulario) fontes.push('Bulário UBS');
+    if (e.fora_das_listas) fontes.push('Hospitalar / Uso Específico');
+
+    e.completude = {
+      status,
+      temBulario,
+      temPosologia,
+      temContraindicacoes: temContra,
+      fontes
+    };
+
+    e.proveniencia = {
+      remume: e.remume.length > 0,
+      rename: e.rename.length > 0,
+      ceaf: e.ceaf.length > 0,
+      bulario: temBulario,
+      extras: e.fora_das_listas
+    };
+  }
+
+  /* ---------- Funções de Acesso e Apresentações ---------- */
+  const obterEntidade = (chaveOuSinonimo = '') => {
+    if (!chaveOuSinonimo) return null;
+    const k = chaveDoNome(chaveOuSinonimo) || norm(chaveOuSinonimo).trim();
+    if (entidades.has(k)) return entidades.get(k);
+
+    const termo = norm(chaveOuSinonimo).trim();
+    for (const e of entidades.values()) {
+      if (norm(e.nome) === termo || norm(e.chave) === termo) return e;
+    }
+    return null;
+  };
+
+  const obterApresentacoes = (chaveOuSinonimo = '') => {
+    const e = obterEntidade(chaveOuSinonimo);
+    if (!e) return [];
+
+    const mapa = new Map();
+    const registrar = (descricao, origem, remumeN = null) => {
+      if (!descricao || typeof descricao !== 'string') return;
+      const d = descricao.trim();
+      const n = norm(d);
+      if (!mapa.has(n)) {
+        mapa.set(n, { descricao: d, origens: new Set(), remumeN });
+      }
+      mapa.get(n).origens.add(origem);
+      if (remumeN && !mapa.get(n).remumeN) {
+        mapa.get(n).remumeN = remumeN;
+      }
+    };
+
+    for (const r of e.remume) registrar(r.d, 'REMUME Tubarão', r.n || null);
+    for (const r of e.rename) registrar(r.d, 'RENAME 2024');
+    for (const r of e.ceaf) registrar(r.d, 'REME-CEAF SC');
+    for (const b of e.bulario) {
+      for (const f of b.formulacoes || []) registrar(f, 'Bulário UBS', b.remumeN || null);
+    }
+
+    return [...mapa.values()].map((item) => ({
+      descricao: item.descricao,
+      origens: [...item.origens],
+      remumeN: item.remumeN
+    }));
+  };
+
+  const listarEntidades = ({ somenteLista = '', tipo = '', completude = '' } = {}) => {
+    return [...entidades.values()].filter((e) => {
+      if (somenteLista === 'remume' && !e.proveniencia.remume) return false;
+      if (somenteLista === 'rename' && !e.proveniencia.rename) return false;
+      if (somenteLista === 'ceaf' && !e.proveniencia.ceaf) return false;
+      if (somenteLista === 'bulario' && !e.proveniencia.bulario) return false;
+      if (somenteLista === 'extras' && !e.proveniencia.extras) return false;
+      if (tipo && e.tipo !== tipo) return false;
+      if (completude && e.completude.status !== completude) return false;
+      return true;
+    }).sort((a, b) => a.nome.localeCompare(b.nome, 'pt-BR'));
+  };
+
+  /* ---------- interface de busca ---------- */
   const condicoes = [...vocab.values()].filter((c) => c.medicamentos.size || c.cartoes.length || c.comp);
 
-  const buscarEntidades = (consulta = '', { somenteLista = '' } = {}) => {
+  const buscarEntidades = (consulta = '', { somenteLista = '', tipo = '', completude = '' } = {}) => {
     const q = norm(consulta).trim();
-    const lista = [...entidades.values()].filter((e) => {
-      if (somenteLista === 'remume' && !e.remume.length) return false;
-      if (somenteLista === 'bulario' && !e.bulario.length) return false;
-      if (somenteLista === 'ceaf' && !e.ceaf.length) return false;
-      if (somenteLista === 'rename' && !e.rename.length) return false;
-      if (somenteLista === 'fito' && e.tipo !== 'fitoterapico') return false;
-      if (somenteLista === 'extras' && !e.fora_das_listas) return false;
-      return true;
-    });
+    const lista = listarEntidades({ somenteLista, tipo, completude });
 
-    if (!q) return lista.sort((a, b) => a.nome.localeCompare(b.nome, 'pt-BR'));
+    if (!q) return lista;
 
     const termos = q.split(/\s+/);
     const pontuar = (e) => {
@@ -587,7 +674,6 @@ function construir() {
         ].join(' ')
       );
       if (termos.every((t) => corpus.includes(t))) s += 15;
-      // fármacos cuja CLASSE bate com a busca vêm primeiro (ex.: "IECA" -> enalapril, captopril)
       if (e.classes.some((id) => termos.every((t) => norm(classes.get(id)?.nome || '').includes(t)))) s += 30;
       for (const id of e.condicoes.keys()) {
         if (termos.every((t) => norm(vocab.get(id)?.nome || '').includes(t))) s += 10;
@@ -602,7 +688,6 @@ function construir() {
       .map(([e]) => e);
   };
 
-  /** Dado um conjunto de chaves ("sacola"), retorna condições ordenadas por quantos remédios explicam. */
   const diagnosticosDaSacola = (chaves = []) => {
     const mapa = new Map();
     for (const k of chaves) {
@@ -634,6 +719,10 @@ function construir() {
     armadilhas: ARMADILHAS_PRESCRICAO,
     guiaRename: GUIA_RENAME,
     guiaCeaf: GUIA_CEAF,
-    farmacosExtras: FARMACOS_EXTRAS
+    farmacosExtras: FARMACOS_EXTRAS,
+    // Novos métodos auxiliares de catálogo
+    obterEntidade,
+    obterApresentacoes,
+    listarEntidades
   };
 }
