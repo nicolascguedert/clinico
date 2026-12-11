@@ -14,6 +14,9 @@ function escapeHtml(texto = '') {
     .replaceAll("'", '&#039;');
 }
 
+// URL padrão do Cloudflare Worker (pode ser sobrescrita pelo usuário nas opções do assistente)
+const ENDPOINT_PADRAO = 'https://clinico-ai-worker.nicolascguedert.workers.dev';
+
 const STOPWORDS_PT = new Set([
   'a', 'o', 'as', 'os', 'um', 'uma', 'de', 'do', 'da', 'dos', 'das', 'em', 'no', 'na', 'nos', 'nas',
   'por', 'para', 'com', 'sem', 'sob', 'sobre', 'entre', 'que', 'qual', 'quais', 'como', 'onde', 'quando',
@@ -32,7 +35,7 @@ export class AssistenteIa {
     this.doencas = options.doencas || [];
 
     this.storageKeyEndpoint = 'guia_clinico_ai_endpoint';
-    this.endpoint = localStorage.getItem(this.storageKeyEndpoint) || '';
+    this.endpoint = localStorage.getItem(this.storageKeyEndpoint) || ENDPOINT_PADRAO;
 
     this.mensagens = [this.#criarMensagemBoasVindas()];
     this.carregando = false;
