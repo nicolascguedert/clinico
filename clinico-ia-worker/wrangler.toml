@@ -1,0 +1,11 @@
+name = "clinico-ai-worker"
+main = "worker.js"
+compatibility_date = "2024-12-01"
+
+[vars]
+ENVIRONMENT = "production"
+
+# Para definir ou atualizar as chaves de forma criptografada na Cloudflare:
+# wrangler secret put GEMINI_API_KEY
+# wrangler secret put GROQ_API_KEY
+# wrangler secret put OPENROUTER_API_KEY
