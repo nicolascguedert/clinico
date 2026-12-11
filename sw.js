@@ -4,7 +4,7 @@
  * PWA Offline First completo: Farmacoterapia, Bulário, Calculadoras, Protocolos, Listas Oficiais e Modo Estudo.
  */
 
-const CACHE_NAME = 'guia-clinico-v3.12.0';
+const CACHE_NAME = 'guia-clinico-v3.12.1'; // ou v3.13.0
 
 const CORE_ASSETS = [
   './',
