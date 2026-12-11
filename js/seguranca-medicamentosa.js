@@ -416,8 +416,23 @@ export class MotorSegurancaFarmacologica {
   }
 }
 
-export const motorSeguranca = new MotorSegurancaFarmacologica();
+// --- CORREÇÃO DE DEPENDÊNCIA CIRCULAR ---
+let _motorSegurancaInstance = null;
+
+export function getMotorSeguranca() {
+  if (!_motorSegurancaInstance) {
+    _motorSegurancaInstance = new MotorSegurancaFarmacologica();
+  }
+  return _motorSegurancaInstance;
+}
+
+// Proxy para manter compatibilidade caso outro arquivo importe { motorSeguranca } diretamente
+export const motorSeguranca = new Proxy({}, {
+  get(target, prop) {
+    return getMotorSeguranca()[prop];
+  }
+});
 
 export function auditarSegurancaPrescricao(itens = [], contexto = {}) {
-  return motorSeguranca.avaliarPrescricao(itens, contexto);
+  return getMotorSeguranca().avaliarPrescricao(itens, contexto);
 }
