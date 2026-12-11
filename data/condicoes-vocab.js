@@ -5,7 +5,6 @@
  *
  * Cada entrada: { id, nome, area, a: [padrões] }
  *   - "a" são expressões regulares (texto) aplicadas sobre o texto SEM acentos e em minúsculas.
- *   - Para incluir uma doença nova, basta acrescentar uma linha aqui.
  */
 
 export const AREAS_ORDEM = [
@@ -38,6 +37,7 @@ export const CONDICOES_VOCAB = [
   { id: 'edema', nome: 'Edema e sobrecarga hídrica', area: 'Cardiovascular', a: ['edema periferico', 'sobrecarga hidrica', 'retencao hidrica', 'edema agudo de pulmao'] },
   { id: 'insuficiencia-venosa', nome: 'Insuficiência venosa crônica', area: 'Cardiovascular', a: ['insuficiencia venosa', 'varizes de membros'] },
   { id: 'hap', nome: 'Hipertensão arterial pulmonar', area: 'Cardiovascular', a: ['hipertensao arterial pulmonar', 'hipertensao pulmonar'] },
+  { id: 'sincope-hipotensao', nome: 'Síncope vasovagal e hipotensão ortostática', area: 'Cardiovascular', a: ['sincope', 'vasovagal', 'hipotensao ortostatica', 'desmaio', 'lipotimia', 'disautonomia'] },
 
   // ---------------- Endócrino e Metabólico ----------------
   { id: 'dm2', nome: 'Diabetes mellitus', area: 'Endócrino e Metabólico', a: ['diabetes', '\\bdm\\s?[12]?\\b', 'pre-diabetes', 'hiperglicemia', 'hipoglicemia', 'cetoacidose'] },
@@ -60,7 +60,7 @@ export const CONDICOES_VOCAB = [
   // ---------------- Infecções e Parasitoses ----------------
   { id: 'iva-bacteriana', nome: 'Infecções de vias aéreas superiores', area: 'Infecções e Parasitoses', a: ['faringoamigdalite', 'amigdalite', 'otite', 'vias aereas superiores', 'faringite', 'febre reumatica'] },
   { id: 'pneumonia', nome: 'Pneumonia', area: 'Infecções e Parasitoses', a: ['pneumonia'] },
-  { id: 'itu', nome: 'Infecção urinária', area: 'Infecções e Parasitoses', a: ['infeccao urinaria', '\\bitu\\b', 'cistite', 'pielonefrite', 'infeccoes urinarias'] },
+  { id: 'itu', nome: 'Infecção urinária', area: 'Infecções e Parasitoses', a: ['infeccao urinaria', '\\bitu\\b', 'cistite', 'pielonefrite', 'infeccoes urinarias', 'bacteriuria'] },
   { id: 'pele-infeccao', nome: 'Infecções de pele e partes moles', area: 'Infecções e Parasitoses', a: ['impetigo', 'celulite', 'erisipela', 'infeccoes de pele', 'partes moles', 'furunculo'] },
   { id: 'parasitoses', nome: 'Parasitoses intestinais', area: 'Infecções e Parasitoses', a: ['parasitose', 'ascaridiase', 'enterobiase', 'oxiuriase', 'ancilostomiase', 'tricuriase', 'estrongiloidiase', 'giardiase', 'amebiase', 'verminose', 'teniase', 'helmint'] },
   { id: 'micoses', nome: 'Micoses e candidíase', area: 'Infecções e Parasitoses', a: ['micose', 'candidiase', 'tinea', 'dermatofitose', 'pitiriase', 'onicomicose', 'fungic', 'antifung'] },
@@ -79,6 +79,8 @@ export const CONDICOES_VOCAB = [
   { id: 'micoses-sistemicas', nome: 'Micoses sistêmicas', area: 'Infecções e Parasitoses', a: ['micoses sistemicas', 'criptococose', 'aspergilose'] },
   { id: 'otite-externa', nome: 'Otite externa aguda', area: 'Infecções e Parasitoses', a: ['otite externa', 'ouvido de nadador', 'dor de ouvido'] },
   { id: 'sinusite-bacteriana', nome: 'Rinossinusite bacteriana aguda', area: 'Infecções e Parasitoses', a: ['sinusite bacteriana', 'rinossinusite bacteriana', 'sinusite aguda'] },
+  { id: 'varicela', nome: 'Varicela e infecção primária por VZV', area: 'Infecções e Parasitoses', a: ['varicela', 'catapora', 'vzv', 'infeccao primaria por vzv'] },
+  { id: 'linfadenopatia', nome: 'Linfadenopatia periférica e adenomegalias benignas', area: 'Infecções e Parasitoses', a: ['linfadenopatia', 'adenomegalia', 'ganglio linfatico', 'linfonodomegalia', 'ingua'] },
 
   // ---------------- Gastrointestinal ----------------
   { id: 'drge-ulcera', nome: 'DRGE, gastrite e úlcera péptica', area: 'Gastrointestinal', a: ['drge', 'refluxo', 'ulcera', 'gastrite', 'dispepsia', 'pylori', 'lesao de mucosa', 'pirose', 'azia'] },
@@ -91,6 +93,8 @@ export const CONDICOES_VOCAB = [
   { id: 'hepatite-autoimune', nome: 'Hepatite autoimune e colangite biliar', area: 'Gastrointestinal', a: ['hepatite autoimune', 'colangite biliar'] },
   { id: 'esteatose-hepatica', nome: 'Doença hepática esteatótica (MASLD)', area: 'Gastrointestinal', a: ['esteatose', 'figado gorduroso', 'masld', 'nash', 'esteatoepatite'] },
   { id: 'hemorroidas', nome: 'Doença hemorroidária e fissura anal', area: 'Gastrointestinal', a: ['hemorroida', 'fissura anal', 'plicoma', 'trombose hemorroidaria'] },
+  { id: 'dispepsia-funcional', nome: 'Dispepsia funcional e epigastralgia', area: 'Gastrointestinal', a: ['dispepsia funcional', 'epigastralgia', 'empachamento', 'plenitude pos-prandial'] },
+  { id: 'doenca-celiaca', nome: 'Doença celíaca e enteropatia por glúten', area: 'Gastrointestinal', a: ['doenca celiaca', 'enteropatia por gluten', 'intolerancia a gluten', 'sensibilidade ao gluten', 'dermatite herpetiforme'] },
 
   // ---------------- Saúde Mental ----------------
   { id: 'depressao', nome: 'Depressão', area: 'Saúde Mental', a: ['depress'] },
@@ -102,6 +106,7 @@ export const CONDICOES_VOCAB = [
   { id: 'autismo', nome: 'Transtorno do espectro autista', area: 'Saúde Mental', a: ['autismo', '\\btea\\b'] },
   { id: 'tabagismo', nome: 'Tabagismo', area: 'Saúde Mental', a: ['tabagismo', 'nicotina'] },
   { id: 'dependencia-alcool', nome: 'Dependência de álcool e opioides', area: 'Saúde Mental', a: ['alcoolismo', 'dependencia de alcool', 'abstinencia', 'dependencia de opioide', 'intoxicacao por opioide'] },
+  { id: 'depressao-pos-parto', nome: 'Depressão pós-parto e transtornos puerperais', area: 'Saúde Mental', a: ['depressao pos-parto', 'depressao puerperal', 'transtorno puerperal', 'puerperio depressao'] },
 
   // ---------------- Neurologia ----------------
   { id: 'epilepsia', nome: 'Epilepsia e crises convulsivas', area: 'Neurologia', a: ['epilepsia', 'convuls', 'crise epileptica', 'estado de mal', 'crises tonico-clonicas'] },
@@ -117,10 +122,14 @@ export const CONDICOES_VOCAB = [
 
   // ---------------- Dor e Osteomuscular ----------------
   { id: 'dor-febre', nome: 'Dor e febre', area: 'Dor e Osteomuscular', a: ['analgesi', 'febre', 'antipiretic', 'antitermic', 'algic', 'dor leve', 'dor aguda', 'dor moderada', 'dores ', 'dor e febre', 'dor de cabeca', 'alivio da dor', 'dor pos-operatoria', 'colicas'] },
-  { id: 'osteoartrite-lombalgia', nome: 'Osteoartrite e lombalgia', area: 'Dor e Osteomuscular', a: ['osteoartrite', 'artrose', 'lombalgia', 'osteomuscular', 'musculoesquelet', 'espasmo muscular', 'contratura'] },
+  { id: 'osteoartrite-lombalgia', nome: 'Osteoartrite e lombalgia', area: 'Dor e Osteomuscular', a: ['osteoartrite', 'artrose', 'lombalgia', 'osteomuscular', 'musculoesquelet', 'espasmo muscular', 'contratura', 'cauda equina', 'lombociatalgia'] },
   { id: 'fibromialgia', nome: 'Fibromialgia', area: 'Dor e Osteomuscular', a: ['fibromialgia'] },
   { id: 'gota', nome: 'Gota e hiperuricemia', area: 'Dor e Osteomuscular', a: ['\\bgota\\b', 'hiperuricemia', 'crise de gota'] },
   { id: 'dor-cronica-opioide', nome: 'Dor crônica refratária e cuidados paliativos', area: 'Dor e Osteomuscular', a: ['dor cronica refrataria', 'cuidados paliativos', 'dor oncologica', 'dor intensa'] },
+  { id: 'tendinopatia-ombro', nome: 'Tendinopatia do manguito rotador e bursite subacromial', area: 'Dor e Osteomuscular', a: ['manguito rotador', 'tendinopatia de ombro', 'tendinopatia do ombro', 'bursite subacromial', 'dor no ombro', 'ombro doloroso'] },
+  { id: 'hernia-disco-ciatalgia', nome: 'Lombociatalgia e hérnia de disco lombar', area: 'Dor e Osteomuscular', a: ['lombociatalgia', 'hernia de disco', 'dor ciatica', 'ciatalgia', 'ciatico', 'radiculopatia lombar'] },
+  { id: 'fascite-plantar', nome: 'Fascite plantar e dor no retropé', area: 'Dor e Osteomuscular', a: ['fascite plantar', 'dor no calcanhar', 'esporao', 'dor no retrope', 'fasceite plantar'] },
+  { id: 'dtm-dor-orofacial', nome: 'Disfunção temporomandibular e dor orofacial', area: 'Dor e Osteomuscular', a: ['disfuncao temporomandibular', '\\bdtm\\b', 'dor orofacial', 'bruxismo', 'articulacao temporomandibular', '\\batm\\b'] },
 
   // ---------------- Reumatologia e Imunologia ----------------
   { id: 'artrite-reumatoide', nome: 'Artrite reumatoide e AIJ', area: 'Reumatologia e Imunologia', a: ['artrite reumatoide', 'artrite idiopatica'] },
@@ -155,5 +164,6 @@ export const CONDICOES_VOCAB = [
   { id: 'glaucoma', nome: 'Glaucoma e hipertensão ocular', area: 'Pele e Olhos', a: ['glaucoma', 'hipertensao ocular'] },
   { id: 'conjuntivite', nome: 'Conjuntivite e olho seco', area: 'Pele e Olhos', a: ['conjuntivite', 'olho seco', 'ceratoconjuntivite'] },
   { id: 'dermatoses-graves', nome: 'Dermatoses graves (psoríase, vitiligo, pênfigo...)', area: 'Pele e Olhos', a: ['vitiligo', 'penfigo', 'hidradenite', 'dermatite atopica grave', 'ictiose'] },
-  { id: 'dermatite-seborreica', nome: 'Dermatite seborreica', area: 'Pele e Olhos', a: ['dermatite seborreica', 'caspa', 'crosta lactea'] }
+  { id: 'dermatite-seborreica', nome: 'Dermatite seborreica', area: 'Pele e Olhos', a: ['dermatite seborreica', 'caspa', 'crosta lactea'] },
+  { id: 'estomatite-aftosa', nome: 'Estomatite aftosa recorrente e aftas orais', area: 'Pele e Olhos', a: ['estomatite aftosa', 'afta', 'aftas orais', 'aftose oral', 'ulceras aftosas'] }
 ];

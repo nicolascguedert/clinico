@@ -1,9 +1,25 @@
 // ============================================================================
-// REMUME TUBARÃO/SC — Relação Municipal de Medicamentos Essenciais (25/11/2026)
+// REMUME TUBARÃO/SC — Relação Municipal de Medicamentos Essenciais (Snapshot 25/11/2026)
 // Total: 162 itens (1–130 Gerais | 131–162 Controlados Portaria SVS/MS 344/98)
-// Chaves: n=item, d=denominação/apresentação, s=status, fp=Farmácia Popular,
+// Órgão Emissor: Secretaria Municipal de Saúde de Tubarão / Comissão de Farmácia e Terapêutica
+// Chaves: n=item, d=denominação/apresentação, s=status regulatório, fp=Farmácia Popular,
 //         pr=protocolo municipal, c=controlado (344/98)
 // ============================================================================
+
+export const METADADOS_REMUME_TUBARAO = {
+  titulo: 'Relação Municipal de Medicamentos Essenciais — Tubarão/SC',
+  orgao: 'Secretaria Municipal de Saúde de Tubarão / CFT',
+  versao: '2026.11',
+  dataPublicacao: '2026-11-25',
+  dataConferencia: '2026-12-10',
+  urlOficial: 'https://tubarao.sc.gov.br/saude/assistencia-farmaceutica/remume',
+  esfera: 'Municipal',
+  itensTotal: 162,
+  itensGerais: 130,
+  itensControlados344: 32,
+  notaEstoque: 'O status regulatório da REMUME reflete a pactuação municipal e não garante estoque físico em tempo real na farmácia da UBS.'
+};
+
 export const REMUME_TUBARAO = [
   {"n": 1, "d": "Acetato de Retinol (Vitamina A) 50.000UI/mL + Colecalciferol (Vitamina D) 10.000UI/mL Solução Oral", "s": "DISPONIVEL", "fp": false, "pr": false, "c": false},
   {"n": 2, "d": "Acetilcisteína 20 mg/mL – xarope", "s": "NOVO", "fp": false, "pr": false, "c": false},

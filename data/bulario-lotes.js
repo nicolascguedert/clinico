@@ -1,7 +1,7 @@
 /**
  * data/bulario-lotes.js
- * Fichas clínicas (bulas resumidas) adicionadas em lotes.
- * Lote 1: Analgesia e Anti-inflamatórios (Alopurinol, Codeína e Nimesulida).
+ * Fichas clínicas adicionadas em lotes (Lote 1: Alopurinol, Codeína e Nimesulida).
+ * Estrutura unificada com separação de posologia por indicação, precauções e frequências.
  */
 
 export const BULARIO_LOTES = [
@@ -14,15 +14,29 @@ export const BULARIO_LOTES = [
     forma: 'Comprimido',
     via: 'Oral',
     remumeN: 12,
+    doseMaxima: '800 mg/dia',
     indicacoes: [
       'Gota crônica tofácea ou com crises recorrentes (redução da uricemia e prevenção de crises)',
       'Litíase renal por ácido úrico (tratamento e prevenção de recorrência)',
       'Hiperuricemia secundária a hemopatias, quimioterapia ou lise tumoral'
     ],
     posologiaAdulto: 'Iniciar com 100 mg/dia por via oral, em dose única após uma refeição principal. Titular semanalmente em incrementos de 100 mg conforme níveis séricos de ácido úrico até atingir a meta (ácido úrico < 6,0 mg/dL ou < 5,0 mg/dL se gota tofácea). Dose média de manutenção: 200 a 300 mg/dia em dose única (máximo 800 mg/dia; doses acima de 300 mg devem ser fracionadas em 2 a 3 tomadas). REGRA DE OURO: Não iniciar durante a crise aguda de gota (iniciar 2 a 4 semanas após remissão completa, mantendo colchicina ou AINE profilático por 3 a 6 meses).',
+    posologiaPediatrica: null,
     posologiaPorIndicacao: [
-      { 'Gota crônica / Hiperuricemia': 'Inicial 100 mg/dia após refeição; titular a cada 2–4 semanas em 100 mg até meta de ácido úrico sérico < 6 mg/dL. Manutenção habitual: 200–300 mg/dia (máx. 800 mg/dia).' },
-      { 'Prevenção de litíase por ácido úrico': '100 a 300 mg/dia em dose única ou dividida, associado a hiperidratação (diurese diária mínima de 2 L) e alcalinização urinária quando indicada.' }
+      {
+        indicacao: 'Gota crônica / Hiperuricemia',
+        posologia: 'Inicial 100 mg/dia após refeição; titular a cada 2–4 semanas em 100 mg até meta de ácido úrico sérico < 6 mg/dL. Manutenção habitual: 200–300 mg/dia.',
+        doseMaxima: '800 mg/dia',
+        duracao: 'Uso contínuo',
+        fonte: 'PCDT Gota / SBR'
+      },
+      {
+        indicacao: 'Prevenção de litíase por ácido úrico',
+        posologia: '100 a 300 mg/dia em dose única ou dividida, associado a hiperidratação (diurese diária mínima de 2 L) e alcalinização urinária quando indicada.',
+        doseMaxima: '300 mg/dia',
+        duracao: 'Uso contínuo',
+        fonte: 'Diretriz de Nefrolitíase'
+      }
     ],
     ajusteRenalHepatico: 'ClCr 20–50 mL/min: 100–200 mg/dia; ClCr 10–20 mL/min: máx. 100 mg/dia; ClCr < 10 mL/min: 100 mg a cada 48–72h ou 50 mg/dia. Em hemodiálise: administrar dose imediatamente após cada sessão. Ajuste hepático: usar com cautela e monitorar transaminases periodicamente.',
     gestacaoLactacao: 'Categoria C. Usar na gravidez somente se o benefício justificar o risco potencial para o feto. Excretado no leite materno; cautela na lactação (avaliar suspensão do fármaco ou amamentação).',
@@ -42,7 +56,6 @@ export const BULARIO_LOTES = [
         'Exantema maculopapular eritematoso e pruriginoso leve (atenção: pode ser pródromo de reação grave)'
       ],
       comuns: [
-        'Precipitação de crises agudas de gota no início do tratamento por mobilização de depósitos teciduais de urato',
         'Náuseas, dispepsia e desconforto gastrointestinal',
         'Elevação transitória e assintomática de transaminases hepáticas (TGO/TGP)',
         'Diarreia e cefaleia'
@@ -52,6 +65,17 @@ export const BULARIO_LOTES = [
         'Síndrome de Stevens-Johnson (SJS) e Necrólise Epidérmica Tóxica (NET)',
         'Depressão medular: leucopenia grave, trombocitopenia e agranulocitose',
         'Vasculite necrotizante e hepatite colestática fulminante'
+      ]
+    ],
+    efeitosEsperadosMonitoramento: [
+      'Mobilização dos cristais teciduais de urato no início da terapia com alopurinol pode precipitar crises gotosas autolimitadas (manter profilaxia anti-inflamatória concomitante)'
+    ],
+    interacoes: {
+      documentadas: [
+        'Azatioprina e 6-mercaptopurina: inibição enzimática intensa requer redução da dose do imunossupressor para 25% da habitual'
+      ],
+      potenciais: [
+        'Aumento da meia-vida de cumarínicos; aumento de exantemas com aminopenicilinas'
       ]
     },
     orientacoesPaciente: [
@@ -79,15 +103,29 @@ export const BULARIO_LOTES = [
     forma: 'Comprimido',
     via: 'Oral',
     remumeN: 145,
+    doseMaxima: '240 mg/dia',
     indicacoes: [
       'Dor moderada aguda ou crônica (Degrau 2 da Escada Analgésica da OMS) refratária a analgésicos simples e AINEs',
       'Dor osteomuscular ou oncológica moderada em combinação sinérgica com paracetamol',
       'Tosse seca irritativa persistente e intratável em adultos (ação antitussígena central)'
     ],
     posologiaAdulto: '30 mg a cada 4 a 6 horas por via oral, conforme intensidade dolorosa. Se necessário, aumentar para 60 mg a cada 4 a 6 horas (dose máxima diária: 240 mg/dia). Em idosos ou debilitados, iniciar com 15 a 30 mg a cada 6 a 8 horas. Recomenda-se prescrever laxante profilático (ex.: lactulose) se o tratamento durar mais de 48 horas devido ao efeito constipante.',
+    posologiaPediatrica: null,
     posologiaPorIndicacao: [
-      { 'Dor de intensidade moderada (Degrau 2 OMS)': '30 mg a 60 mg a cada 4 a 6 horas VO conforme dor (máx. 240 mg/dia). Comumente associada ao Paracetamol 500 mg para efeito sinérgico.' },
-      { 'Tosse seca irritativa refratária': '15 mg a 30 mg a cada 6 a 8 horas VO (máx. 120 mg/dia para indicação antitussígena).' }
+      {
+        indicacao: 'Dor de intensidade moderada (Degrau 2 OMS)',
+        posologia: '30 mg a 60 mg a cada 4 a 6 horas VO conforme dor. Comumente associada ao Paracetamol 500 mg para efeito sinérgico.',
+        doseMaxima: '240 mg/dia',
+        duracao: 'Uso restrito ao período álgico agudo (reavaliar em 5 a 7 dias)',
+        fonte: 'Escada Analgésica da OMS'
+      },
+      {
+        indicacao: 'Tosse seca irritativa refratária',
+        posologia: '15 mg a 30 mg a cada 6 a 8 horas VO.',
+        doseMaxima: '120 mg/dia',
+        duracao: 'Até 3 a 5 dias',
+        fonte: 'FTN / RENAME'
+      }
     ],
     ajusteRenalHepatico: 'ClCr 10–50 mL/min: administrar 75% da dose padrão (intervalo de 6–8h); ClCr < 10 mL/min: administrar 50% da dose padrão (intervalo de 8–12h), monitorando sedação pelo risco de acúmulo de metabólitos ativos (morfina e codeína-6-glicuronídeo). Ajuste hepático: reduzir dose e aumentar intervalos; evitar em cirrose descompensada pelo risco de encefalopatia.',
     gestacaoLactacao: 'Categoria C (Categoria D se uso prolongado no 3º trimestre devido ao risco de síndrome de abstinência neonatal). Excretada no leite materno. CONTRAINDICADA durante a amamentação pelo risco de toxicidade grave/fatal por morfina no lactente caso a mãe seja metabolizadora ultrarrápida da CYP2D6.',
@@ -125,6 +163,17 @@ export const BULARIO_LOTES = [
         'Reações anafilactoides e broncoespasmo grave'
       ]
     },
+    efeitosEsperadosMonitoramento: [
+      'Sedação fisiológica inicial e lentidão psicomotora (orientar cuidado com quedas e acidentes)'
+    ],
+    interacoes: {
+      documentadas: [
+        'Sedativos, benzodiazepínicos e álcool: potencialização sinérgica grave de depressão respiratória'
+      ],
+      potenciais: [
+        'Inibidores da CYP2D6 podem reduzir a eficácia analgésica por bloqueio da bioativação'
+      ]
+    },
     orientacoesPaciente: [
       'Medicamento controlado: tome estritamente na dose e nos horários prescritos. Não aumente a dose por conta própria.',
       'Pode causar sonolência e reflexos lentos: evite dirigir veículos, operar maquinários ou realizar atividades perigosas durante o uso.',
@@ -150,6 +199,7 @@ export const BULARIO_LOTES = [
     forma: 'Comprimido',
     via: 'Oral',
     remumeN: 96,
+    doseMaxima: '200 mg/dia',
     indicacoes: [
       'Tratamento de curta duração (máximo 5 a 7 dias) de dor inflamatória aguda',
       'Exacerbações agudas de osteoartrite, lombalgias mecânicas e bursites/tendinites',
@@ -158,9 +208,22 @@ export const BULARIO_LOTES = [
       'Dismenorreia primária aguda'
     ],
     posologiaAdulto: '100 mg por via oral, de 12 em 12 horas, obrigatoriamente após as refeições. Dose máxima diária: 200 mg/dia. O tempo total de tratamento deve ser o menor possível para atingir o objetivo clínico, NUNCA ultrapassando 5 a 7 dias consecutivos, pelo risco bem estabelecido de hepatite medicamentosa aguda grave.',
+    posologiaPediatrica: null,
     posologiaPorIndicacao: [
-      { 'Dor inflamatória aguda / Odontalgia / Dismenorreia': '100 mg por via oral, de 12 em 12 horas, após as refeições, por 3 a 5 dias (máximo de 7 dias).' },
-      { 'Osteoartrite e lombalgia aguda': '100 mg por via oral, de 12 em 12 horas, por curto período (reavaliar e descontinuar tão logo haja alívio).' }
+      {
+        indicacao: 'Dor inflamatória aguda / Odontalgia / Dismenorreia',
+        posologia: '100 mg por via oral, de 12 em 12 horas, após as refeições.',
+        doseMaxima: '200 mg/dia',
+        duracao: '3 a 5 dias (máximo absoluto de 7 dias)',
+        fonte: 'Alertas ANVISA / Farmacovigilância'
+      },
+      {
+        indicacao: 'Osteoartrite e lombalgia aguda',
+        posologia: '100 mg por via oral, de 12 em 12 horas.',
+        doseMaxima: '200 mg/dia',
+        duracao: 'Curto período (suspender tão logo haja alívio)',
+        fonte: 'FTN / RENAME'
+      }
     ],
     ajusteRenalHepatico: 'ClCr 30–80 mL/min: não é necessário ajuste de dose, mas monitorar função renal e pressão arterial; ClCr < 30 mL/min: CONTRAINDICADA. Ajuste hepático: CONTRAINDICADA em qualquer grau de disfunção hepática ou em pacientes com histórico prévio de lesão hepática induzida por nimesulida.',
     gestacaoLactacao: 'Categoria C no 1º e 2º trimestres; Categoria D no 3º trimestre (CONTRAINDICADA no 3º trimestre devido ao risco de fechamento prematuro do canal arterial fetal, hipertensão pulmonar persistente neonatal, insuficiência renal fetal com oligo-hidrâmnio e atonia uterina pós-parto). Não recomendada durante a amamentação.',
@@ -196,6 +259,17 @@ export const BULARIO_LOTES = [
         'Lesão renal aguda (nefrite intersticial imunoalérgica e necrose papilar renal)',
         'Síndrome de Stevens-Johnson (SJS) e Necrólise Epidérmica Tóxica (NET)',
         'Broncoespasmo agudo e anafilaxia'
+      ]
+    },
+    efeitosEsperadosMonitoramento: [
+      'Desconforto gástrico leve pós-prandial (administrar sempre após as refeições para atenuar irritação direta)'
+    ],
+    interacoes: {
+      documentadas: [
+        'AINE + IECA/BRA + Diurético: precipitação de lesão renal aguda por hipoperfusão do glomérulo'
+      ],
+      potenciais: [
+        'Potencialização do risco de sangramento com antiagregantes e anticoagulantes'
       ]
     },
     orientacoesPaciente: [

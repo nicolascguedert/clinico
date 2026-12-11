@@ -20,6 +20,7 @@ export const CLASSES_PARTE_2 = [
     'Alergia grave a penicilina; mononucleose (rash com amoxicilina)',
     'Penicilina benzatina IM é o tratamento da sífilis e profilaxia da febre reumática. Alergia comprovada exige alternativa; muitos rótulos de alergia são falsos e podem ser investigados.',
     'Ampicilina, piperacilina, oxacilina'),
+
   c('cefalosporinas', 'Cefalosporinas', 'Antimicrobianos', ['cefalexina', 'ceftriaxona'],
     'Beta-lactâmicos que inibem a síntese da parede celular. 1ª geração (cefalexina): gram-positivos; 3ª geração (ceftriaxona): amplo espectro gram-negativo e boa penetração no SNC.',
     'Infecções de pele e partes moles; ITU (cefalexina); meningite, pneumonia grave, gonorreia e pielonefrite (ceftriaxona)',
@@ -27,6 +28,7 @@ export const CLASSES_PARTE_2 = [
     'Anafilaxia a beta-lactâmico; ceftriaxona em neonatos com hiperbilirrubinemia ou com cálcio IV',
     'Nenhuma cefalosporina cobre enterococo nem MRSA. Ceftriaxona IM é útil na gonorreia e quando não há acesso venoso.',
     'Cefazolina, cefuroxima, cefepima, ceftazidima'),
+
   c('macrolideos', 'Macrolídeos', 'Antimicrobianos', ['azitromicina'],
     'Ligam-se à subunidade 50S ribossomal e inibem a síntese proteica (bacteriostáticos). Boa penetração tecidual.',
     'Pneumonia atípica (Mycoplasma, Chlamydia, Legionella); coqueluche; clamídia e cancroide; alternativa em alergia à penicilina',
@@ -34,6 +36,7 @@ export const CLASSES_PARTE_2 = [
     'QT longo; uso com fármacos que prolongam o QT; hepatopatia grave',
     'Claritromicina e eritromicina inibem CYP3A4 (muitas interações); a azitromicina interage pouco.',
     'Claritromicina, eritromicina'),
+
   c('quinolonas', 'Fluoroquinolonas', 'Antimicrobianos', ['ciprofloxacino', 'levofloxacino'],
     'Inibem a DNA girase e a topoisomerase IV, bloqueando a replicação do DNA bacteriano: bactericidas e de amplo espectro. Levofloxacino tem boa cobertura respiratória.',
     'ITU complicada e pielonefrite; pneumonia (levofloxacino); infecções intra-abdominais (com metronidazol); diarreia invasiva; osteomielite',
@@ -41,18 +44,21 @@ export const CLASSES_PARTE_2 = [
     'Gestação e crianças (exceto sem alternativa); miastenia gravis; QT longo; cautela em idosos',
     'Quelam cátions (ferro, cálcio, antiácidos): separar as tomadas. Reservar para quando não há alternativa pelos riscos graves.',
     'Norfloxacino, moxifloxacino'),
+
   c('tetraciclinas', 'Tetraciclinas', 'Antimicrobianos', ['doxiciclina', 'tetraciclina'],
     'Ligam-se à subunidade 30S ribossomal, bloqueando a entrada do aminoacil-tRNA (bacteriostáticos). Ação também anti-inflamatória.',
     'Acne e rosácea; riquetsioses; cólera e leptospirose; clamídia; doença de Lyme; alternativa em pneumonia atípica',
     'Fotossensibilidade; esofagite e náuseas; manchas dentárias (< 8 anos); candidíase vaginal',
     'Gestação; crianças < 8 anos (exceto riquetsiose grave); hepatopatia grave',
     'Tomar em pé com água, longe de laticínios, ferro e antiácidos. Doxiciclina é a escolha na suspeita de febre maculosa (não esperar confirmação).'),
+
   c('lincosamidas', 'Lincosamidas', 'Antimicrobianos', ['clindamicina'],
     'Liga-se à subunidade 50S ribossomal (bacteriostático), com boa cobertura de anaeróbios e gram-positivos, incluindo MRSA comunitário.',
     'Infecções de pele e partes moles por MRSA; infecções por anaeróbios; abscessos dentários; alternativa em alergia a penicilina',
     'Colite pseudomembranosa por C. difficile (maior risco); diarreia; rash',
     'História de colite associada a antibiótico; hipersensibilidade',
     'Maior risco de C. difficile entre os antibióticos: sempre avaliar diarreia durante e após o uso.'),
+
   c('nitroimidazois', 'Nitroimidazólicos', 'Antimicrobianos', ['metronidazol', 'benzoilmetronidazol'],
     'Pró-drogas ativadas em ambientes anaeróbios: geram radicais que lesam o DNA de bactérias anaeróbias e protozoários.',
     'Vaginose bacteriana; tricomoníase; giardíase e amebíase; infecções por anaeróbios; colite por C. difficile leve; H. pylori (esquemas)',
@@ -60,18 +66,21 @@ export const CLASSES_PARTE_2 = [
     'Gestação no 1º trimestre (cautela); álcool; discrasias sanguíneas',
     'Evitar álcool durante e por 24–48 h após. Potencializa a varfarina.',
     'Tinidazol, secnidazol'),
+
   c('sulfonamidas', 'Sulfonamidas e associação com trimetoprima', 'Antimicrobianos', ['sulfametoxazol-trimetoprima', 'sulfadiazina'],
     'Bloqueio sequencial da síntese de folato bacteriano: sulfonamida (inibe di-hidropteroato sintase) + trimetoprima (inibe di-hidrofolato redutase).',
     'ITU não complicada; pneumocistose; toxoplasmose (sulfadiazina); infecções por MRSA comunitário; nocardiose',
     'Rash e Stevens-Johnson; hipercalemia; elevação da creatinina; anemia/leucopenia e hemólise em deficiência de G6PD; fotossensibilidade',
     'Alergia a sulfas; gestação no 1º trimestre (antagonismo ao folato) e termo; recém-nascidos e lactentes < 2 meses (risco de kernicterus); deficiência de G6PD; insuficiência renal grave',
     'Potencializa varfarina e causa hipercalemia com IECA/BRA/espironolactona. Hidratar bem para prevenir cristalúria.'),
+
   c('antissepticos-urinarios', 'Antissépticos urinários', 'Antimicrobianos', ['nitrofurantoina', 'fosfomicina'],
     'Nitrofurantoína: concentra-se na urina e danifica o DNA bacteriano. Fosfomicina: inibe a MurA, etapa inicial da síntese da parede celular.',
     'Cistite não complicada',
     'Nitrofurantoína: náuseas, neuropatia, fibrose pulmonar e hepatotoxicidade (uso prolongado); fosfomicina: diarreia',
     'Nitrofurantoína: ClCr < 30–45 mL/min, gestação a termo, deficiência de G6PD, pielonefrite; fosfomicina: hipersensibilidade',
     'Não tratam pielonefrite nem ITU de homem com acometimento prostático (não atingem níveis teciduais).'),
+
   c('aminoglicosideos', 'Aminoglicosídeos e polimixinas', 'Antimicrobianos', ['gentamicina', 'tobramicina', 'polimixina'],
     'Aminoglicosídeos ligam-se à subunidade 30S e causam erro de leitura (bactericidas, concentração-dependentes). Polimixinas rompem a membrana externa dos gram-negativos.',
     'Infecções graves por gram-negativos; sepse; pielonefrite grave; infecções oculares/tópicas; fibrose cística (tobramicina inalatória)',
@@ -79,6 +88,7 @@ export const CLASSES_PARTE_2 = [
     'Miastenia gravis; gestação (toxicidade vestibular fetal); associação com outros nefrotóxicos',
     'Ajuste obrigatório pelo Clearance de Creatinina (TFG). Dosar creatinina e níveis séricos quando disponíveis. Ineficazes contra bactérias anaeróbias.',
     'Amicacina, estreptomicina'),
+
   c('antifungicos', 'Antifúngicos azólicos e poliênicos', 'Antimicrobianos', ['fluconazol', 'cetoconazol', 'miconazol', 'nistatina'],
     'Azólicos inibem a 14-α-desmetilase, bloqueando a síntese de ergosterol da membrana fúngica. Nistatina (poliênico) liga-se ao ergosterol formando poros.',
     'Candidíase oral, vaginal e esofágica; criptococose (fluconazol); micoses cutâneas e ungueais; candidíase oral (nistatina)',
@@ -86,30 +96,35 @@ export const CLASSES_PARTE_2 = [
     'Gestação (fluconazol em doses altas); hepatopatia (cetoconazol sistêmico); uso com fármacos de QT longo',
     'Cetoconazol sistêmico tem risco hepático e supressão adrenal: uso restrito. Azólicos aumentam estatinas, varfarina e fenitoína.',
     'Itraconazol, anfotericina B, terbinafina'),
+
   c('antivirais', 'Antivirais', 'Antimicrobianos', ['aciclovir', 'oseltamivir'],
     'Aciclovir: análogo de guanosina ativado pela timidina-quinase viral que inibe a DNA polimerase do herpes. Oseltamivir: inibidor da neuraminidase do influenza.',
     'Herpes simples, varicela e herpes-zóster; encefalite herpética (IV); influenza (SRAG e risco)',
     'Aciclovir: náuseas, nefrotoxicidade (IV, cristalúria); oseltamivir: náuseas e vômitos',
     'Hipersensibilidade; ajuste na DRC',
     'Aciclovir é mais eficaz se iniciado nas primeiras 72 h do zóster ou nas 24 h da varicela. Hidratar para evitar cristalúria.'),
+
   c('anti-helminticos', 'Anti-helmínticos e antiparasitários', 'Antimicrobianos', ['albendazol', 'ivermectina', 'praziquantel', 'dietilcarbamazina', 'oxamniquina', 'teclozana', 'permetrina'],
     'Albendazol: inibe a polimerização da tubulina do parasita. Ivermectina: abre canais de cloreto glutamato-dependentes (paralisia). Praziquantel: aumenta o cálcio e causa paralisia espástica de trematódeos e cestoides. Permetrina: bloqueia canais de sódio do ácaro.',
     'Ascaridíase, ancilostomíase, giardíase, estrongiloidíase; esquistossomose e teníase (praziquantel); escabiose e pediculose (permetrina, ivermectina); filariose (dietilcarbamazina)',
     'Albendazol: epigastralgia, cefaleia, aumento de transaminases; ivermectina: prurido, tontura; permetrina: irritação cutânea',
     'Gestação (albendazol, ivermectina); ivermectina em < 15 kg ou < 5 anos; permetrina: lesões abertas extensas',
     'Em escabiose, tratar todos os contactantes e lavar roupas e roupas de cama; repetir em 7–14 dias.'),
+
   c('antimalaricos', 'Antimaláricos', 'Antimicrobianos', ['cloroquina', 'primaquina', 'artemeter', 'artesunato', 'tafenoquina', 'hidroxicloroquina'],
     'Cloroquina: acumula-se no vacúolo do parasita e impede a detoxificação do heme. Artemisininas: geram radicais livres após a clivagem da ponte endoperóxido. Primaquina/tafenoquina: ação em hipnozoítos hepáticos (cura radical do P. vivax).',
     'Malária por P. vivax (cloroquina + primaquina) e P. falciparum (derivados de artemisinina); hidroxicloroquina em lúpus e artrite reumatoide',
     'Náuseas; prurido (cloroquina); retinopatia (uso prolongado); hemólise em deficiência de G6PD (primaquina, tafenoquina); QT longo',
     'Deficiência de G6PD (primaquina, tafenoquina); gestação (primaquina); retinopatia prévia',
     'Testar G6PD antes de primaquina/tafenoquina. Malária grave: artesunato IV.'),
+
   c('antiprotozoarios', 'Antiprotozoários (Chagas, leishmaniose, toxoplasmose)', 'Antimicrobianos', ['benznidazol', 'nifurtimox', 'antimoniato', 'pentamidina', 'pirimetamina'],
     'Benznidazol/nifurtimox geram radicais e metabólitos tóxicos ao Trypanosoma cruzi. Antimoniais pentavalentes inibem o metabolismo energético da Leishmania. Pirimetamina inibe a di-hidrofolato redutase do protozoário.',
     'Doença de Chagas; leishmaniose; toxoplasmose (pirimetamina + sulfadiazina + ácido folínico); pneumocistose (pentamidina)',
     'Benznidazol: rash, neuropatia, depressão de medula; antimoniais: cardiotoxicidade (QT), pancreatite, nefrotoxicidade; pirimetamina: mielossupressão',
     'Gestação; cardiopatia grave (antimoniais); hepatopatia e nefropatia graves',
     'Tratamento em serviço de referência com monitorização de ECG e função renal/hepática.'),
+
   c('antissepticos', 'Antissépticos e desinfetantes', 'Antimicrobianos', ['clorexidina', 'hipoclorito', 'permanganato', 'peroxido', 'alcool-etilico'],
     'Atuam de forma inespecífica sobre membranas e proteínas microbianas: clorexidina (lesa a membrana), álcool (desnatura proteínas), hipoclorito e peróxido (oxidantes).',
     'Antissepsia de pele e mucosas; desinfecção; limpeza de feridas; higiene de mãos',
@@ -125,6 +140,7 @@ export const CLASSES_PARTE_2 = [
     'Uso com IMAO (≥ 14 dias de intervalo); uso com tramadol/linezolida (risco serotoninérgico); QT longo (citalopram)',
     'Fluoxetina inibe CYP2D6 (reduz ativação de tamoxifeno e codeína). Retirada gradual para evitar síndrome de descontinuação. Em < 25 anos, vigiar ideação suicida no início.',
     'Paroxetina, fluvoxamina'),
+
   c('triciclicos', 'Antidepressivos tricíclicos', 'Saúde Mental', ['amitriptilina', 'nortriptilina', 'imipramina', 'clomipramina'],
     'Bloqueiam a recaptação de noradrenalina e serotonina e têm ação anticolinérgica, anti-histamínica e antiadrenérgica (responsáveis pela maior parte dos efeitos adversos).',
     'Dor neuropática; profilaxia de enxaqueca; depressão; TOC (clomipramina); enurese (imipramina); insônia em baixa dose',
@@ -132,6 +148,7 @@ export const CLASSES_PARTE_2 = [
     'Infarto recente; arritmias; glaucoma de ângulo fechado; HPB; uso com IMAO; idosos (Beers)',
     'Em superdose o ECG mostra QRS alargado: bicarbonato de sódio é o tratamento. Evitar em idosos.',
     'Doxepina'),
+
   c('antidepressivos-outros', 'Outros antidepressivos e antitabágicos', 'Saúde Mental', ['bupropiona', 'nicotina'],
     'Bupropiona: inibe a recaptação de dopamina e noradrenalina. Nicotina (TRN): fornece nicotina sem os demais componentes do tabaco, aliviando a abstinência.',
     'Depressão; cessação do tabagismo (bupropiona e reposição de nicotina); prevenção de episódios sazonais',
@@ -139,12 +156,14 @@ export const CLASSES_PARTE_2 = [
     'Bupropiona: convulsões, bulimia/anorexia, abstinência alcoólica; nicotina: arritmia instável',
     'Combinar adesivo + goma/pastilha aumenta a taxa de sucesso na cessação do tabagismo.',
     'Vareniclina, venlafaxina, mirtazapina'),
+
   c('benzodiazepinicos', 'Benzodiazepínicos', 'Saúde Mental', ['diazepam', 'clonazepam', 'lorazepam', 'midazolam', 'clobazam'],
     'Moduladores alostéricos positivos do receptor GABA-A: aumentam a frequência de abertura do canal de cloreto, com efeito ansiolítico, sedativo, anticonvulsivante e miorrelaxante.',
     'Crise convulsiva e estado de mal (diazepam, midazolam, lorazepam); ansiedade e pânico de curto prazo; abstinência alcoólica; sedação; insônia (curto prazo)',
     'Sonolência; amnésia; quedas e fraturas em idosos; dependência e tolerância; depressão respiratória (associados a opioides/álcool)',
     'Insuficiência respiratória grave; apneia do sono; miastenia gravis; abuso de substâncias (cautela); gestação (cautela)',
     'Antídoto: flumazenil (cuidado em dependentes: pode precipitar convulsões). Retirada gradual após uso prolongado. Classe controlada (Portaria 344).'),
+
   c('antipsicoticos-tipicos', 'Antipsicóticos típicos', 'Saúde Mental', ['haloperidol', 'clorpromazina', 'levomepromazina'],
     'Bloqueiam receptores D2 de dopamina, com alta incidência de efeitos extrapiramidais; clorpromazina e levomepromazina também bloqueiam receptores muscarínicos, α1 e H1 (sedação).',
     'Esquizofrenia e psicoses; agitação psicomotora; mania; delirium; náuseas e vômitos; soluços',
@@ -152,6 +171,7 @@ export const CLASSES_PARTE_2 = [
     'Parkinson; coma; QT longo; demência em idosos (aumento de mortalidade); glaucoma de ângulo fechado (fenotiazínicos)',
     'Distonia aguda: biperideno ou difenidramina. Febre + rigidez + rebaixamento = síndrome neuroléptica maligna (suspender e tratar em UTI).',
     'Flufenazina, pimozida'),
+
   c('antipsicoticos-atipicos', 'Antipsicóticos atípicos', 'Saúde Mental', ['risperidona', 'olanzapina', 'quetiapina', 'ziprasidona', 'clozapina'],
     'Bloqueiam receptores D2 e 5-HT2A (menos efeitos extrapiramidais). Clozapina tem baixa afinidade D2 e é a mais eficaz em esquizofrenia refratária.',
     'Esquizofrenia; transtorno bipolar (mania e manutenção); agitação; adjuvantes em depressão resistente; (clozapina) refratariedade e risco de suicídio',
@@ -159,12 +179,14 @@ export const CLASSES_PARTE_2 = [
     'Clozapina: neutropenia, mielossupressão; demência em idosos (alerta de mortalidade); QT longo',
     'Monitorar peso, glicemia e perfil lipídico. A clozapina exige hemograma seriado (semanal nas primeiras 18 semanas).',
     'Aripiprazol, paliperidona'),
+
   c('litio-estabilizadores', 'Lítio e estabilizadores de humor', 'Saúde Mental', ['carbonato-de-litio', 'acido-valproico', 'carbamazepina', 'lamotrigina'],
     'Lítio: interfere em segundos mensageiros (inositol, GSK-3) e estabiliza o humor. Valproato, carbamazepina e lamotrigina: bloqueiam canais de sódio e modulam GABA/glutamato.',
     'Transtorno bipolar (mania e profilaxia); depressão bipolar (lamotrigina); epilepsia (valproato, carbamazepina, lamotrigina)',
     'Lítio: tremor, poliúria, hipotireoidismo, intoxicação; valproato: hepatotoxicidade, pancreatite, teratogenicidade, ganho de peso; carbamazepina: hiponatremia, SJS, indução enzimática; lamotrigina: rash grave (SJS)',
     'Lítio: DRC e desidratação; valproato: hepatopatia e gestação; carbamazepina: bloqueio AV e porfiria; lamotrigina: titulação lenta (risco de rash)',
     'Lítio tem janela estreita: dosar litemia. AINE, tiazídico e IECA/BRA aumentam a litemia. Valproato é contraindicado em mulheres em idade fértil sem contracepção (defeitos do tubo neural).'),
+
   c('anticonvulsivantes', 'Anticonvulsivantes', 'Neurologia', ['fenitoina', 'fenobarbital', 'primidona', 'carbamazepina', 'acido-valproico', 'lamotrigina', 'levetiracetam', 'topiramato', 'etossuximida', 'vigabatrina', 'clobazam', 'canabidiol'],
     'Reduzem a excitabilidade neuronal por bloqueio de canais de sódio (fenitoína, carbamazepina, lamotrigina), potencialização do GABA (fenobarbital, benzodiazepínicos, vigabatrina), bloqueio de canais de cálcio tipo T (etossuximida) ou ligação à proteína SV2A (levetiracetam).',
     'Epilepsia focal e generalizada; estado de mal epiléptico; neuralgia do trigêmeo (carbamazepina); profilaxia de enxaqueca (topiramato, valproato)',
@@ -172,24 +194,29 @@ export const CLASSES_PARTE_2 = [
     'Específicas de cada fármaco; valproato em gestação e hepatopatia; carbamazepina em BAV',
     'Ausência típica: etossuximida ou valproato. Indutores enzimáticos reduzem a eficácia de anticoncepcionais, varfarina e DOACs. Nunca suspender abruptamente.',
     'Oxcarbazepina, lacosamida, gabapentina'),
+
   c('gabapentinoides', 'Gabapentinoides', 'Neurologia', ['gabapentina', 'pregabalina'],
     'Ligam-se à subunidade α2δ dos canais de cálcio voltagem-dependentes pré-sinápticos, reduzindo a liberação de neurotransmissores excitatórios.',
     'Dor neuropática (neuropatia diabética, neuralgia pós-herpética); fibromialgia; epilepsia focal (adjuvante); ansiedade (pregabalina)',
     'Sonolência; tontura; edema periférico; ganho de peso; visão turva; euforia e potencial de abuso',
     'Ajustar na DRC; cautela com opioides e depressores do SNC (depressão respiratória)',
     'Ajustar a dose pela função renal. A associação com opioides aumenta o risco de depressão respiratória.'),
+
   c('antiparkinsonianos', 'Antiparkinsonianos', 'Neurologia', ['levodopa-benserazida', 'pramipexol', 'rasagilina', 'selegilina', 'entacapona', 'amantadina', 'biperideno', 'triexifenidil', 'bromocriptina'],
     'Repõem ou potencializam a dopamina estriatal: levodopa (precursor), agonistas dopaminérgicos (pramipexol, bromocriptina), inibidores de MAO-B (selegilina, rasagilina), inibidores de COMT (entacapona), amantadina (libera dopamina/antagonismo NMDA); biperideno e triexifenidil são anticolinérgicos.',
     'Doença de Parkinson; parkinsonismo por neurolépticos (anticolinérgicos); síndrome das pernas inquietas (pramipexol)',
     'Náuseas, hipotensão ortostática; discinesias e flutuações motoras (levodopa); alucinações; sonolência súbita e compulsões (agonistas); anticolinérgicos: confusão, boca seca, retenção urinária',
     'Glaucoma de ângulo fechado (levodopa e anticolinérgicos); psicose ativa; IMAO não seletivo com levodopa',
     'Proteína da dieta compete com levodopa na absorção. Evitar anticolinérgicos em idosos (Beers). Não suspender levodopa de repente (síndrome neuroléptica-símile).'),
+
   c('anticolinesterasicos', 'Anticolinesterásicos e memantina', 'Neurologia', ['donepezila', 'rivastigmina', 'galantamina', 'memantina', 'piridostigmina'],
     'Inibem a acetilcolinesterase, aumentando a acetilcolina sináptica (benefício cognitivo na demência e força na miastenia). Memantina antagoniza o receptor NMDA, reduzindo a excitotoxicidade.',
     'Doença de Alzheimer leve a moderada (inibidores) e moderada a grave (memantina); miastenia gravis (piridostigmina)',
     'Náuseas, vômitos e anorexia; bradicardia e síncope; cólicas; sialorreia; tontura',
     'Bradicardia e bloqueio AV; asma grave; úlcera péptica (cautela); obstrução intestinal ou urinária',
     'Benefício modesto (retardam a progressão); reavaliar o ganho cognitivo e funcional. Anticolinérgicos antagonizam seu efeito.'),
+
+  /* ===================== DOR E INFLAMAÇÃO ===================== */
   c('opioides', 'Opioides', 'Dor', ['morfina', 'codeina', 'metadona', 'naloxona'],
     'Agonistas de receptores μ (e outros) no SNC e na medula: reduzem a transmissão e a percepção da dor. Naloxona é antagonista competitivo (antídoto).',
     'Dor moderada a intensa; dor oncológica e paliativa; dispneia refratária (morfina); tosse (codeína); dependência de opioides (metadona); reversão de intoxicação (naloxona)',
@@ -197,12 +224,14 @@ export const CLASSES_PARTE_2 = [
     'Insuficiência respiratória; íleo paralítico; traumatismo craniano com hipertensão intracraniana; codeína < 12 anos',
     'Prescrever laxante junto desde o início. Intoxicação: tríade de rebaixamento, miose e bradipneia — naloxona. Classe controlada (Portaria 344).',
     'Tramadol, oxicodona, fentanil'),
+
   c('analgesicos-simples', 'Analgésicos e antitérmicos simples', 'Dor', ['paracetamol', 'dipirona'],
     'Paracetamol: inibe a COX no SNC (ação central), com pouco efeito anti-inflamatório periférico. Dipirona: analgésico e antitérmico potente, com efeito espasmolítico.',
     'Dor leve a moderada; febre',
     'Paracetamol: hepatotoxicidade em superdose; dipirona: hipotensão (IV), agranulocitose (rara), reação anafilática',
     'Paracetamol: hepatopatia grave; dipirona: porfiria, deficiência de G6PD, história de agranulocitose',
     'Superdose de paracetamol: acetilcisteína. Limite diário do paracetamol é menor em desnutridos e etilistas. Dipirona não é aprovada em alguns países, mas é amplamente usada no Brasil.'),
+
   c('aines', 'Anti-inflamatórios não esteroidais (AINEs)', 'Dor', ['ibuprofeno', 'naproxeno', 'nimesulida'],
     'Inibem as ciclo-oxigenases (COX-1 e COX-2), reduzindo prostaglandinas: efeito analgésico, anti-inflamatório e antitérmico.',
     'Dor musculoesquelética e dismenorreia; artrites e gota aguda; febre; cólica renal',
@@ -210,6 +239,7 @@ export const CLASSES_PARTE_2 = [
     'Úlcera péptica ativa; sangramento gastrointestinal; DRC avançada; insuficiência cardíaca; 3º trimestre da gestação (fechamento prematuro do ducto arterioso e oligoidrâmnio); asma sensível a AAS; suspeita de dengue ou arboviroses',
     '"Triple whammy": AINE + IECA/BRA + diurético → precipita lesão renal aguda hemodinâmica. Usar a menor dose eficaz pelo menor tempo possível e proteger mucosa gástrica em risco.',
     'Diclofenaco, cetoprofeno, meloxicam, celecoxibe'),
+
   c('relaxantes-musculares', 'Relaxantes musculares', 'Dor', ['ciclobenzaprina'],
     'Ciclobenzaprina: estruturalmente ligada aos tricíclicos, reduz o tônus muscular esquelético por ação central no tronco encefálico.',
     'Espasmo muscular agudo associado a dor lombar ou cervical (curto prazo)',
@@ -217,6 +247,7 @@ export const CLASSES_PARTE_2 = [
     'Arritmias; IAM recente; hipertireoidismo; uso com IMAO; idosos (Beers)',
     'Uso restrito a poucos dias. Evita-se em idosos pelo efeito anticolinérgico.',
     'Carisoprodol, orfenadrina'),
+
   c('anestesicos-locais', 'Anestésicos locais', 'Anestesia', ['lidocaina', 'bupivacaina', 'prilocaina'],
     'Bloqueiam canais de sódio voltagem-dependentes na fibra nervosa, impedindo a condução do impulso e a transmissão da dor.',
     'Anestesia local e regional; bloqueios nervosos; antiarrítmico (lidocaína IV); dor neuropática tópica',
@@ -224,12 +255,15 @@ export const CLASSES_PARTE_2 = [
     'Bupivacaína IV (cardiotoxicidade); alergia a amidas; bloqueio AV (lidocaína)',
     'Na intoxicação grave por bupivacaína, a emulsão lipídica IV é o antídoto.',
     'Ropivacaína, articaína'),
+
+  /* ===================== ESCLEROSE MÚLTIPLA E DOENÇAS RARAS ===================== */
   c('esclerose-multipla-dmt', 'Imunomoduladores na esclerose múltipla', 'Neurologia', ['betainterferona', 'glatiramer', 'fingolimode', 'teriflunomida', 'dimetila', 'natalizumabe', 'alentuzumabe', 'cladribina'],
     'Reduzem a atividade inflamatória autoimune no SNC por mecanismos distintos: modulação de citocinas (interferona), sequestro de linfócitos (fingolimode, natalizumabe), depleção linfocitária (alentuzumabe, cladribina) ou inibição da proliferação (teriflunomida).',
     'Esclerose múltipla remitente-recorrente (modificam a doença); diminuem surtos e novas lesões na ressonância',
     'Sintomas gripais (interferonas); infecções; leucoencefalopatia multifocal progressiva (natalizumabe); bradicardia (fingolimode); hepatotoxicidade; doenças autoimunes secundárias (alentuzumabe)',
     'Gestação (maioria); infecções ativas; imunodeficiência',
     'Prescritos por neurologista, com monitorização de infecção, hemograma e função hepática. Surtos agudos: pulsoterapia com metilprednisolona.'),
+
   c('neuromusculares-raras', 'Doenças neuromusculares raras', 'Neurologia', ['riluzol', 'nusinersena', 'risdiplam', 'onasemnogeno'],
     'Riluzol reduz a liberação de glutamato. Nusinersena e risdiplam modificam o splicing do gene SMN2; onasemnogeno é terapia gênica que repõe o SMN1.',
     'Esclerose lateral amiotrófica (riluzol); atrofia muscular espinhal (nusinersena, risdiplam, onasemnogeno)',
@@ -244,24 +278,28 @@ export const CLASSES_PARTE_2 = [
     'Mielossupressão; hepatotoxicidade; infecções; metotrexato: mucosite, pneumonite, teratogenicidade; hidroxicloroquina: retinopatia; ciclofosfamida: cistite hemorrágica e infertilidade',
     'Gestação (metotrexato, leflunomida, micofenolato); infecção ativa; hepatopatia; imunodeficiência',
     'Metotrexato semanal (e não diário) com ácido fólico; erro de posologia pode ser fatal. Pedir hemograma, TGO/TGP e creatinina regularmente. Hidroxicloroquina exige avaliação oftalmológica periódica.'),
+
   c('inibidores-calcineurina', 'Inibidores de calcineurina e de mTOR', 'Reumatologia e Imunologia', ['ciclosporina', 'tacrolimo', 'sirolimo', 'everolimo'],
     'Ciclosporina e tacrolimo bloqueiam a calcineurina e a ativação de linfócitos T (IL-2). Sirolimo e everolimo inibem mTOR, impedindo a proliferação de linfócitos.',
     'Prevenção de rejeição em transplantes; psoríase grave; dermatite atópica grave; nefrite lúpica; síndrome nefrótica',
     'Nefrotoxicidade; hipertensão; tremor; hiperglicemia (tacrolimo); hiperlipidemia; hirsutismo e hiperplasia gengival (ciclosporina); infecções',
     'Infecção ativa; neoplasia (relativa); muitas interações medicamentosas',
     'Níveis séricos devem ser monitorados. Inibidores/indutores de CYP3A4 alteram muito a exposição (macrolídeos, azólicos, rifampicina, suco de toranja).'),
+
   c('anti-tnf', 'Anti-TNF', 'Reumatologia e Imunologia', ['adalimumabe', 'etanercepte', 'infliximabe', 'certolizumabe', 'golimumabe'],
     'Anticorpos ou proteínas de fusão que neutralizam o fator de necrose tumoral alfa (TNF-α), citocina central na inflamação articular, intestinal e cutânea.',
     'Artrite reumatoide; espondiloartrites; artrite psoriásica; doença de Crohn e retocolite; psoríase',
     'Infecções graves, incluindo reativação de tuberculose; reações de infusão; indução de autoanticorpos; piora de IC; desmielinização',
     'Infecção ativa; tuberculose latente não tratada; IC grave; esclerose múltipla',
     'Antes de iniciar, triagem de tuberculose latente e hepatite B. Evitar vacinas de vírus vivo.'),
+
   c('biologicos-outros', 'Outros imunobiológicos e inibidores de JAK', 'Reumatologia e Imunologia', ['tocilizumabe', 'abatacepte', 'rituximabe', 'secuquinumabe', 'ustequinumabe', 'risanquizumabe', 'vedolizumabe', 'tofacitinibe', 'baricitinibe', 'upadacitinibe'],
     'Alvos específicos: IL-6 (tocilizumabe), coestimulação de células T (abatacepte), CD20 de linfócitos B (rituximabe), IL-17 (secuquinumabe), IL-12/23 e IL-23 (ustequinumabe, risanquizumabe), integrina α4β7 (vedolizumabe) e a via JAK-STAT (inibidores de JAK).',
     'Artrite reumatoide refratária; psoríase; doença inflamatória intestinal; vasculites; linfomas (rituximabe)',
     'Infecções; reações de infusão; citopenias; JAK: eventos tromboembólicos e cardiovasculares, herpes-zóster',
     'Infecção ativa; JAK: risco cardiovascular e trombótico elevado (cautela)',
     'Uso em serviço especializado (CEAF). Vacinar antes de iniciar, se possível.'),
+
   c('antigotosos', 'Hipouricemiantes', 'Reumatologia e Imunologia', ['alopurinol'],
     'Inibe a xantina oxidase, reduzindo a produção de ácido úrico.',
     'Profilaxia de crises de gota; hiperuricemia; nefrolitíase por urato; síndrome de lise tumoral',
@@ -277,18 +315,21 @@ export const CLASSES_PARTE_2 = [
     'Hiperemia ocular e escurecimento da íris e cílios (prostaglandinas); broncoespasmo e bradicardia (timolol); alergia e sonolência (brimonidina); acetazolamida: parestesia, acidose, litíase',
     'Timolol: asma, DPOC, bradicardia, BAV; análogos de prostaglandina: cautela em uveíte; acetazolamida: alergia a sulfas',
     'Prostaglandinas, 1× à noite, são 1ª linha. Comprimir o canto interno do olho após o colírio reduz a absorção sistêmica.'),
+
   c('lubrificantes-oculares', 'Lágrimas artificiais', 'Oftalmologia', ['hipromelose'],
     'Polímeros hidrofílicos que lubrificam e estabilizam o filme lacrimal.',
     'Olho seco; irritação ocular; proteção da córnea',
     'Visão turva transitória; irritação leve',
     'Hipersensibilidade a conservantes',
     'Em uso frequente, preferir fórmulas sem conservante.'),
+
   c('retinoides', 'Retinoides sistêmicos', 'Dermatologia', ['acitretina', 'isotretinoina'],
     'Derivados da vitamina A que regulam a transcrição gênica (receptores RAR/RXR): normalizam a diferenciação epidérmica e reduzem a produção sebácea.',
     'Acne grave ou resistente (isotretinoína); psoríase pustulosa e ictioses (acitretina)',
     'Ressecamento de pele e mucosas; queilite; elevação de lipídios e transaminases; alterações de humor; teratogenicidade grave',
     'Gestação (absoluta) e mulheres sem contracepção; hepatopatia; hipertrigliceridemia grave; uso com tetraciclinas',
     'Exigem exclusão de gestação antes e durante o tratamento, com contracepção rigorosa. Acitretina: evitar gestação por 3 anos após suspender.'),
+
   c('dermatologicos-topicos', 'Dermatológicos tópicos', 'Dermatologia', ['clobetasol', 'calcipotriol', 'mupirocina', 'imiquimode', 'podofilina', 'podofilotoxina', 'alcatrao', 'salicilico', 'pasta'],
     'Corticoides tópicos reduzem a inflamação (clobetasol é de altíssima potência); calcipotriol (análogo da vitamina D) regula a proliferação epidérmica; mupirocina é antibiótico tópico; imiquimode estimula resposta imune; podofilina e ácido salicílico são queratolíticos.',
     'Dermatoses inflamatórias; psoríase em placas; impetigo; verrugas anogenitais e ceratoses; dermatite seborreica',
@@ -303,18 +344,21 @@ export const CLASSES_PARTE_2 = [
     'Eritropoetina: hipertensão e trombose; filgrastim: dor óssea; quelantes: nefro e hepatotoxicidade; hidroxiureia: mielossupressão e teratogenicidade',
     'Hipertensão não controlada (eritropoetina); gestação (hidroxiureia)',
     'Ferro, B12 e folato devem estar repletos antes de eritropoetina. Hidroxiureia é a base do tratamento da anemia falciforme.'),
+
   c('hemostaticos-hemofilia', 'Hemostáticos e fatores de coagulação', 'Hematologia', ['emicizumabe', 'fator', 'complexo', 'fibrinogenio', 'eculizumabe', 'ravulizumabe', 'protamina', 'imunoglobulina'],
     'Reposição de fatores de coagulação ou mimetismo do fator VIII (emicizumabe). Eculizumabe e ravulizumabe bloqueiam C5 do complemento. Protamina neutraliza a heparina. Imunoglobulina fornece anticorpos e modula a imunidade.',
     'Hemofilias e doença de von Willebrand; hemoglobinúria paroxística noturna; reversão de heparina; imunodeficiências; PTI e Guillain-Barré',
     'Reações de infusão; formação de inibidores; trombose; infecções meningocócicas (inibidores de C5)',
     'Hipersensibilidade; vacinar contra meningococo antes de inibidores de C5',
     'Protamina deve ser infundida lentamente (hipotensão e anafilaxia).'),
+
   c('quelantes-fosfato', 'Quelantes de fosfato e cobre', 'Renal', ['sevelamer', 'trientina'],
     'Sevelamer liga-se ao fosfato no intestino, reduzindo sua absorção; trientina quela o cobre.',
     'Hiperfosfatemia da DRC; doença de Wilson (trientina)',
     'Náuseas, constipação e distensão abdominal; deficiência de cobre (trientina)',
     'Obstrução intestinal; hipofosfatemia',
     'Tomar junto às refeições (sevelamer).'),
+
   c('reposicao-enzimatica', 'Terapias de reposição enzimática e doenças raras', 'Doenças raras', ['alfa-agalsidase', 'alfagalsidase', 'beta-agalsidase', 'alfa-alglicosidade', 'alfa-alglicosidase', 'alfacerliponase', 'alfaelosulfase', 'alfataliglicerase', 'alfavelaglicerase', 'alfavestronidase', 'galsulfase', 'idursulfase', 'imiglucerase', 'laronidase', 'miglustate', 'sapropterina', 'burosumabe', 'tafamidis', 'ivacaftor', 'elexacaftor'],
     'Repõem enzimas lisossômicas deficientes (Fabry, Pompe, Gaucher, mucopolissacaridoses), reduzem o substrato acumulado (miglustate) ou corrigem proteínas defeituosas (moduladores de CFTR, tafamidis).',
     'Doença de Fabry; doença de Pompe; doença de Gaucher; mucopolissacaridoses; fenilcetonúria (sapropterina); fibrose cística; amiloidose por transtirretina',

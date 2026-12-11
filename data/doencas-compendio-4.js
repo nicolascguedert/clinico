@@ -208,7 +208,6 @@ export const COMPENDIO_PARTE_4 = [
     'Radiculopatia compressiva, dor miofascial, osteoartrite de coluna e outras polineuropatias periféricas assimétricas.',
     'A vacinação contra varicela-zóster e o início do antiviral em menos de 72 horas da erupção cutânea são as principais armas preventivas.'),
 
-  // ---------------- Novas Doenças Cadastradas (Sessão 7) ----------------
   d('dispepsia-funcional', 'Dispepsia funcional e epigastralgia', 'Gastrointestinal',
     'Desconforto epigástrico persistente (dor em queimação, plenitude pós-prandial ou saciedade precoce) sem alteração orgânica ou estrutural identificável à endoscopia.',
     'Dor epigástrica em queimação não irradiada, empachamento pós-prandial precoce, eructações e náuseas leves; ausência de perda ponderal ou hemorragia digestiva.',
@@ -273,7 +272,7 @@ export const COMPENDIO_PARTE_4 = [
     'Pródromos autonômicos floridos (tontura, escurecimento visual, palidez, sudorese fria, náuseas e bocejos) seguidos de perda breve da consciência com recuperação espontânea integral.',
     'Eletrocardiograma de repouso obrigatório para afastar arritmias; manobra de hipotensão ortostática (queda de PA sistólica ≥ 20 mmHg ou diastólica ≥ 10 mmHg após 3 minutos em ortostase).',
     [['eletrolitos-fluidos', 'Hidratação vigorosa com água e suporte hidroeletrolítico abundante reduzem a susceptibilidade reflexa.'],
-     ['vasculares-outros', 'Fludrocortisona atua como expansor plasmático em casos selecionados de disautonomia postural grave.']],
+     ['corticoides-sistemicos', 'Fludrocortisona atua como expansor plasmático por ação mineralocorticoide em casos selecionados de disautonomia postural grave.']],
     'Síncope cardiogênica arrítmica ou estrutural (valvopatia aórtica), crise epiléptica atônica, acidente isquêmico transitório e hipoglicemia.',
     'Síncope durante esforço físico, ausência de pródromos, história familiar de morte súbita ou ECG alterado apontam para etiologia cardíaca de alto risco e demandam investigação hospitalar.'),
 

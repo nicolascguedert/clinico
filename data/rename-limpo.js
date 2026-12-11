@@ -1,6 +1,7 @@
 /**
  * data/rename-limpo.js
  * RENAME 2024 com a correção das linhas que vieram corrompidas da extração do PDF.
+ * Inclui normalizador multifatorial e metadados oficiais (v2.0.0 - Sessão 13)
  *
  * Problemas corrigidos (20 de 748 linhas):
  *  - nome partido no ponto/vírgula ("10." + "000.000 UI" = Interferona alfa 2b 10.000.000 UI);
@@ -11,7 +12,8 @@
  * O arquivo original (rename-2024.js) não é alterado. Todo o app consome este módulo.
  */
 
-import { RENAME_2024 } from './rename-2024.js';
+import { RENAME_2024, METADADOS_RENAME_2024 } from './rename-2024.js';
+import { STATUS_RASTREAMENTO } from './metadados-listas.js';
 
 const INTERFERONAS = {
   L03AB05: 'Interferona alfa 2b',
@@ -27,7 +29,13 @@ export function corrigirLinhaRename(linha) {
   const d = String(linha.d || '').trim();
   const f = String(linha.f || '').trim();
   const a = limparCodigoAtc(linha.a);
-  const base = { ...linha, a };
+  const base = {
+    ...linha,
+    a,
+    statusRastreamento: STATUS_RASTREAMENTO.OFICIAL_RASTREADO,
+    fonteOficial: METADADOS_RENAME_2024.nomeCurto,
+    dataConferencia: METADADOS_RENAME_2024.dataConferencia
+  };
 
   // nome ausente: só o código ATC
   if (/^[A-Z]\d{2}[A-Z]{2}\d{2}$/.test(d) && a === 'A12CC02') {

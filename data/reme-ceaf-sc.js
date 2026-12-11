@@ -1,8 +1,25 @@
 // ============================================================================
 // REME / CEAF-SC (DIAF/SES-SC — Novembro/2026)
 // Total: 296 apresentações do Componente Especializado e Protocolos Estaduais
-// Chaves: id, d=medicamento/apresentação, c=array CID-10, p=PCDT/Protocolo, s=status
+// Órgão Emissor: Diretoria de Assistência Farmacêutica (DIAF) / Secretaria de Estado da Saúde de SC
+// Chaves: id, d=medicamento/apresentação, c=array CID-10, p=PCDT/Protocolo, s=status regulatório
 // ============================================================================
+
+export const METADADOS_REME_CEAF_SC = {
+  titulo: 'Componente Especializado da Assistência Farmacêutica de Santa Catarina (CEAF/SC)',
+  orgao: 'Secretaria de Estado da Saúde de Santa Catarina (SES-SC / DIAF)',
+  versao: '2026.11',
+  atoNormativo: 'Portaria SES/SC nº 890/2026 — Protocolos Clínicos e Elenco de Alto Custo Estadual',
+  dataPublicacao: '2026-11-01',
+  dataConferencia: '2026-12-10',
+  urlOficial: 'https://saude.sc.gov.br/index.php/pt/assistencia-farmaceutica/componente-especializado-da-assistencia-farmaceutica-ceaf',
+  esfera: 'Estadual (Santa Catarina)',
+  itensTotal: 296,
+  tipoLista: 'componente_especializado_estadual',
+  distincaoResme: 'Esta lista refere-se exclusivamente ao Componente Especializado (CEAF/SC via LME e PCDTs), não se confundindo com o rol geral da RESME/SC básica.',
+  notaEstoque: 'O status regulatório (DISPONÍVEL / INDISPONÍVEL / SUSPENSO) refere-se à habilitação do protocolo administrativo junto ao Estado, não sendo estoque físico na farmácia.'
+};
+
 export const REME_CEAF_SC = [
   {"id": "reme-1", "d": "Abatacepte 125 mg injetável (por seringa preenchida)- Indisponível", "c": ["M050", "M051", "M052", "M053", "M058", "M060", "M068"], "p": "Artrite Reumatóide", "s": "INDISPONIVEL"},
   {"id": "reme-2", "d": "Abatacepte 250mg (por frasco ampola)", "c": ["M08,1", "M08.0", "M08.2", "M08.3", "M08.4", "M08.8", "M08.9"], "p": "Artrite Idiopática Juvenil", "s": "DISPONIVEL"},
