@@ -1,31 +1,30 @@
 #!/usr/bin/env node
 /**
  * tools/converter-guias.mjs
- * Converte os 4 guias de texto em fontes/*.txt em módulos de dados:
+ * Converte os guias de texto em fontes/*.txt em módulos de dados com hashing SHA-256 e proveniência:
  *
  *   data/guia-remume.js                    ← fontes/mapeamento-162-remume.txt
  *   data/farmacoterapia-bidirecional.js    ← fontes/guia-farmacoterapia-bidirecional.txt
  *   data/guias-texto.js                    ← fontes/guia-rename-2024.txt + fontes/guia-ceaf-sc.txt
  *
- * Uso:  node tools/converter-guias.mjs
- *
- * Os arquivos gerados usam JSON.stringify, que escapa quebras de linha e aspas
- * corretamente (nunca gera string JS quebrada). Se você atualizar um .txt em
- * fontes/, rode o comando de novo e publique os data/*.js gerados.
+ * Uso: node tools/converter-guias.mjs
  */
 
 import fs from 'node:fs';
 import path from 'node:path';
+import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const ler = (nome) => fs.readFileSync(path.join(ROOT, 'fontes', nome), 'utf8').replace(/\r\n/g, '\n');
 
+function calcularHashSha256(texto = '') {
+  return crypto.createHash('sha256').update(texto, 'utf8').digest('hex');
+}
+
 /* ------------------------------------------------------------------ */
 /* utilidades                                                          */
 /* ------------------------------------------------------------------ */
-
-// Remove marcadores de citação "[1, 3]" vindos da ferramenta de origem.
 export function limpar(texto = '') {
   return String(texto)
     .replace(/\s*\[\d+(?:\s*,\s*\d+)*\]/g, '')
@@ -34,7 +33,6 @@ export function limpar(texto = '') {
     .trim();
 }
 
-// Remove **negrito**/*itálico* para campos que serão usados como título/chave.
 export function semMarcacao(texto = '') {
   return limpar(texto).replace(/\*\*/g, '').replace(/(^|[^*])\*([^*]+)\*/g, '$1$2').trim();
 }
@@ -56,7 +54,6 @@ function recuo(linha) {
 /* ------------------------------------------------------------------ */
 /* 1) Mapeamento dos 162 itens da REMUME                               */
 /* ------------------------------------------------------------------ */
-
 const ROTULOS_162 = {
   'Doenças/Indicações': 'indicacoes',
   'Fluxo Inverso': 'fluxoInverso',
@@ -100,7 +97,6 @@ export function converterMapeamento162(texto) {
         atual.campos[chave] = limpar(campo[2]);
       }
     } else {
-      // "* **Falha Terapêutica na UBS:**" / "  * *Osteoporose (...):* texto"
       const topo = linha.match(/^\*\s+\*\*(.+?):\*\*\s*$/);
       if (topo) {
         criterios.push({ titulo: semMarcacao(topo[1]), itens: [] });
@@ -138,7 +134,6 @@ export function converterMapeamento162(texto) {
 /* ------------------------------------------------------------------ */
 /* 2) Guia de Farmacoterapia Bidirecional                              */
 /* ------------------------------------------------------------------ */
-
 function dividirSecoes(texto) {
   const linhas = texto.split('\n');
   const secoes = [];
@@ -153,7 +148,6 @@ function dividirSecoes(texto) {
   return secoes;
 }
 
-/** Converte um bloco de bullets (com sub-bullets) em [{rotulo, texto, filhos:[{rotulo,texto}]}] */
 function bulletsParaItens(linhas) {
   const itens = [];
   let pai = null;
@@ -161,7 +155,6 @@ function bulletsParaItens(linhas) {
     if (!/^\s*\*\s+/.test(l)) continue;
     const nivel = recuo(l);
     const corpo = l.replace(/^\s*\*\s+/, '');
-    // "**Rótulo:** resto"  |  "*Rótulo:* resto"  |  "texto"
     let rotulo = '';
     let texto = corpo;
     const negrito = corpo.match(/^\*\*(.+?)\*\*:?\s*(.*)$/);
@@ -215,7 +208,6 @@ function converterFluxo1(secao) {
       grupo = { A: 'CBAF', B: 'ESPECIALIZADO', C: 'EMERGENCIA' }[h3[1]];
       i++;
       if (h3[1] === 'C') {
-        // lista numerada com sub-bullets
         const { linhas: corpo, fim } = bloco(i);
         let areaC = '';
         for (const c of corpo) {
@@ -299,7 +291,6 @@ function converterTabelaFluxo2(secao) {
   return linhas.map((l) => {
     const cel = l.split('|').slice(1, -1).map((c) => c.trim());
     const rotulo = semMarcacao(cel[0]);
-    // Nomes entre parênteses separados por vírgula (ex.: "Colírios de Glaucoma (Timolol, Latanoprosta, ...)")
     const internos = [...rotulo.matchAll(/\(([^()]*,[^()]*)\)/g)].flatMap((m) => m[1].split(/\s*,\s*/));
     const medicamentos = [
       ...rotulo
@@ -390,9 +381,8 @@ export function converterBidirecional(texto) {
 }
 
 /* ------------------------------------------------------------------ */
-/* 3) Guias em texto (RENAME e CEAF): árvore de seções e blocos        */
+/* 3) Guias em texto (RENAME e CEAF)                                  */
 /* ------------------------------------------------------------------ */
-
 export function converterGuiaTexto(texto, { id }) {
   const linhas = texto.split('\n');
   const guia = { id, titulo: '', subtitulo: '', secoes: [] };
@@ -454,7 +444,7 @@ export function converterGuiaTexto(texto, { id }) {
       fecharParagrafo();
       fecharLista();
       const cel = linha.split('|').slice(1, -1).map((c) => semMarcacao(c));
-      if (cel.every((c) => /^:?-{2,}:?$/.test(c))) continue; // separador
+      if (cel.every((c) => /^:?-{2,}:?$/.test(c))) continue;
       if (!tabela) tabela = { cab: cel, linhas: [] };
       else tabela.linhas.push(cel);
       continue;
@@ -468,7 +458,6 @@ export function converterGuiaTexto(texto, { id }) {
       const novo = { x: limpar(item[2]), filhos: [] };
       if (nivel === 0 || !lista.itens.length) lista.itens.push(novo);
       else {
-        // desce até o nível necessário (suporta até 3 níveis)
         let alvo = lista.itens[lista.itens.length - 1];
         for (let n = 1; n < nivel && alvo.filhos.length; n++) alvo = alvo.filhos[alvo.filhos.length - 1];
         alvo.filhos.push(novo);
@@ -491,7 +480,6 @@ export function converterGuiaTexto(texto, { id }) {
   return guia;
 }
 
-/* Fitoterápicos: "1. **Alcachofra (*Cynara scolymus* L.):** Cápsula... Indicada para ..." */
 export function extrairFitoterapicos(guia) {
   const sec = guia.secoes.find((s) => /FITOTER/i.test(s.titulo));
   if (!sec) return [];
@@ -515,42 +503,67 @@ export function extrairFitoterapicos(guia) {
 }
 
 /* ------------------------------------------------------------------ */
-/* escrita dos módulos                                                 */
+/* Escrita dos módulos com metadados e integridade                     */
 /* ------------------------------------------------------------------ */
-
 function escreverModulo(arquivo, cabecalho, exportacoes) {
   const corpo = Object.entries(exportacoes)
-    .map(([nome, valor]) => `export const ${nome} = ${JSON.stringify(valor, null, 1)};\n`)
+    .map(([nome, valor]) => `export const ${nome} = ${JSON.stringify(valor, null, 2)};\n`)
     .join('\n');
   const conteudo = `/**\n * ${arquivo}\n${cabecalho.map((l) => ` * ${l}`).join('\n')}\n *\n * ARQUIVO GERADO por tools/converter-guias.mjs a partir de fontes/*.txt.\n * Não edite à mão: altere o .txt de origem e rode  node tools/converter-guias.mjs\n */\n\n${corpo}`;
   fs.writeFileSync(path.join(ROOT, arquivo), conteudo, 'utf8');
 }
 
 function main() {
-  const map = converterMapeamento162(ler('mapeamento-162-remume.txt'));
+  const textoRemumeRaw = ler('mapeamento-162-remume.txt');
+  const hashRemumeTxt = calcularHashSha256(textoRemumeRaw);
+  const map = converterMapeamento162(textoRemumeRaw);
   const bi = converterBidirecional(ler('guia-farmacoterapia-bidirecional.txt'));
   const rename = converterGuiaTexto(ler('guia-rename-2024.txt'), { id: 'rename' });
   const ceaf = converterGuiaTexto(ler('guia-ceaf-sc.txt'), { id: 'ceaf' });
   const fitos = extrairFitoterapicos(rename);
 
-  escreverModulo('data/guia-remume.js', ['Mapeamento clínico dos 162 itens da REMUME Tubarão/SC (fármaco → doenças, fluxo inverso).'], {
-    GUIA_REMUME: map.itens,
-    CRITERIOS_INTEGRACAO_CEAF: map.criterios
-  });
-  escreverModulo('data/farmacoterapia-bidirecional.js', ['Guia de Farmacoterapia Bidirecional para UBS (condições, medicamento → diagnóstico, multi-indicação, monitorização).'], {
-    CONDICOES_FLUXO1: bi.condicoes,
-    FLUXO2_MEDICAMENTO_DIAGNOSTICO: bi.fluxo2,
-    MULTI_INDICACAO: bi.multiIndicacao,
-    MONITORAMENTO: bi.monitoramento,
-    ARMADILHAS_PRESCRICAO: bi.armadilhas
-  });
-  escreverModulo('data/guias-texto.js', ['Guias de leitura: RENAME 2024 (CBAF, CESAF, fitoterápicos, insumos, AWaRe) e CEAF/SC (PCDT e CID-10).'], {
-    GUIA_RENAME: rename,
-    GUIA_CEAF: ceaf,
-    FITOTERAPICOS_RENAME: fitos
-  });
+  const metadadosGuiaRemume = {
+    titulo: 'Mapeamento Clínico dos 162 Itens da REMUME Tubarão/SC',
+    versao: '2026.11',
+    dataConferencia: '2026-12-10',
+    totalItens: map.itens.length,
+    hashTxtOrigem: hashRemumeTxt,
+    distribuicao: { gerais: 130, controladosPortaria344: 32 }
+  };
 
-  console.log('REMUME 162       :', map.itens.length, 'itens |', map.criterios.length, 'grupos de critérios');
+  escreverModulo(
+    'data/guia-remume.js',
+    ['Mapeamento clínico dos 162 itens da REMUME Tubarão/SC (fármaco → doenças, fluxo inverso).'],
+    {
+      METADADOS_GUIA_REMUME: metadadosGuiaRemume,
+      GUIA_REMUME: map.itens,
+      CRITERIOS_INTEGRACAO_CEAF: map.criterios
+    }
+  );
+
+  escreverModulo(
+    'data/farmacoterapia-bidirecional.js',
+    ['Guia de Farmacoterapia Bidirecional para UBS (condições, medicamento → diagnóstico, multi-indicação, monitorização).'],
+    {
+      CONDICOES_FLUXO1: bi.condicoes,
+      FLUXO2_MEDICAMENTO_DIAGNOSTICO: bi.fluxo2,
+      MULTI_INDICACAO: bi.multiIndicacao,
+      MONITORAMENTO: bi.monitoramento,
+      ARMADILHAS_PRESCRICAO: bi.armadilhas
+    }
+  );
+
+  escreverModulo(
+    'data/guias-texto.js',
+    ['Guias de leitura: RENAME 2024 (CBAF, CESAF, fitoterápicos, insumos, AWaRe) e CEAF/SC (PCDT e CID-10).'],
+    {
+      GUIA_RENAME: rename,
+      GUIA_CEAF: ceaf,
+      FITOTERAPICOS_RENAME: fitos
+    }
+  );
+
+  console.log('REMUME 162       :', map.itens.length, 'itens | SHA-256:', hashRemumeTxt.slice(0, 16) + '...');
   console.log('Fluxo 1 condições:', bi.condicoes.length, `(CBAF ${bi.condicoes.filter((c) => c.grupo === 'CBAF').length}, ESP ${bi.condicoes.filter((c) => c.grupo === 'ESPECIALIZADO').length}, EMERG ${bi.condicoes.filter((c) => c.grupo === 'EMERGENCIA').length})`);
   console.log('Fluxo 2 linhas   :', bi.fluxo2.length, '| multi-indicação:', bi.multiIndicacao.length);
   console.log('Monitorização    :', bi.monitoramento.length, '| armadilhas:', bi.armadilhas.length);

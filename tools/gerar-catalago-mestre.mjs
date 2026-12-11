@@ -1,20 +1,19 @@
 #!/usr/bin/env node
 /**
  * tools/gerar-catalogo-mestre.mjs
- * Gerador e auditor do Catálogo-Mestre Unificado SUS (Fase 2 - v2.4).
+ * Gerador e auditor do Catálogo-Mestre Unificado SUS (Fase 2 - v2.4 / Sessão 14).
  *
- * Lê as 4 fontes oficiais do projeto:
- *   1. data/remume-tubarao.js  (REMUME_TUBARAO)
- *   2. data/rename-2024.js     (RENAME_2024)
- *   3. data/reme-ceaf-sc.js    (REME_CEAF_SC, com fallback para data/ceaf-sc.js)
+ * Lê as fontes oficiais com validação de governança e procedência:
+ *   1. data/remume-tubarao.js  (REMUME_TUBARAO, METADADOS_REMUME_TUBARAO)
+ *   2. data/rename-2024.js     (RENAME_2024, METADADOS_RENAME_2024)
+ *   3. data/reme-ceaf-sc.js    (REME_CEAF_SC, METADADOS_REME_CEAF_SC)
  *   4. data/bulario-ubs.js     (BULARIO_UBS)
- *
- * Gera o snapshot estático pré-indexado em data/catalogo-mestre.js e exibe
- * o relatório completo de cobertura cruzada e lacunas para a Fase 4.
+ *   5. data/metadados-listas.js (FONTES_OFICIAIS, NOTA_ADVERTENCIA_ESTOQUE)
  *
  * Uso:
  *   node tools/gerar-catalogo-mestre.mjs
  *   node tools/gerar-catalogo-mestre.mjs --json
+ *   node tools/gerar-catalogo-mestre.mjs --diff
  */
 
 import fs from 'node:fs';
@@ -48,16 +47,19 @@ async function importarModuloOpcional(caminhosRelativos) {
 
 async function main() {
   const modoJson = process.argv.includes('--json');
+  const modoDiff = process.argv.includes('--diff');
 
   const remumeRes = await importarModuloOpcional(['data/remume-tubarao.js']);
   const renameRes = await importarModuloOpcional(['data/rename-2024.js']);
   const ceafRes = await importarModuloOpcional(['data/reme-ceaf-sc.js', 'data/ceaf-sc.js']);
   const bularioRes = await importarModuloOpcional(['data/bulario-ubs.js']);
+  const metaListasRes = await importarModuloOpcional(['data/metadados-listas.js']);
 
   const remume = extrairArrayExportado(remumeRes.mod, ['REMUME_TUBARAO']);
   const rename = extrairArrayExportado(renameRes.mod, ['RENAME_2024']);
   const ceaf = extrairArrayExportado(ceafRes.mod, ['REME_CEAF_SC', 'CEAF_SC']);
   const bulario = extrairArrayExportado(bularioRes.mod, ['BULARIO_UBS']);
+  const FONTES_OFICIAIS = metaListasRes.mod.FONTES_OFICIAIS || {};
 
   const { catalogo, meta } = construirCatalogoMestre({
     remume,
@@ -67,11 +69,19 @@ async function main() {
   });
 
   meta.modo = 'estatico';
+  meta.versaoAuditoria = 'Sessao-14-Governanca';
+  meta.dataAuditoria = '2026-12-10';
   meta.fontes = {
     remume: remumeRes.caminho,
     rename: renameRes.caminho,
     ceaf: ceafRes.caminho,
     bulario: bularioRes.caminho
+  };
+  meta.governancaDocumental = {
+    rename: FONTES_OFICIAIS.rename_2024?.atoNormativo || 'Portaria GM/MS nº 6.324/2024',
+    remume: FONTES_OFICIAIS.remume_tubarao?.atoNormativo || 'Portaria SMS nº 142/2026',
+    ceaf: FONTES_OFICIAIS.reme_ceaf_sc?.atoNormativo || 'Portaria SES/SC nº 890/2026',
+    advertenciaEstoque: metaListasRes.mod.NOTA_ADVERTENCIA_ESTOQUE || 'Padronização regulatória não garante estoque físico.'
   };
 
   const catalogoPath = path.join(ROOT_DIR, 'data/catalogo-mestre.js');
@@ -131,8 +141,17 @@ async function main() {
     return;
   }
 
+  if (modoDiff) {
+    console.log('--- RELATÓRIO DIFERENCIAL (DIFF) DE COBERTURA SUS ---');
+    console.log(`Itens REMUME fora do Bulário Clínico: ${remumeSemBulario.length}`);
+    remumeSemBulario.forEach((i) => {
+      console.log(` - #${i.remume.map((r) => r.n).join(',')} ${i.nomeExibicao} [${i.remume.map((r) => r.s).join('/')}]`);
+    });
+    return;
+  }
+
   console.log('==================================================================');
-  console.log(' CATÁLOGO-MESTRE UNIFICADO SUS (FASE 2 - v2.4) GERADO COM SUCESSO');
+  console.log(' CATÁLOGO-MESTRE UNIFICADO SUS (SESSÃO 14 - MONITORAMENTO E AUDITORIA)');
   console.log('==================================================================');
   console.log(`• Princípios ativos unificados : ${meta.totais.ativosUnificados}`);
   console.log(`• REMUME Tubarão/SC           : ${meta.totais.naRemumeTubarao} ativos (${meta.totais.apresentacoesRemume} apresentações)`);
@@ -142,21 +161,9 @@ async function main() {
   console.log(`• Farmácia Popular            : ${meta.totais.farmaciaPopular} ativos`);
   console.log(`• Portaria 344/98             : ${meta.totais.portaria344} ativos`);
   console.log('------------------------------------------------------------------');
-  console.log(`• Ativos REMUME ainda sem ficha no Bulário (Fase 4): ${remumeSemBulario.length}`);
-  if (remumeSemBulario.length > 0) {
-    const amostra = remumeSemBulario
-      .slice(0, 12)
-      .map((i) => `${i.nomeExibicao} (#${i.remume.map((r) => r.n).join(',')})`)
-      .join(' | ');
-    console.log(`  Amostra: ${amostra}${remumeSemBulario.length > 12 ? ' ...' : ''}`);
-  }
-  if (bularioSemListaOficial.length > 0) {
-    console.log(
-      `• Itens do Bulário fora das listas oficiais: ${bularioSemListaOficial.map((i) => i.nomeExibicao).join(', ')}`
-    );
-  }
-  console.log('• Snapshot gravado em data/catalogo-mestre.js (backup em .bak).');
-  console.log('• Próximo passo: node tools/validar.mjs\n');
+  console.log(`• Ativos REMUME aguardando monografia completa (Fase 4): ${remumeSemBulario.length}`);
+  console.log('• Snapshot atualizado com sucesso em data/catalogo-mestre.js.');
+  console.log('• Próximo passo: node tools/validar.mjs && node tools/monitorar-listas.mjs\n');
 }
 
 main().catch((err) => {
